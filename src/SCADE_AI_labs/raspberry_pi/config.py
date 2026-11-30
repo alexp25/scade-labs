@@ -3,7 +3,7 @@
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-RECORDING_PATH = Path("/home/pi/heart_sounds/recording.wav")
+RECORDING_PATH = Path("/home/student/GitHub Projects/scade-labs/src/SCADE_AI_labs/raspberry_pi/recordings/29045_AV_murmur.wav")
 MODEL_NAME = "resnet50_murmur_detection"
 THRESHOLD = 0.5  # Score >= threshold means Murmur (1); otherwise Normal (0).
 TIME_LIMIT_SECONDS = 60.0
@@ -61,7 +61,7 @@ MODELS["cnn_70_10_20_KT_7_convs"] = dict(MODELS["70_10_20_KT_cnn_7_convs"])
 for name, native in NATIVE_MODELS.items():
     MODELS[name].update({
         "wrapper_dir": BASE_DIR / "generated" / name,
-        "wrapper_module": f"Wrappper_{name}",
+        "wrapper_module": f"Wrapper_{name}",
         "operator_class": f"{name}_{name}",
         "input_field": "input_layer",
         "output_field": native["output_field"],
