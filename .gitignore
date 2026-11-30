@@ -217,7 +217,6 @@ _site/
 .sass-cache/
 
 # SCADE generated code and build artifacts
-jobs/
 **/counter_wrapper/*.c
 **/counter_wrapper/*.def
 **/counter_wrapper/*.dll
