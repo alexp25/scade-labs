@@ -148,10 +148,46 @@ librosa/Numba initialization and first-use cache costs remain inside the
 runner's timing scope. Actual Pi RAM, <=60-second wall time and generated-C
 execution/ARM64 deployment are still unverified.
 
+## SCADE AI Raspberry Pi pipeline — native builder, 2026-11-30
+
+The two complete generated jobs are now tracked, together with original
+Windows proxy packages under `src/SCADE_AI_labs/lab2/Code gen <name>/`.
+Hand-maintained `raspberry_pi/build_models.py` validates manifests/resources,
+compiles the existing C/weights/math and creates adapted local proxy copies
+in ignored `generated/<native-name>/`. The CNN and ResNet profiles are
+configured; the previous CNN name remains an alias. The English README
+documents clone/install/build/check/WAV/timing steps on Pi, assuming the
+maintainer commits and pushes the required job files.
+
+Actual validation on macOS ARM64:
+
+- Read-only input checks passed for both models, including invocation from
+  outside the repository; missing inputs produced a specific missing path.
+- The new builder compiled/linked both real models and produced local
+  `.dylib` libraries plus adapted Python copies. `check_native.py` exercised
+  both through `run_inference` with zero HWC float32 tensors and the native
+  worker thread. Scores: CNN 0.049382150173187256 and ResNet
+  0.3624531626701355. Finite [0,1] scores were checked; these samples do not
+  assess accuracy or define exact cross-platform expected values.
+- Existing `check_pipeline.py` passed and all runtime/check Python modules
+  compiled. Every README shell block passed `sh -n` syntax checking.
+- Original Ansys proxy/C/DLL/manifest/vendor-header bytes matched Git.
+  Required source jobs and constants/imported math were confirmed tracked;
+  all local build artifacts were confirmed ignored. Existing browser/
+  standalone starter content matched with its terminal blank line ignored.
+  `git diff --check` passed. No published source or notebook was changed.
+
+The actual Linux linker path uses gcc C99/-O2/-fPIC/-shared/-Wl,-z,defs/-lm;
+that path has not been run in this macOS environment. Pi package installs,
+Linux ARM64 loading/inference, real-data accuracy, peak RAM and complete
+process wall time <=60 s still need to be verified on the Pi. Local
+native output remains ignored and must be rebuilt on the target. No
+Scade One GUI or model-code regeneration was performed.
+
 ## Do not claim
 
-- That any Scade One simulation, wrapper test, or generated-code output was
-  validated in this session — it was not; the required tooling is
-  unavailable.
+- That Scade One GUI simulation/regeneration or Raspberry Pi execution was
+  validated. Local macOS native C calls are recorded separately above;
+  they do not establish Linux/Pi behavior or target performance.
 - That a linter, type checker, formatter, or CI pipeline exists or was run —
   none exist in this repository.

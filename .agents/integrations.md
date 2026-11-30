@@ -35,7 +35,11 @@ Package installation on ARM64 has not been exercised. The runtime is
 offline after installation and artifact provisioning. It imports neither
 TensorFlow/Keras nor the Ansys generator API. Librosa is now used for
 loading/STFT/dB/plotting, bringing soundfile and Numba transitively. The
-actual generated proxy may introduce dependencies to check when provided.
+two supplied proxies use only pathlib/ctypes at runtime. Native compilation
+requires gcc/libc/libm (build-essential on Raspberry Pi OS), not the Ansys
+generator package. `build_models.py` creates target-local native libraries
+and adapted proxy copies. The jobs/ global ignore was removed by the
+maintainer; local `raspberry_pi/generated/` remains ignored intentionally.
 Development-only tensor-parity checks use desktop TensorFlow; TensorFlow
 is not a Pi runtime dependency. Soundfile is imported directly only in
 smoke checks to write synthetic WAV fixtures.

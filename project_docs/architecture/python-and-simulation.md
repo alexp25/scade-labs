@@ -215,7 +215,7 @@ construction/reset, HWC ctypes transfer, one cycle and score), and `run.py`
 (sequencing, classification, stage timing, total timing and peak RSS).
 `check_pipeline.py` is a plain local smoke-check script using synthetic
 audio and a temporary Python proxy stub. The README documents installation,
-configuration, pending generated artifacts and measurement commands.
+configuration, native compilation and measurement commands.
 
 As requested on 2026-11-29, preprocessing now directly follows Lab 1:
 `librosa.load(path, sr=None)`, the notebook's `butter_low_pass` helper
@@ -246,13 +246,28 @@ configurable and not a measured native-stack requirement. Model scores
 must be finite in [0,1]; scores >= configurable threshold (default 0.5)
 produce Murmur=1, lower scores Normal=0.
 
-Later artifacts go under `generated/<model-name>/`. Exact proxy module,
-operator and input/output names are intentionally placeholders until the
-files arrive. Native libraries/loaders must support Linux ARM64; Windows
-DLLs and x86 binaries cannot simply be copied to the Pi. Generated code
-and loaders were neither authored nor modified. Importer support for the
-quantized graph is not assumed. The Ansys generator package is not imported
-by this runtime; actual proxy dependencies remain to be inspected.
+The two complete native source jobs now live under the existing importer
+projects: CNN `codegen_bf31e6e` and ResNet `codegen_e314c32`. Their Windows
+proxy folders are under `src/SCADE_AI_labs/lab2/Code gen <name>/`.
+`build_models.py` validates the manifests and compiles all generated model
+C with the project constants, imported math and original vendor runtime
+header. Linux uses C99/-O2/-fPIC/-shared/-Wl,-z,defs/-lm; macOS local checks
+use -dynamiclib. Compilation is sequential. `--check` does not write;
+`--model` optionally selects one model. No Ansys tool/package is needed
+for this build of already-generated C. Windows-only auxiliary allocation
+wrapper C is unused by these stateless root functions and is omitted.
+
+The script writes ignored `generated/<native-name>/` outputs: .so on Linux
+or .dylib for local macOS checking, plus adapted copies of the original
+Python proxies. Only their library filename and void return type are
+adjusted. Original Ansys Python/C/DLL/vendor files remain unchanged.
+Both native profiles have their actual class/input/output names configured.
+`cnn_70_10_20_KT_7_convs` is the canonical CNN name and the original notebook
+name is an alias. Other profiles remain placeholders. Importer support for
+the quantized graph is not assumed. `check_native.py` exercises real C with
+zero input and validates the score range, not classification accuracy.
+The maintainer removed the global jobs/ ignore to commit the source jobs;
+the build outputs in generated/ remain excluded for each machine.
 
 `run.py` starts its timer before scientific-library imports and includes
 file read, filter, STFT/render, resizing/normalization, wrapper/library load,
@@ -264,4 +279,5 @@ and independent peak RSS. Run fresh processes on the actual Pi and SD
 card, recording first-run Matplotlib/librosa/Numba cache costs and subsequent
 variation. No
 local laptop measurements establish the Pi target or RAM fit. Real model
-inference, ARM64 deployment and the 60-second target remain pending.
+C calls have been exercised on macOS ARM64 (see verification notes), while
+Linux ARM64 deployment and the 60-second Pi target remain pending.

@@ -8,8 +8,8 @@ MODEL_NAME = "resnet50_murmur_detection"
 THRESHOLD = 0.5  # Score >= threshold means Murmur (1); otherwise Normal (0).
 TIME_LIMIT_SECONDS = 60.0
 
-# These are the actual .keras model names in ../lab2/. No .keras file is
-# loaded on the Pi. Each name identifies its separately generated C model.
+# Notebook model names; the renamed Scade One CNN is also registered below.
+# No .keras file is loaded on the Pi. Only NATIVE_MODELS can currently be built.
 MODEL_NAMES = (
     "70_10_20_cnn_2_blocks",
     "70_10_20_cnn_3_blocks",
@@ -44,10 +44,26 @@ for name in MODEL_NAMES:
         "stack_mb": 64,  # native CNN stack; tune after inspecting generated C
     }
 
-# Set the actual wrapper names for each model here once files are available:
-# MODELS["70_10_20_cnn_2_blocks"].update({
-#     "wrapper_module": "cnn_wrapper",
-#     "operator_class": "cnn_Model",
-#     "input_field": "image",
-#     "output_field": "score",
-# })
+# These two models now have complete generated C jobs in the repository.
+NATIVE_MODELS = {
+    "cnn_70_10_20_KT_7_convs": {
+        "job": "codegen_bf31e6e",
+        "output_field": "keras_tensor_104",
+    },
+    "resnet50_murmur_detection": {
+        "job": "codegen_e314c32",
+        "output_field": "keras_tensor_46",
+    },
+}
+
+# The CNN was renamed for Scade One; keep the earlier notebook name as an alias.
+MODELS["cnn_70_10_20_KT_7_convs"] = dict(MODELS["70_10_20_KT_cnn_7_convs"])
+for name, native in NATIVE_MODELS.items():
+    MODELS[name].update({
+        "wrapper_dir": BASE_DIR / "generated" / name,
+        "wrapper_module": f"Wrappper_{name}",
+        "operator_class": f"{name}_{name}",
+        "input_field": "input_layer",
+        "output_field": native["output_field"],
+    })
+MODELS["70_10_20_KT_cnn_7_convs"] = MODELS["cnn_70_10_20_KT_7_convs"]

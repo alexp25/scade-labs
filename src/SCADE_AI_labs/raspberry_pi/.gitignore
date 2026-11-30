@@ -1,0 +1,2 @@
+# Native libraries and adapted proxy copies are rebuilt on each target machine.
+generated/

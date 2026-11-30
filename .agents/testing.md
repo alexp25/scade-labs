@@ -398,6 +398,29 @@ edited to match the current structure.**
 
 ## SCADE AI — Raspberry Pi audio-to-C pipeline
 
+**Current build workflow, 2026-11-30:** generated jobs and original Windows
+proxies for the CNN/ResNet are now present and tracked. The maintainer
+removed the jobs/ global ignore; only target-local generated/ build output
+is ignored. `build_models.py --check` verifies all build inputs without
+writing; `build_models.py` compiles both, or `--model <native-name>` selects
+one. `check_native.py` calls the real libraries using zero tensors. See
+the English README for all steps after cloning onto the Pi.
+
+**Run 2026-11-30 on macOS ARM64:** both build input checks passed, including
+invocation outside the repository working directory; missing-source check
+reported the missing path. The actual new builder compiled/linked both
+libraries and produced adapted proxy copies. `check_native.py` passed:
+CNN score 0.049382150173187256; ResNet score 0.3624531626701355 for zero
+input. These are call/ABI checks, not accuracy evidence or exact expected
+values on all platforms. `check_pipeline.py` and Python compilation passed.
+README shell snippets passed sh syntax checks. All original Ansys proxy,
+C, DLL, manifest and vendor-header bytes matched Git; source jobs/resources
+were confirmed tracked; local build outputs confirmed ignored. Existing
+browser/standalone starter content matched apart from its terminal blank
+line. `git diff --check` passed. Linux build flags, target package install,
+actual Pi execution, RAM and <=60 s performance remain unverified. No
+published source changed; Jekyll/GUI regeneration checks do not apply.
+
 Current implementation (2026-11-29) uses librosa for loading/STFT/dB/plotting
 and the exact notebook butter/lfilter helper. The 2026-11-24 results below
 are historical checks of the earlier soundfile/custom-STFT/SOS version.
@@ -446,7 +469,7 @@ Pi performance and generated-C validation remain pending.
   difference. AI notebook JSON/code-cell syntax and `git diff --check`
   also checked. No published source changed, so Jekyll/browser checks
   and proprietary model-generation checks do not apply to this task.
-- **Pending:** generated models/proxies have not been supplied. No real
+- **Historical pending state (2026-11-24):** generated models/proxies had not been supplied. No real
   C inference, ARM64 loader/build, Scade import (including INT8 operation
   compatibility), target package install, Pi RAM fit or Pi 60-second
   performance was validated. Once artifacts arrive, inspect actual

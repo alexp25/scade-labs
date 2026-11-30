@@ -228,6 +228,21 @@ with an adjustable worker-thread stack (initially 64 MiB per profile).
 per-stage elapsed times, total from before scientific imports, and peak
 process RAM. `/usr/bin/time -v python3 run.py` measures complete process
 wall time, including interpreter startup/output/shutdown. No timeout is
-enforced. Wrapper names are placeholders; generated model files have not
-been provided. Real C inference, ARM64 compatibility and the 60-second
-Pi target remain unverified. See `.agents/testing.md` for local checks.
+enforced. The two supplied models now have real proxy settings; other
+profiles remain placeholders. `NATIVE_MODELS` names `cnn_70_10_20_KT_7_convs`
+and `resnet50_murmur_detection`; the earlier CNN name
+`70_10_20_KT_cnn_7_convs` is an alias for the renamed CNN profile.
+
+`build_models.py` is a stdlib-only native compiler driver. It checks source
+files/manifests, then builds generated model C plus `resources/constants.c`
+and `keras_lib/resources/math_imported.c`, using the original wrapper's
+`swan_config.h`. Linux uses gcc C99/-O2/-fPIC/-shared/-Wl,-z,defs and -lm;
+macOS supports local verification using -dynamiclib. Compilation is
+sequential. `--check` is read-only; `--model` selects one native model.
+Outputs go into ignored `generated/<native-name>/`: native library plus a
+proxy copy with its library filename and void return adjusted by the script.
+Original Ansys files stay unchanged. No generator API is needed at runtime
+or to compile these existing jobs. `check_native.py` calls both real C
+models using zero tensors; this checks the ABI/call, not accuracy.
+Pi installation, Linux ARM64 execution and the 60-second Pi target remain
+unverified. See `.agents/testing.md` for actual local checks.
