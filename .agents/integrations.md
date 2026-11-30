@@ -28,15 +28,17 @@ unchanged.
 ## SCADE AI Raspberry Pi runtime
 
 `src/SCADE_AI_labs/raspberry_pi/requirements.txt` lists NumPy >=1.20,
-SciPy >=1.7, Matplotlib >=3.5 and soundfile >=0.10 (not exact pins).
+SciPy >=1.7, Matplotlib >=3.5 and librosa >=0.10 (not exact pins).
 The README offers Raspberry Pi OS apt packages and a system-site-packages
 virtual environment to avoid scientific-library compilation on the Pi.
 Package installation on ARM64 has not been exercised. The runtime is
 offline after installation and artifact provisioning. It imports neither
-TensorFlow/Keras/librosa nor the Ansys generator API. The actual generated
-proxy may introduce dependencies that must be checked when provided.
-Development-only notebook-parity checks used the existing desktop
-TensorFlow/librosa environment; those are not Pi runtime dependencies.
+TensorFlow/Keras nor the Ansys generator API. Librosa is now used for
+loading/STFT/dB/plotting, bringing soundfile and Numba transitively. The
+actual generated proxy may introduce dependencies to check when provided.
+Development-only tensor-parity checks use desktop TensorFlow; TensorFlow
+is not a Pi runtime dependency. Soundfile is imported directly only in
+smoke checks to write synthetic WAV fixtures.
 
 ## Offline / reproducibility concerns worth flagging to a maintainer
 

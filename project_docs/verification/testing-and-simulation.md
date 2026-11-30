@@ -62,7 +62,10 @@ documented expected value.
   `cc_active` regulator behavior is evaluated visually via the generated
   charts, not asserted (no automated diff against Lab 2 exists either way).
 
-## SCADE AI Raspberry Pi pipeline — local validation, 2026-11-24
+## SCADE AI Raspberry Pi pipeline — historical local validation, 2026-11-24
+
+This section records the original soundfile/custom-STFT/SOS implementation.
+The current librosa revision is described in the following section.
 
 The new `src/SCADE_AI_labs/raspberry_pi/check_pipeline.py` is a standalone
 assert/PASS smoke-check script. Run from repo root with
@@ -114,6 +117,36 @@ complete process wall time and peak RSS; the internal timer starts before
 scientific imports and ends after classification. Record first-run
 font-cache overhead and repeated fresh-process results. The initial
 64 MiB native worker stack is configurable and not a measured requirement.
+
+## SCADE AI Raspberry Pi pipeline — librosa revision, 2026-11-29
+
+At the user's request, runtime loading now calls `librosa.load(path,
+sr=None)`; filtering uses Lab 1's direct `butter_low_pass` helper with
+`butter`/`lfilter`; spectrograms use `librosa.stft`, `amplitude_to_db` and
+`display.specshow`. The previous direct soundfile reader, SOS filter,
+custom FFT implementation and cropped mesh were removed. Librosa and its
+Numba/soundfile dependencies are now part of the Pi environment. TensorFlow
+remains a desktop-only reference; NumPy implements Lab 2's tensor values.
+
+Updated smoke checks passed locally, including loader equality, exact
+notebook filter/STFT agreement and existing wrapper-stub/reporting checks.
+All runtime/check Python modules compiled. A separate desktop comparison
+extracted the actual Lab 1 filter/spectrogram functions, correcting only
+the notebook's invalid figure-size expression to 6x4 inches at 100 dpi.
+Three-second synthetic WAVs at 4 and 8 kHz gave exactly equal loaded and
+filtered samples and RGB plot pixels. All 16 profiles' tensors exactly
+matched Lab 2's TensorFlow grayscale PNG decoding, resize, normalization
+and ResNet preparation. Notebook JSON/code syntax, the existing browser/
+standalone starter content (ignoring its terminal blank-line difference),
+and `git diff --check` also passed. No real model inference or generated
+artifacts were produced or modified.
+
+The direct-coefficient filter inherits the notebook's possible instability
+at high sample rates. The full complex STFT and Matplotlib mesh are now
+allocated; earlier custom memory-saving claims no longer apply. Imports,
+librosa/Numba initialization and first-use cache costs remain inside the
+runner's timing scope. Actual Pi RAM, <=60-second wall time and generated-C
+execution/ARM64 deployment are still unverified.
 
 ## Do not claim
 

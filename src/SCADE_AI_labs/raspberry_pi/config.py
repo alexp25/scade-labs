@@ -4,7 +4,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 RECORDING_PATH = Path("/home/pi/heart_sounds/recording.wav")
-MODEL_NAME = "70_10_20_cnn_2_blocks"
+MODEL_NAME = "resnet50_murmur_detection"
 THRESHOLD = 0.5  # Score >= threshold means Murmur (1); otherwise Normal (0).
 TIME_LIMIT_SECONDS = 60.0
 

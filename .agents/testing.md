@@ -398,6 +398,24 @@ edited to match the current structure.**
 
 ## SCADE AI — Raspberry Pi audio-to-C pipeline
 
+Current implementation (2026-11-29) uses librosa for loading/STFT/dB/plotting
+and the exact notebook butter/lfilter helper. The 2026-11-24 results below
+are historical checks of the earlier soundfile/custom-STFT/SOS version.
+The smoke script now asserts librosa load equality and exact direct-filter
+and STFT agreement; it allows librosa/Numba imports and still excludes
+TensorFlow/Keras. High-sample-rate SOS stability is no longer claimed.
+
+**Run 2026-11-29:** updated smoke checks and Python compilation passed.
+A separate comparison extracted Lab 1's actual `butter_low_pass` and
+`save_spectrogram` functions (correcting only the invalid figure-size
+expression to 6x4 inches at 100 dpi). At 4 and 8 kHz, 3-second synthetic
+WAVs produced exactly equal loaded samples, filtered samples and RGB plot
+pixels. All 16 profiles' tensors exactly matched Lab 2's TensorFlow PNG
+grayscale/resize/normalization/ResNet preparation. No model inference was
+run. Notebook JSON/code syntax, existing browser/standalone starter content
+(ignoring its existing terminal blank line), and `git diff --check` passed.
+Pi performance and generated-C validation remain pending.
+
 - From repo root: `.venv/bin/python src/SCADE_AI_labs/raspberry_pi/check_pipeline.py`.
   On a configured Pi, `python3 check_pipeline.py` inside that directory is
   equivalent. This is a plain assert/PASS script, not a new test framework.

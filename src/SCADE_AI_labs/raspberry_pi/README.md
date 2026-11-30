@@ -6,8 +6,9 @@ through a PyScadeOne proxy. The result is **Normal (0)** or **Murmur (1)**.
 
 The generated model files have not been supplied yet. Audio preprocessing
 and the proxy adapter are implemented; real inference and the Raspberry Pi
-60-second target remain to be tested. No TensorFlow, Keras, librosa, training,
-or laptop benchmark runs on the Pi.
+60-second target remain to be tested. Audio loading, STFT and plotting use
+librosa, as in Lab 1. No TensorFlow, Keras, training or laptop benchmark
+runs on the Pi.
 
 ## Files
 
@@ -21,18 +22,7 @@ or laptop benchmark runs on the Pi.
 
 ## Install on 64-bit Raspberry Pi OS
 
-The OS packages provide ARM64 builds without compiling scientific libraries
-on the 1 GB Pi:
-
-```sh
-sudo apt update
-sudo apt install python3-venv python3-numpy python3-scipy python3-matplotlib python3-soundfile time
-cd /path/to/scade-labs/src/SCADE_AI_labs/raspberry_pi
-python3 -m venv --system-site-packages .venv
-. .venv/bin/activate
-```
-
-For another environment with suitable binary wheels, use
+You can install the required Python packages with :
 `python -m pip install -r requirements.txt` in its virtual environment.
 Package versions and OS installation commands have not been tested on a Pi.
 
@@ -97,28 +87,32 @@ that Scade One supports all operations in its rewritten/quantized graph.
 
 ## Preprocessing follows the notebooks
 
-1. Causal 11th-order Butterworth low-pass at 600 Hz. Second-order sections
-   implement the same filter more stably at high sample rates than the
-   notebook's direct polynomial coefficients.
-2. Hann STFT: FFT/window 8192, hop 512, centered zero padding; relative
-   amplitude in dB with an 80 dB range.
-3. The 600×400 spectrogram plot retains the magma colors, time/frequency
-   axes, title, colorbar, and 0–1000 Hz visible range from Lab 1. Its invalid
+1. `librosa.load(path, sr=None)` loads the WAV as float32 mono, as in Lab 1.
+2. The notebook's `butter_low_pass` helper uses `signalpy.butter` and
+   `signalpy.lfilter`: order 11, cutoff 600 Hz, float32 output. This now
+   reproduces the direct-coefficient implementation, including its possible
+   numerical instability at high sample rates.
+3. `librosa.stft` uses FFT/window 8192 and hop 512.
+   `librosa.amplitude_to_db(S, ref=np.max)` converts magnitude to relative dB
+   with the default 80 dB range.
+4. `librosa.display.specshow` creates the 600×400 spectrogram plot, retaining
+   the magma colors, time/frequency axes, title, colorbar, and 0–1000 Hz
+   visible range from Lab 1. Its invalid
    `figsize=(600, 400, "px")` expression is implemented as 6×4 inches at
    100 dpi. The image stays in memory; intermediate WAVs/PNGs are not
    written to the SD card. Plot styling assumes Matplotlib defaults.
-4. PNG-style grayscale conversion precedes bilinear resize. A small NumPy
+5. PNG-style grayscale conversion precedes bilinear resize. A small NumPy
    implementation matches the [TensorFlow resize](https://www.tensorflow.org/api_docs/python/tf/image/resize)
    used by Lab 2 without importing TensorFlow. Its integer grayscale
    conversion follows [TensorFlow's PNG decoder](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/core/lib/png/png_io.cc).
-5. CNNs receive `(64, 64, 1)` float32 pixels divided by 255. ResNet variants
+6. CNNs receive `(64, 64, 1)` float32 pixels divided by 255. ResNet variants
    receive `(64, 64, 3)` float32, using replicated grayscale pixels at the
    0–255 scale and subtracting BGR means `[103.939, 116.779, 123.68]`.
    There is no manual INT8 input casting.
-6. A sigmoid score **>= threshold** means Murmur (1); otherwise Normal (0).
+7. A sigmoid score **>= threshold** means Murmur (1); otherwise Normal (0).
 
-FFT batches limit temporary allocations, and only visible frequency bins
-enter Matplotlib's mesh. The whole WAV and dB matrix still occupy memory
+The notebook's librosa calls replace the earlier custom STFT and plot code.
+The whole WAV, complex STFT, dB matrix and Matplotlib mesh occupy memory
 proportional to recording length/sample rate; there is no fixed RAM or
 latency guarantee for arbitrarily large recordings. Plot/fonts/library
 versions can affect pixels; compare against the actual training images
@@ -145,8 +139,9 @@ shutdown; `/usr/bin/time -v` provides the **complete process wall time** and
 independent peak-RAM measurement. Use that wall time for the full one-minute
 decision. Run it on the actual Pi with the actual SD card and library.
 
-The first run can also create Matplotlib's font cache. Record it and repeat
-fresh-process runs to see variation, rather than discarding the slower run.
+The first run can also create Matplotlib's font cache or initialize
+librosa/Numba caches. These costs are included in the measured run. Record
+the first run and repeat fresh-process runs to see variation.
 No timing measured on a laptop establishes Pi performance.
 
 ## Local checks
@@ -155,7 +150,8 @@ No timing measured on a laptop establishes Pi performance.
 python3 check_pipeline.py
 ```
 
-These check audio formats, mono conversion, filter agreement, spectrogram
+These check librosa audio loading, mono conversion, exact notebook filter
+agreement, spectrogram
 and tensor shapes, normalization, labels/threshold, HWC proxy transfer,
 thread error propagation, and runner reporting. A temporary **stub** stands
 in for the missing proxy. It does not validate generated C inference,

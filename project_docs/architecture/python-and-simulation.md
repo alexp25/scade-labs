@@ -208,7 +208,7 @@ for ordinary CNNs and three for the ResNet variants. The runtime does not
 load these archives or benchmark Keras.
 
 The modules are `config.py` (hardcoded WAV path, selected model, threshold,
-shape/preprocessing/proxy settings), `preprocessing.py` (soundfile float32
+shape/preprocessing/proxy settings), `preprocessing.py` (librosa float32
 WAV decode/native sample rate/mono mix, 11th-order 600 Hz causal Butterworth,
 STFT, training-style plot and model tensor), `inference.py` (proxy import,
 construction/reset, HWC ctypes transfer, one cycle and score), and `run.py`
@@ -217,21 +217,24 @@ construction/reset, HWC ctypes transfer, one cycle and score), and `run.py`
 audio and a temporary Python proxy stub. The README documents installation,
 configuration, pending generated artifacts and measurement commands.
 
-SciPy second-order sections implement the same Butterworth transfer
-function while avoiding the direct polynomial form's high-sample-rate
-numerical instability. The 600 Hz cutoff requires sample rate >1200 Hz;
-there is no resampling, segmentation or truncation. The centered Hann STFT
-uses 8192 FFT/window and hop 512, and amplitude dB relative to the recording
-maximum with an 80 dB range. Small FFT batches reduce complex temporary
-allocations; Matplotlib only constructs a mesh for visible frequency bins.
-The complete audio and dB matrix still scale with recording length/rate.
+As requested on 2026-11-29, preprocessing now directly follows Lab 1:
+`librosa.load(path, sr=None)`, the notebook's `butter_low_pass` helper
+(`signalpy.butter` plus `signalpy.lfilter`, order 11/cutoff 600 Hz/float32),
+`librosa.stft` (8192 FFT/window, hop 512),
+`librosa.amplitude_to_db(S, ref=np.max)`, and
+`librosa.display.specshow`. The previous direct soundfile reader, custom
+FFT batches, cropped plot mesh and SOS filter were replaced.
+The 600 Hz cutoff requires sample rate >1200 Hz; there is no resampling,
+segmentation or truncation. Direct-coefficient filtering inherits the
+notebook's possible numerical instability at high sample rates. Complete
+audio, complex STFT, dB matrix and plot mesh scale with recording length/rate.
 
 Training-image appearance matters: preserve the 600x400 magma plot,
 time/frequency axes, title, colorbar, tight layout and 0–1000 Hz range. The
 notebook's invalid three-item `figsize` is expressed as 6x4 inches at 100
 dpi. Rendering stays in memory. Integer PNG-style grayscale conversion
 and half-pixel bilinear resizing reproduce Lab 2's input preparation
-without TensorFlow/librosa. Ordinary CNNs receive grayscale/255; ResNet
+without TensorFlow. Ordinary CNNs receive grayscale/255; ResNet
 variants receive replicated grayscale*255 with BGR means subtracted. The
 native Keras INT8 variant also has float32 input/output. Pixel agreement
 can depend on the Matplotlib/fonts/software environment.
@@ -258,6 +261,7 @@ calculation, before reporting and shutdown. Its target is a measurement,
 not an enforced timeout. Use `/usr/bin/time -v python3 run.py` for complete
 process wall time, including interpreter startup, printing and shutdown,
 and independent peak RSS. Run fresh processes on the actual Pi and SD
-card, recording first-run font-cache costs and subsequent variation. No
+card, recording first-run Matplotlib/librosa/Numba cache costs and subsequent
+variation. No
 local laptop measurements establish the Pi target or RAM fit. Real model
 inference, ARM64 deployment and the 60-second target remain pending.

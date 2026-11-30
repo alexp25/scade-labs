@@ -202,20 +202,25 @@ if missing. This evaluation does not change the saved model.
 for a 1 GB Raspberry Pi 3 B with 64-bit Raspberry Pi OS. `config.py` selects
 one hardcoded SD-card WAV and one of all 16 current Lab 2 model names.
 The Pi runs generated C through a proxy only; it never loads `.keras` or
-imports TensorFlow, Keras, librosa, or Numba. NumPy, SciPy, Matplotlib/Agg,
-and soundfile supply preprocessing. Runtime install/run instructions are
-in the directory's README.
+imports TensorFlow or Keras. NumPy, SciPy, Matplotlib/Agg and librosa
+supply preprocessing. Librosa also brings its soundfile/Numba dependencies.
+Runtime install/run instructions are in the directory's README.
 
-`preprocessing.py` keeps native sample rate, mixes to mono float32, applies
-the causal 11th-order 600 Hz Butterworth filter using stable second-order
-sections, and computes the centered Hann STFT (8192 FFT/window, hop 512,
-relative dB, 80 dB range) in small FFT batches. It recreates Lab 1's
+`preprocessing.py` now follows the notebooks at the user's request
+(2026-11-29): `librosa.load(path, sr=None)` supplies native-rate mono
+float32 audio; Lab 1's `butter_low_pass` uses `signalpy.butter`/`lfilter`
+with order 11/cutoff 600 Hz; `librosa.stft` uses 8192 FFT/window and hop 512;
+`librosa.amplitude_to_db(..., ref=np.max)` produces relative dB; and
+`librosa.display.specshow` recreates Lab 1's
 600x400 plot including axes/title/colorbar before grayscale/bilinear resize.
 CNN profiles use 64x64x1 normalized grayscale; ResNet profiles use
 64x64x3 replicated grayscale with BGR mean subtraction, including the
 mixed-precision INT8 variant's float32 interface. WAVs are neither trimmed
 nor resampled; the 600 Hz filter needs a sample rate above 1200 Hz.
-The whole WAV/dB matrix still scales with recording length/sample rate.
+The whole WAV, complex STFT, dB matrix and plot mesh scale with recording
+length/sample rate. The direct filter inherits the notebook's potential
+high-sample-rate numerical instability. NumPy still matches Lab 2's image
+resize/grayscale/ResNet tensor values without a TensorFlow dependency.
 
 `inference.py` implements Lab 1's reset/input-copy/cycle/output proxy API
 with an adjustable worker-thread stack (initially 64 MiB per profile).

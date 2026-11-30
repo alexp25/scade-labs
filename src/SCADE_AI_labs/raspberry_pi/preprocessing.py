@@ -1,92 +1,63 @@
-"""Notebook-style audio and image preparation, without TensorFlow or librosa."""
+"""Audio preprocessing follows Lab 1; model input values follow Lab 2."""
 
+import librosa
+import librosa.display
+import matplotlib
+matplotlib.use("Agg")  # The Pi can run without a desktop/display.
+import matplotlib.pyplot as plt
 import numpy as np
-import soundfile as sf
-from scipy import fft, signal
-from matplotlib.backends.backend_agg import FigureCanvasAgg
-from matplotlib.figure import Figure
-from matplotlib.ticker import FuncFormatter, MaxNLocator
-
-N_FFT = 8192
-HOP_LENGTH = 512
+from scipy import signal as signalpy
 
 
 def load_recording(path):
-    """Read the whole WAV as float32, keeping its sample rate; mix to mono."""
-    samples, sample_rate = sf.read(path, dtype="float32", always_2d=True)
-    samples = samples.mean(axis=1)
+    """Use the same loader as Lab 1, preserving the WAV's sample rate."""
+    samples, sample_rate = librosa.load(path, sr=None)
     if samples.size == 0 or not np.isfinite(samples).all():
         raise ValueError("The recording must contain finite audio samples.")
     return samples, sample_rate
 
 
+def butter_low_pass(samples, sample_rate, cutoff_freq, order, outputType):
+    """The Butterworth helper from lab1.ipynb."""
+    max_freq = sample_rate / 2
+    cutoff_freq_norm = cutoff_freq / max_freq
+    b, a = signalpy.butter(order, cutoff_freq_norm, btype="low")
+    s = signalpy.lfilter(b, a, samples).astype(outputType)
+    return s
+
+
 def filter_recording(samples, sample_rate):
-    """Lab 1's causal 11th-order, 600 Hz Butterworth low-pass filter."""
+    """Apply the same filter settings as Lab 1."""
     if sample_rate <= 1200:
         raise ValueError("The 600 Hz filter needs a sample rate above 1200 Hz.")
-    # Second-order sections keep the same filter stable at high sample rates.
-    sections = signal.butter(11, 600, fs=sample_rate, btype="low", output="sos")
-    return signal.sosfilt(sections, samples).astype(np.float32)
+    return butter_low_pass(samples, sample_rate, 600, 11, np.float32)
 
 
 def spectrogram_db(samples):
-    """Centered Hann STFT, relative amplitude dB, clipped to an 80 dB range."""
-    padded = np.pad(samples, (N_FFT // 2, N_FFT // 2))
-    frames = np.lib.stride_tricks.sliding_window_view(padded, N_FFT)[::HOP_LENGTH]
-    window = signal.get_window("hann", N_FFT)
-    spectrum = np.empty((N_FFT // 2 + 1, len(frames)), dtype=np.float32)
-    # Small FFT batches avoid allocating a complex STFT for the entire WAV.
-    for start in range(0, len(frames), 32):
-        transformed = fft.rfft(frames[start:start + 32] * window, axis=1)
-        spectrum[:, start:start + 32] = np.abs(transformed.astype(np.complex64)).T
-
-    # amplitude_to_db computes 10*log10(amplitude**2), including this floor.
-    reference = np.maximum(np.float32(1e-10), np.square(spectrum.max()))
-    np.square(spectrum, out=spectrum)
-    np.maximum(spectrum, 1e-10, out=spectrum)
-    np.log10(spectrum, out=spectrum)
-    spectrum *= 10
-    spectrum -= 10 * np.log10(reference)
-    np.maximum(spectrum, spectrum.max() - 80, out=spectrum)
-    return spectrum
+    """Use Lab 1's librosa STFT and amplitude-to-dB calls."""
+    n_fft = 8192
+    hop_length = 512
+    win_length = 8192
+    D = librosa.stft(samples, n_fft=n_fft, hop_length=hop_length, win_length=win_length)
+    S = np.abs(D)
+    S_dB = librosa.amplitude_to_db(S, ref=np.max)
+    return S_dB
 
 
 def render_spectrogram(spectrum, sample_rate):
-    """Keep the training plot: 600x400 RGB pixels, axes, title and colorbar."""
-    frequencies = fft.rfftfreq(N_FFT, d=1 / sample_rate)
-    times = np.arange(spectrum.shape[1]) * HOP_LENGTH / sample_rate
-    # Only visible frequencies enter Matplotlib's mesh, saving substantial RAM.
-    rows = min(len(frequencies), np.searchsorted(frequencies, 1000) + 2)
-    figure = Figure(figsize=(6, 4), dpi=100)
-    canvas = FigureCanvasAgg(figure)
-    axes = figure.add_subplot()
-    mesh = axes.pcolormesh(
-        times, frequencies[:rows], spectrum[:rows], cmap="magma",
-        shading="auto", rasterized=True, edgecolors="None",
-        vmin=float(spectrum.min()), vmax=float(spectrum.max()),
-    )
-    # Lab 1 calls tight_layout before restricting the visible frequency range.
-    axes.set_ylim(-sample_rate / N_FFT / 2, sample_rate / 2 + sample_rate / N_FFT / 2)
-    axes.set(xlabel="Time", ylabel="Hz", title="Spectrogram")
-    axes.xaxis.set_major_locator(MaxNLocator(steps=[1, 1.5, 5, 6, 10]))
-
-    def format_time(value, position):
-        lower, upper = axes.get_xlim()
-        duration = upper - lower
-        if duration > 3600:
-            return f"{int(value / 3600)}:{int(value / 60) % 60:02d}:{int(value) % 60:02d}"
-        if duration > 60:
-            return f"{int(value / 60)}:{int(value) % 60:02d}"
-        return f"{value:.2g}" if duration >= 1 else f"{value:.3f}"
-
-    axes.xaxis.set_major_formatter(FuncFormatter(format_time))
-    figure.colorbar(mesh, ax=axes, format="%+2.0f dB")
-    figure.tight_layout()
-    axes.set_ylim(0, 1000)
-    canvas.draw()
-    image = np.asarray(canvas.buffer_rgba())[:, :, :3].copy()
-    figure.clear()
-    return image
+    """Plot as in Lab 1, returning RGB pixels instead of saving a PNG."""
+    # Matplotlib expects inches: 6x4 at 100 dpi gives the intended 600x400 px.
+    figure = plt.figure(figsize=(6, 4), dpi=100)
+    try:
+        librosa.display.specshow(spectrum, sr=sample_rate, x_axis="time", y_axis="linear")
+        plt.colorbar(format="%+2.0f dB")
+        plt.title("Spectrogram")
+        plt.tight_layout()
+        plt.ylim(0, 1000)
+        figure.canvas.draw()
+        return np.asarray(figure.canvas.buffer_rgba())[:, :, :3].copy()
+    finally:
+        plt.close(figure)
 
 
 def resize_bilinear(image, size):
