@@ -217,6 +217,15 @@ construction/reset, HWC ctypes transfer, one cycle and score), and `run.py`
 audio and a temporary Python proxy stub. The README documents installation,
 configuration, native compilation and measurement commands.
 
+Dependency setup was corrected on 2026-11-30 after the user's apt install
+failed: `python3-librosa` is not assumed available in Bookworm/Trixie.
+The README installs the scientific base with apt, then uses explicit
+`.venv/bin/python -m pip` commands to install librosa into a
+system-site-packages venv. Binary-only installation avoids source builds
+on the 1 GB Pi; missing wheels require Python/OS diagnostics. System
+Python's externally-managed protection is retained. Package installation
+on the actual Pi has not been verified from this workspace.
+
 As requested on 2026-11-29, preprocessing now directly follows Lab 1:
 `librosa.load(path, sr=None)`, the notebook's `butter_low_pass` helper
 (`signalpy.butter` plus `signalpy.lfilter`, order 11/cutoff 600 Hz/float32),

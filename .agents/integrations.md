@@ -29,8 +29,14 @@ unchanged.
 
 `src/SCADE_AI_labs/raspberry_pi/requirements.txt` lists NumPy >=1.20,
 SciPy >=1.7, Matplotlib >=3.5 and librosa >=0.10 (not exact pins).
-The README offers Raspberry Pi OS apt packages and a system-site-packages
-virtual environment to avoid scientific-library compilation on the Pi.
+The README installs NumPy/SciPy/Matplotlib with apt, then installs librosa
+with the explicit `.venv/bin/python -m pip` in a system-site-packages venv.
+The earlier apt `python3-librosa` instruction failed on the user's Pi and
+was removed: Debian's package search, checked 2026-11-30, lists it only in testing/
+unstable, not Bookworm/Trixie. `--only-binary=:all:` avoids silently building
+heavy dependencies; lack of a matching wheel requires Python/OS diagnostics.
+The OS Python's externally-managed protection is preserved (no sudo pip or
+--break-system-packages). See the README for primary documentation links.
 Package installation on ARM64 has not been exercised. The runtime is
 offline after installation and artifact provisioning. It imports neither
 TensorFlow/Keras nor the Ansys generator API. Librosa is now used for

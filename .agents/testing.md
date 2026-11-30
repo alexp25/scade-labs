@@ -406,6 +406,15 @@ writing; `build_models.py` compiles both, or `--model <native-name>` selects
 one. `check_native.py` calls the real libraries using zero tensors. See
 the English README for all steps after cloning onto the Pi.
 
+**Dependency instruction correction, 2026-11-30:** the user reported
+`Unable to locate package python3-librosa` and externally-managed system
+pip. README now installs librosa through the explicit venv interpreter,
+uses binary-only pip installs, and includes interpreter/OS diagnostics.
+Debian package availability, librosa installation and PyPA environment
+guidance were checked against their primary documentation. README shell
+blocks passed `sh -n`, Python snippets parsed, and `git diff --check`
+passed. No apt/pip install on the Pi was executed or claimed.
+
 **Run 2026-11-30 on macOS ARM64:** both build input checks passed, including
 invocation outside the repository working directory; missing-source check
 reported the missing path. The actual new builder compiled/linked both

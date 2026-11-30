@@ -24,13 +24,17 @@ the Pi so that the resulting library matches its system.
 ```sh
 sudo apt update
 sudo apt install --no-install-recommends \
-  git build-essential file time python3-venv \
-  python3-numpy python3-scipy python3-matplotlib python3-librosa
+  git build-essential file time python3-venv python3-pip libsndfile1 \
+  python3-numpy python3-scipy python3-matplotlib
 ```
 
-Distribution packages avoid compiling scientific libraries on the Pi.
-Librosa also uses its soundfile/Numba dependencies. The application loads
-the recording through `librosa.load(path, sr=None)`.
+Distribution packages provide the main scientific libraries without
+compiling them on the Pi. Librosa is installed into the virtual environment
+in step 3. Do not assume an apt package named `python3-librosa` is available:
+it is absent from the Debian Bookworm/Trixie package suites listed in the
+[Debian package search](https://packages.debian.org/search?keywords=python3-librosa).
+Librosa uses soundfile/Numba dependencies; the application itself loads
+recordings through `librosa.load(path, sr=None)`.
 
 ## 3. Clone the repository and create the Python environment
 
@@ -39,6 +43,8 @@ cd ~
 git clone https://github.com/alexp25/scade-labs.git
 cd ~/scade-labs/src/SCADE_AI_labs/raspberry_pi
 python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install --only-binary=:all: "librosa>=0.10"
 . .venv/bin/activate
 python3 -c "import numpy, scipy, matplotlib, librosa; print('Imports OK')"
 ```
@@ -46,11 +52,51 @@ python3 -c "import numpy, scipy, matplotlib, librosa; print('Imports OK')"
 If the repository is already cloned, replace the clone command with
 `git -C ~/scade-labs pull --ff-only`.
 
-`--system-site-packages` allows the environment to use packages installed
-through apt. For a separate environment with compatible binary wheels,
-you can instead run `python -m pip install -r requirements.txt` in a regular
-venv. The installation commands have not been executed on a Raspberry Pi
-as part of local validation.
+`--system-site-packages` allows the environment to reuse packages installed
+through apt. The explicit `.venv/bin/python -m pip` commands install into
+the project environment, even if it has not been activated yet. Librosa's
+[installation documentation](https://librosa.org/doc/latest/install.html)
+describes installation through PyPI.
+
+`--only-binary=:all:` requests prebuilt wheels for packages that need
+installing, avoiding compilation of dependencies such as llvmlite on the
+1 GB Pi. If pip reports that no matching distribution exists, record the
+package name, Python version, and OS architecture rather than immediately
+attempting a source build. Compatibility depends on the available wheels
+for the device's Python/OS combination.
+
+For a separate environment without system packages, create a regular venv
+and run its Python with `-m pip install --only-binary=:all: -r requirements.txt`.
+The installation commands have not been executed on a Raspberry Pi as
+part of local validation.
+
+### If dependency installation fails
+
+- `Unable to locate package python3-librosa`: use the corrected apt command
+  in step 2 and install librosa through the venv in step 3.
+- `externally managed environment`: pip is targeting the OS-managed
+  interpreter. Use `.venv/bin/python -m pip ...`; do not use `sudo pip` or
+  bypass the protection with `--break-system-packages`. This follows the
+  [externally managed environments specification](https://packaging.python.org/en/latest/specifications/externally-managed-environments/).
+
+For an existing clone/environment, rerun the venv creation and explicit
+venv pip commands above without deleting the environment. To check which
+interpreter is being used:
+
+```sh
+.venv/bin/python -c "import sys; print(sys.executable); print('Inside venv:', sys.prefix != sys.base_prefix)"
+.venv/bin/python -c "import librosa; print('librosa:', librosa.__version__)"
+```
+
+`Inside venv` should be `True`. If installation still fails, collect the
+full pip error and these diagnostics:
+
+```sh
+cat /etc/os-release
+python3 --version
+uname -m
+.venv/bin/python -m pip --version
+```
 
 ## 4. Check and compile both models
 
