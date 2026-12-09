@@ -38,6 +38,18 @@ Actual label/patient metadata, Scade One equivalence, and Pi timing still
 need their documented checks. Historical merged-dataset results are
 illustrative, not evidence of valid murmur detection on new patients.
 
+## Learner: SCADE AI Lab 2 final quiz
+
+In `docs/SCADE_AI_labs/lab2/`, `lab.md` contains the 11 current questions
+and three radio choices each. The shell initializes `initQuiz()` after
+Markdown rendering. Select one answer per question and click Check Answers.
+Incomplete submissions leave every choice editable and reveal no answers.
+Complete submissions show the score and per-question feedback, disable
+choices, and offer Try Again, which clears and re-enables all choices.
+The optional tracker uses `scade-ai-lab2` / `final-quiz`; no login is
+required to use the quiz. This web interaction was added on 2026-12-10;
+Word documents are unchanged and are not an automatic source of quiz HTML.
+
 ## Learner: portfolio → lab
 
 1. Open `https://alexp25.github.io/scade-labs/` → `docs/index.html`.

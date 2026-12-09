@@ -1,5 +1,20 @@
 # Testing / validation
 
+## SCADE AI Lab 2 single-choice quiz on 2026-12-10
+
+- Headless Chrome served locally: 11 questions/33 unchanged choice texts,
+  consecutive numbering, mouse/keyboard exclusive selection, empty/partial
+  submission without grading or locking, full scoring (11/11, 0/11, 6/11),
+  disabled graded inputs and full reset all passed.
+- Optional tracking arguments checked with a stub: `scade-ai-lab2`,
+  `final-quiz`, score, total. No real Firebase writes were made.
+- Desktop and 390-pixel mobile screenshots inspected; no horizontal page
+  overflow, no browser page errors. Seven tables/five images retained;
+  all content before Final Questions byte-identical to pre-edit snapshot.
+  Inline JS syntax and `git diff --check` passed.
+- Jekyll build attempted in `docs/`, blocked by missing locked Bundler
+  4.0.10 under system Ruby 2.6. No live deployment claimed.
+
 ## SCADE AI Lab 2 publishing checks on 2026-12-09
 
 - Moved Markdown and five images are byte-identical to their source;

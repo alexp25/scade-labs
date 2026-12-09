@@ -83,6 +83,7 @@ section. ID: `scade-ai-lab2`, registered in account/admin title maps.
 Subject: CNN optimization, model export through Scade One, and Raspberry Pi
 inference measurements. Word source remains under `src/SCADE_AI_labs/lab2/`;
 the protected `_copy.docx` stays untouched. This is separate from the
-cruise-control Lab 2. Questions are plain handout text, not an auto-graded
-quiz. See `project_docs/labs/scade-ai-lab-2-review-notes.md` for source and
+cruise-control Lab 2. Its 11 current Final Questions are a single-choice
+practice quiz (33 radio inputs), with feedback, scoring and reset; optional
+tracking uses `scade-ai-lab2` / `final-quiz`. See `project_docs/labs/scade-ai-lab-2-review-notes.md` for source and
 validation boundaries.

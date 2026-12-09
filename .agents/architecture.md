@@ -153,3 +153,6 @@ This adds no build system or backend: it uses the existing static page
 pattern and optional shared auth (`scade-ai-lab2`). The portfolio links to
 it; account/admin recognize its ID. Word and Markdown are manually
 synchronized. Internal review/answer-key files remain in `project_docs/`.
+Since 2026-12-10 the web handout has an 11-question client-side practice
+quiz, with public `data-correct` attributes as in AI Lab 1; the shell
+handles grading/reset and optional `final-quiz` attempt recording.

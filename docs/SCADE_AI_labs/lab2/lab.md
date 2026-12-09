@@ -1941,108 +1941,89 @@ The transfer function form of the low pass filter may cause, just like in lab 1,
 
 ## Final Questions
 
-Choose one answer for each question. Each question has exactly one correct answer.
+Choose one answer for each question, then select **Check Answers**. Each question has exactly one correct answer.
 
-1\. Why can a small weight file still cause excessive RAM use after code generation?
-
-> A. The archive size fixes the maximum RAM used by the application.
->
-> B. Activations, temporary arrays, native stack, and Python preprocessing also use RAM.
->
-> C. Layers with no trainable parameters cannot allocate memory.
-
-2\. You measure 0.1 seconds for a TensorFlow forward pass and 20 seconds for the complete Pi application. Which conclusion is justified?
-
-> A. Generated C inference alone must take exactly 20 seconds.
->
-> B. The difference proves that every C implementation is slower than TensorFlow.
->
-> C. The intervals cover different work; time preprocessing, loading, transfer, and C inference separately.
-
-3\. How does structured channel pruning differ from writing zeros into a dense weight tensor?
-
-> A. It removes channels and updates connected tensor shapes; zero masking leaves those dimensions intact.
->
-> B. It only changes the decision threshold after inference.
->
-> C. It always preserves predictions without any need to evaluate the model.
-
-4\. How much memory does a 64 by 64 by 1 float32 input tensor contain?
-
-> A. 16 MiB.
->
-> B. 16 KiB.
->
-> C. 64 KiB.
-
-5\. For Murmur = 1, a confusion matrix is \[\[1047, 0\], \[230, 2\]\], with true classes in rows. What is Murmur recall?
-
-> A. 1047 / 1279, about 81.9%.
->
-> B. 2 / (2 + 0), or 100%.
->
-> C. 2 / (2 + 230), about 0.86%.
-
-6\. Which data should determine the decision threshold before the final test report?
-
-> A. Validation data, using a stated selection objective.
->
-> B. Final test data, choosing whichever threshold gives the best test result.
->
-> C. The filename of the largest model archive.
-
-7\. How should several recordings from the same patient be assigned to training, validation, and test subsets?
-
-> A. Shuffle each recording independently so every subset receives a recording from that patient.
->
-> B. Assign them by file extension.
->
-> C. Keep that patient and all derived examples in one subset.
-
-8\. What can be concluded from replacing half of the stored dense kernel entries with zeros?
-
-> A. Inference must become twice as fast.
->
-> B. The tensors are sparser, but a speedup requires an implementation that exploits that sparsity.
->
-> C. The number of tensor elements has been halved.
-
-9\. What happens to the retained ResNet backbone during inference when its layers are frozen?
-
-> A. Its retained operations still execute; freezing prevents training updates.
->
-> B. Its convolutions are skipped and only the new head runs.
->
-> C. Its activations no longer require memory.
-
-10\. A quantized model saves and reloads successfully in Keras. What does that establish?
-
-> A. It will import correctly into every Scade One importer version.
->
-> B. The checked Keras save/reload path works; importer support and numerical equivalence need separate checks.
->
-> C. The complete Pi process will meet 60 seconds.
-
-11\. Which artifact must replace a Windows DLL for native execution on the Pi in this lab?
-
-> A. The same x86-64 DLL with a .so filename.
->
-> B. The original .keras file loaded by ctypes.
->
-> C. A shared library compiled for the Pi Linux ARM64 environment.
-
-12\. What is a useful check before comparing Keras and generated C execution times?
-
-> A. Compare scores for identical preprocessed tensors and inspect differences and class disagreements.
->
-> B. Check only that both output filenames contain the same model name.
->
-> C. Compare scores produced from different recordings.
-
-13\. What do the Challenge 2016 normal and abnormal labels establish for this exercise?
-
-> A. They are identical to the 2022 murmur-location labels.
->
-> B. They describe normal versus abnormal recordings and cannot automatically be treated as murmur-absence versus murmur-presence labels.
->
-> C. Every abnormal recording contains an annotated audible murmur.
+<div id="scade-ai-quiz">
+  <fieldset class="quiz-q" data-correct="b">
+    <legend>1. Why can a small weight file still cause excessive RAM use after code generation?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q1" value="a"><span>A. The archive size fixes the maximum RAM used by the application.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q1" value="b"><span>B. Activations, temporary arrays, native stack, and Python preprocessing also use RAM.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q1" value="c"><span>C. Layers with no trainable parameters cannot allocate memory.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="c">
+    <legend>2. You measure 0.1 seconds for a TensorFlow forward pass and 20 seconds for the complete Pi application. Which conclusion is justified?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q2" value="a"><span>A. Generated C inference alone must take exactly 20 seconds.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q2" value="b"><span>B. The difference proves that every C implementation is slower than TensorFlow.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q2" value="c"><span>C. The intervals cover different work; time preprocessing, loading, transfer, and C inference separately.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="a">
+    <legend>3. How does structured channel pruning differ from writing zeros into a dense weight tensor?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q3" value="a"><span>A. It removes channels and updates connected tensor shapes; zero masking leaves those dimensions intact.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q3" value="b"><span>B. It only changes the decision threshold after inference.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q3" value="c"><span>C. It always preserves predictions without any need to evaluate the model.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="b">
+    <legend>4. How much memory does a 64 by 64 by 1 float32 input tensor contain?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q4" value="a"><span>A. 16 MiB.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q4" value="b"><span>B. 16 KiB.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q4" value="c"><span>C. 64 KiB.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="c">
+    <legend>5. For Murmur = 1, a confusion matrix is [[1047, 0], [230, 2]], with true classes in rows. What is Murmur recall?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q5" value="a"><span>A. 1047 / 1279, about 81.9%.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q5" value="b"><span>B. 2 / (2 + 0), or 100%.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q5" value="c"><span>C. 2 / (2 + 230), about 0.86%.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="a">
+    <legend>6. Which data should determine the decision threshold before the final test report?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q6" value="a"><span>A. Validation data, using a stated selection objective.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q6" value="b"><span>B. Final test data, choosing whichever threshold gives the best test result.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q6" value="c"><span>C. The filename of the largest model archive.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="b">
+    <legend>7. What can be concluded from replacing half of the stored dense kernel entries with zeros?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q7" value="a"><span>A. Inference must become twice as fast.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q7" value="b"><span>B. The tensors are sparser, but a speedup requires an implementation that exploits that sparsity.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q7" value="c"><span>C. The number of tensor elements has been halved.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="a">
+    <legend>8. What happens to the retained ResNet backbone during inference when its layers are frozen?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q8" value="a"><span>A. Its retained operations still execute; freezing prevents training updates.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q8" value="b"><span>B. Its convolutions are skipped and only the new head runs.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q8" value="c"><span>C. Its activations no longer require memory.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="b">
+    <legend>9. A quantized model saves and reloads successfully in Keras. What does that establish?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q9" value="a"><span>A. It will import correctly into every Scade One importer version.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q9" value="b"><span>B. The checked Keras save/reload path works; importer support and numerical equivalence need separate checks.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q9" value="c"><span>C. The complete Pi process will meet 60 seconds.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="c">
+    <legend>10. Which artifact must replace a Windows DLL for native execution on the Pi in this lab?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q10" value="a"><span>A. The same x86-64 DLL with a .so filename.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q10" value="b"><span>B. The original .keras file loaded by ctypes.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q10" value="c"><span>C. A shared library compiled for the Pi Linux ARM64 environment.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <fieldset class="quiz-q" data-correct="a">
+    <legend>11. What is a useful check before comparing Keras and generated C execution times?</legend>
+    <label class="quiz-option"><input type="radio" name="lab2-q11" value="a"><span>A. Compare scores for identical preprocessed tensors and inspect differences and class disagreements.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q11" value="b"><span>B. Check only that both output filenames contain the same model name.</span></label>
+    <label class="quiz-option"><input type="radio" name="lab2-q11" value="c"><span>C. Compare scores produced from different recordings.</span></label>
+    <p class="quiz-feedback"></p>
+  </fieldset>
+  <div class="quiz-actions">
+    <button id="quiz-submit" type="button">Check Answers</button>
+    <button id="quiz-reset" type="button" hidden>Try Again</button>
+    <span id="quiz-score" role="status" aria-live="polite"></span>
+  </div>
+</div>

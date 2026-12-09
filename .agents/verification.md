@@ -230,3 +230,14 @@ such a claim.
   and the working Scade One project under `src/lab3/solution/` (note:
   `src/lab3/starter/` has the same project files but a flattened layout that
   doesn't open in Scade One — see `.agents/scade-models.md`).
+
+## SCADE AI Lab 2 web practice quiz
+
+As of 2026-12-10, `docs/SCADE_AI_labs/lab2/lab.md` contains 11 questions
+and 33 radio choices, retaining all questions present at the start of that
+edit and renumbering them consecutively. Its sibling `index.html` grades
+only fully answered submissions, disables graded inputs, supplies textual
+correct/incorrect feedback, and resets all state on Try Again. Optional
+tracking uses `recordQuizAttempt('scade-ai-lab2', 'final-quiz', score, total)`.
+The client-visible answer attributes support self-assessment, not secured
+examination. Browser validation and limits are in `.agents/testing.md`.

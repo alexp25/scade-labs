@@ -202,8 +202,13 @@ do not use `scrollIntoView()` there — it also scrolls the page and, with
   sidebar-only scroll-spy, optional shared auth at `../../assets/js/`.
   Lab 2 has no MathJax dependency and no new CDN dependencies.
 - Portfolio card and both account/admin title maps use `scade-ai-lab2`.
-  Questions remain handout text; no instructor answer key or report is
-  published. The Markdown download link requires no login.
+  Since 2026-12-10, the 11 current Final Questions use single-choice radio
+  inputs and Check Answers/Try Again controls. `lab.md` holds question
+  markup and `data-correct` values; the page shell holds scoped styling
+  and `initQuiz()`. This is a client-side practice quiz like AI Lab 1;
+  correctness values are inspectable in the public HTML. The separate
+  instructor review/report stays private. The Markdown download requires
+  no login.
 - No slides file/widget or deployment workflow was added. Existing classic
   branch/`docs` publishing remains unchanged. Local browser checks do not
   establish that changes have reached GitHub Pages; commit/push and the

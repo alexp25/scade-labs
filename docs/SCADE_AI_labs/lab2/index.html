@@ -162,6 +162,27 @@
       .toc-sidebar { display: none; }
       .content { padding: 1.25rem 1rem 3rem; }
     }
+
+    /* Single-choice practice quiz, following SCADE AI Lab 1. */
+    #scade-ai-quiz { margin-top: 1rem; }
+    #scade-ai-quiz .quiz-q { min-width: 0; margin: 0 0 1.1rem; padding: 1rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
+    #scade-ai-quiz legend { max-width: 100%; padding: 0 .25rem; color: var(--navy); font-size: .97rem; font-weight: 600; }
+    #scade-ai-quiz .quiz-option { display: flex; align-items: flex-start; gap: .55rem; padding: .42rem .55rem; border-radius: 5px; cursor: pointer; font-size: .92rem; }
+    #scade-ai-quiz .quiz-option:hover { background: var(--ice); }
+    #scade-ai-quiz input { margin-top: .35rem; flex-shrink: 0; accent-color: var(--blue); }
+    #scade-ai-quiz .quiz-option:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+    #scade-ai-quiz .quiz-option.correct { background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+    #scade-ai-quiz .quiz-option.wrong { background: #FFEBEE; color: #B71C1C; }
+    #scade-ai-quiz .quiz-option.reveal { background: #FFF8E1; color: #BF360C; font-weight: 600; }
+    #scade-ai-quiz .quiz-feedback { margin: .5rem 0 0; font-weight: 600; }
+    #scade-ai-quiz .quiz-feedback:empty { display: none; }
+    #scade-ai-quiz .quiz-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+    #scade-ai-quiz button { padding: .55rem 1.25rem; border: 1px solid var(--blue); border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+    #quiz-submit { background: var(--blue); color: var(--white); }
+    #quiz-submit:hover:not(:disabled) { background: var(--sky); }
+    #quiz-submit:disabled { opacity: .55; cursor: default; }
+    #quiz-reset { background: transparent; color: var(--blue); }
+    #quiz-score { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -212,6 +233,7 @@ fetch('lab.md')
 
   buildTOC();
   initScrollSpy();
+  initQuiz();
   })
   .catch(err => {
     document.getElementById('lab-content').innerHTML =
@@ -221,6 +243,71 @@ fetch('lab.md')
         <code>python -m http.server 8080</code> → then open <code>http://localhost:8080</code>
       </p>`;
   });
+
+function initQuiz() {
+  const quiz = document.getElementById('scade-ai-quiz');
+  if (!quiz) return;
+  const questions = Array.from(quiz.querySelectorAll('.quiz-q'));
+  const submitBtn = quiz.querySelector('#quiz-submit');
+  const resetBtn = quiz.querySelector('#quiz-reset');
+  const scoreEl = quiz.querySelector('#quiz-score');
+
+  submitBtn.addEventListener('click', () => {
+    if (submitBtn.disabled) return;
+    const unanswered = questions.filter(q => !q.querySelector('input:checked'));
+    if (unanswered.length) {
+      scoreEl.textContent = `Please answer all ${unanswered.length} remaining question${unanswered.length > 1 ? 's' : ''}.`;
+      scoreEl.style.color = 'var(--orange)';
+      unanswered[0].querySelector('input').focus();
+      return;
+    }
+
+    let score = 0;
+    questions.forEach(q => {
+      const correct = q.dataset.correct;
+      const selected = q.querySelector('input:checked');
+      const isCorrect = selected.value === correct;
+      if (isCorrect) score++;
+      q.querySelectorAll('.quiz-option').forEach(opt => {
+        const input = opt.querySelector('input');
+        if (input.value === correct) {
+          opt.classList.add(isCorrect ? 'correct' : 'reveal');
+        } else if (input.checked) {
+          opt.classList.add('wrong');
+        }
+        input.disabled = true;
+      });
+      q.querySelector('.quiz-feedback').textContent = isCorrect
+        ? 'Correct.' : `Incorrect. Correct answer: ${correct.toUpperCase()}.`;
+    });
+
+    const total = questions.length;
+    scoreEl.textContent = `${score} / ${total} correct`;
+    scoreEl.style.color = score === total ? 'var(--green)' : score >= Math.ceil(total / 2) ? 'var(--orange)' : '#B71C1C';
+    submitBtn.disabled = true;
+    resetBtn.hidden = false;
+    if (window.recordQuizAttempt) {
+      window.recordQuizAttempt('scade-ai-lab2', 'final-quiz', score, total);
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    questions.forEach(q => {
+      q.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'wrong', 'reveal');
+        const input = opt.querySelector('input');
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelector('.quiz-feedback').textContent = '';
+    });
+    scoreEl.textContent = '';
+    scoreEl.style.color = '';
+    submitBtn.disabled = false;
+    resetBtn.hidden = true;
+    questions[0].querySelector('input').focus();
+  });
+}
 
 function slugify(text) {
   return text.toLowerCase()
