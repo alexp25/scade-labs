@@ -3,6 +3,41 @@
 Only workflows actually supported by files in this repo. Where the repo only
 partially documents a step, that's stated explicitly.
 
+## SCADE AI Lab 2 Word handout review
+
+The published Markdown snapshot is `docs/SCADE_AI_labs/lab2/lab.md`,
+converted from the on-disk Word document on 2026-12-09 and moved into the
+publishing root at the user's request. Its five images live in the sibling
+`Lab2_Model_Optimization_and_Export_for_Embedded_Deployment_assets/media/`.
+The page shell fetches `lab.md`; edit that file to change published content.
+Later Word edits require reconversion. The snapshot is the user's current
+Word version, not a restoration of the earlier reviewed content. Conversion
+and publishing validation are recorded in
+`project_docs/labs/scade-ai-lab-2-review-notes.md`.
+
+The student handout is
+`src/SCADE_AI_labs/lab2/Lab2_Model_Optimization_and_Export_for_Embedded_Deployment.docx`.
+It is separate from the published cruise-control Lab 2. Its 2026-12-06
+revision documents patient-group splits from `dataset_manifest.csv`,
+validation-only selection, corrected memory/metric calculations, complete
+two-model Pi profiles, and a builder that separates the supplied
+`Wrappper_` proxy module name from its `Wrapper_` DLL literal. Use its
+configuration and builder examples together. The notebook and standalone
+Pi sources were not changed during this document-only review and retain
+earlier splitting/naming assumptions; do not assume they are synchronized
+with the corrected handout.
+
+`Lab2_Model_Optimization_and_Export_for_Embedded_Deployment_copy.docx` is
+the user's protected original and must remain untouched. Its SHA-256 is
+recorded in `project_docs/labs/scade-ai-lab-2-review-notes.md`. The review
+report and instructor key are in
+`project_docs/labs/scade-ai-lab-2-document-review.docx`, never under `docs/`.
+The handout contains 13 single-choice questions with three options each;
+the first three adapt the existing topics and the remaining ten are new.
+Actual label/patient metadata, Scade One equivalence, and Pi timing still
+need their documented checks. Historical merged-dataset results are
+illustrative, not evidence of valid murmur detection on new patients.
+
 ## Learner: portfolio → lab
 
 1. Open `https://alexp25.github.io/scade-labs/` → `docs/index.html`.

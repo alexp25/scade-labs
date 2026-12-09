@@ -133,7 +133,7 @@ The script locates the repository relative to its own location. It uses:
 
 The projects are under
 `docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/`. The original wrappers
-are under `src/SCADE_AI_labs/lab2/Code gen <model>/Wrappper_<model>/`.
+are under `src/SCADE_AI_labs/lab2/Code gen <model>/Wrapper_<model>/`.
 The check includes the `swan_cg_files.txt` manifest; if a file is missing,
 the script reports its path. In that case, check that the job files were
 also committed and pushed to GitHub, then update the copy on the Pi.
@@ -143,7 +143,7 @@ the two header directories, and `-lm`. `-ffast-math` is not enabled.
 The sources are compiled sequentially; the script does not launch
 parallel compilation jobs.
 
-The two `Wrappper_*.c` files contain auxiliary allocation functions with
+The two `Wrapper_*.c` files contain auxiliary allocation functions with
 Windows-specific syntax. The proxies for these two stateless models call
 the models' C functions directly; those auxiliary functions are not needed
 in the Linux library and are excluded from compilation. The original C,
@@ -154,11 +154,11 @@ The outputs have the following structure:
 ```text
 generated/
   cnn_70_10_20_KT_7_convs/
-    libWrappper_cnn_70_10_20_KT_7_convs.so
-    Wrappper_cnn_70_10_20_KT_7_convs.py
+    libWrapper_cnn_70_10_20_KT_7_convs.so
+    Wrapper_cnn_70_10_20_KT_7_convs.py
   resnet50_murmur_detection/
-    libWrappper_resnet50_murmur_detection.so
-    Wrappper_resnet50_murmur_detection.py
+    libWrapper_resnet50_murmur_detection.so
+    Wrapper_resnet50_murmur_detection.py
 ```
 
 The proxy copies use the new library instead of the Windows DLL and set

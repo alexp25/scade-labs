@@ -196,7 +196,7 @@ The actual source jobs are now present under
 `resnet50_murmur_detection/jobs/codegen_e314c32/out/code/`. Weights/constants
 are in each project's `resources/constants.c`; imported math is in
 `keras_lib/resources/math_imported.c`. Original proxy folders are under
-`src/SCADE_AI_labs/lab2/Code gen <native-name>/Wrappper_<native-name>/`.
+`src/SCADE_AI_labs/lab2/Code gen <native-name>/Wrapper_<native-name>/`.
 The maintainer removed the global jobs/ ignore so these sources can be
 committed and cloned. Native outputs alone are ignored locally.
 

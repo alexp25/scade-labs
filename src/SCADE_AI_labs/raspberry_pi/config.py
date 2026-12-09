@@ -61,7 +61,7 @@ MODELS["cnn_70_10_20_KT_7_convs"] = dict(MODELS["70_10_20_KT_cnn_7_convs"])
 for name, native in NATIVE_MODELS.items():
     MODELS[name].update({
         "wrapper_dir": BASE_DIR / "generated" / name,
-        "wrapper_module": f"Wrappper_{name}",
+        "wrapper_module": f"Wrapper_{name}",
         "operator_class": f"{name}_{name}",
         "input_field": "input_layer",
         "output_field": native["output_field"],

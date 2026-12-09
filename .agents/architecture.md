@@ -143,3 +143,13 @@ acts as a static-file build/serve tool, not a templating engine. Full detail:
 - Licensed third-party documents go under `docs/` only with explicit
   maintainer approval (the IEEE 828 PDF has it, see ADR 0003).
 - Never hand-edit generated Scade One wrapper/codegen output (see above).
+
+## SCADE AI Lab 2 published source added on 2026-12-09
+
+`docs/SCADE_AI_labs/lab2/index.html` fetches its sibling `lab.md`, a moved
+snapshot of the current Word handout. Five images are stored beside it in
+`Lab2_Model_Optimization_and_Export_for_Embedded_Deployment_assets/media/`.
+This adds no build system or backend: it uses the existing static page
+pattern and optional shared auth (`scade-ai-lab2`). The portfolio links to
+it; account/admin recognize its ID. Word and Markdown are manually
+synchronized. Internal review/answer-key files remain in `project_docs/`.

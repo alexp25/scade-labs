@@ -1,5 +1,56 @@
 # Testing / validation
 
+## SCADE AI Lab 2 publishing checks on 2026-12-09
+
+- Moved Markdown and five images are byte-identical to their source;
+  both DOCX hashes unchanged. Old Markdown/assets removed from `src/`.
+- marked 9.1.6 render and local HTTP/headless Chrome checks passed:
+  seven tables, 25 code blocks, five loaded images, 34 TOC entries,
+  Final Questions navigation, portfolio navigation and relative links.
+  Desktop/mobile screenshots inspected; no mobile page overflow or
+  browser page errors. Inline JavaScript syntax checked on all four
+  changed HTML pages. `git diff --check` passed.
+- `bundle exec jekyll build --destination <tmp>` attempted in `docs/`:
+  blocked by missing locked Bundler 4.0.10 (system Ruby is 2.6).
+  No successful Jekyll build or live GitHub deployment is claimed.
+- No model/code execution or authenticated Firebase writes. Details and
+  source boundaries: `project_docs/labs/scade-ai-lab-2-review-notes.md`.
+
+## SCADE AI Lab 2 Word review on 2026-12-06
+
+Only the original Word handout, its instructor review report, and
+maintenance notes changed. Validation used extracted handout code in a
+temporary repository layout; it did not alter notebooks, native source,
+generated artifacts, or the user's protected `_copy.docx`.
+
+- Embedded Python snippets parsed; 13 questions/39 options and one keyed
+  answer per question were checked. Five original inline images remained.
+- Independently recalculated the two CNN parameter/MAC totals and the
+  ResNet total: 90,057 Conv/Dense parameters + 2,816 BN values = 92,873
+  values = 371,492 float32 bytes = 362.785 KiB. Checked memory units.
+- Synthetic 100-patient/400-file split: patient groups disjoint, both
+  classes present, all copies and memberships recorded, source hashes
+  unchanged, and nonempty-output rerun rejected. Plot helper saved a
+  populated accuracy/recall image and closed its figure.
+- The corrected embedded builder's `--check` passed against both real
+  supplied jobs and the current `Wrappper_` proxy paths. This was an input
+  check only, with no C compilation or real native inference.
+- Extracted Pi modules passed synthetic WAV/filter/STFT/tensor checks and
+  stub-proxy reset/cycle/label/error/report checks using the existing
+  repository Python environment. No training or full-dataset evaluation.
+- DOCX rendering uses the bundled Codex Python/LibreOffice runtime;
+  final page images are inspected for both deliverables. Temporary
+  scripts/renders are outside the repository. See the review note for
+  final page counts and preservation details.
+- `git diff --check` and the separate cruise-control browser/starter
+  comparison passed. No AI Lab 2 published page exists; no website source
+  changed, so Jekyll/browser checks do not apply.
+
+No real-data repartition, new accuracy evaluation, Scade One import or
+regeneration, Pi dependency installation, Linux ARM64 execution, timing,
+or RAM fit was validated. The handout's patient metadata and numerical
+equivalence procedures still require authentic data/tool/target access.
+
 **No linter, formatter, static type checker, test framework (pytest, unittest
 runner, etc.), or CI workflow exists in this repository.** Do not invent one.
 All "tests" below are plain scripts a human runs and reads printed PASS/FAIL
