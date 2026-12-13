@@ -1,0 +1,17 @@
+source,target,kind,priority,guard,target_mode
+IDLE,IDLE,strong,1,reset,restart
+IDLE,STARTING,weak,1,request,restart
+STARTING,IDLE,strong,1,reset,restart
+STARTING,WAITING,weak,1,true,restart
+WAITING,IDLE,strong,1,reset,restart
+WAITING,ERROR,strong,2,worker_error,restart
+WAITING,ERROR,strong,3,timed_out,restart
+WAITING,ERROR,strong,4,pair_ready and not scores_valid,restart
+WAITING,DISAGREEMENT,strong,5,pair_ready and scores_valid and not same_class,restart
+WAITING,ACCEPTED,strong,6,pair_ready and scores_valid and same_class,restart
+ACCEPTED,IDLE,strong,1,reset,restart
+ACCEPTED,IDLE,strong,2,acknowledge,restart
+DISAGREEMENT,IDLE,strong,1,reset,restart
+DISAGREEMENT,IDLE,strong,2,acknowledge,restart
+ERROR,IDLE,strong,1,reset,restart
+ERROR,IDLE,strong,2,acknowledge,restart
