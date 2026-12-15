@@ -176,13 +176,24 @@ do not use `scrollIntoView()` there — it also scrolls the page and, with
   `data-base="../../"`, `../../assets/js/*`. `CURRENT_LAB_ID` is `m2-labN`,
   so `course-slides.js` serves `docs/courses/m2-labN.pdf` with no widget
   change. Cross-links to the original labs are `../../labN/`.
-- `docs/courses/m2-lab1.pdf` and `docs/courses/m2-lab2.pdf` are both
-  hand-made copies of `project_docs/courses/m2/M2 Slides 1.pdf` (the two
-  labs share Lesson 1; `course-slides.js` only knows `<labId>.pdf`, so the
-  deck is duplicated rather than the widget changed) — same sync rule as
-  the `labN.pdf` decks; update both copies together.
+- `docs/courses/m2-lab1.pdf` is a hand-made copy of
+  `project_docs/courses/m2/M2 Slides 1.pdf` (Lesson 1). `docs/courses/m2-lab2.pdf`
+  was a second copy of it until 2026-12-15, when the maintainer replaced it
+  with the **Lesson 2 deck** ("Change Management and Its Implications"),
+  added directly to `docs/courses/` with no original under
+  `project_docs/courses/m2/`. M2 Lab 2 covers Lessons 1–2, so its page
+  links to Lab 1 for the Lesson 1 slides (`course-slides.js` only knows
+  `<labId>.pdf`). Do not re-copy the Lesson 1 deck over `m2-lab2.pdf`.
 - `LAB_TITLES` in `docs/admin/index.html` and `docs/account/index.html`
-  include `"m2-lab1"` and `"m2-lab2"`.
+  include `"m2-lab1"`, `"m2-lab2"` and `"m2-lab3"`.
+- `docs/courses/m2-lab3.pdf` is the Lesson 3 deck ("Verification of
+  Critical Software with Scade One"), added directly to `docs/courses/` by
+  the maintainer on 2026-12-15. There is no original under
+  `project_docs/courses/m2/`. `docs/m2/lab3/index.html` has the same
+  slot/script wiring as `docs/m2/lab2/index.html`.
+- M2 Lab 3 publishes no download: its kit is in its starter project
+  (`src/m2/lab3/starter/CruiseControl/coverage/`, linked by the page's Starter
+  Code button). Never put generated Scade code / `swan_config.h` in `docs/`.
 - `docs/m2/lab1/CMP_template_CruiseControl.docx` is **generated** (by
   `src/m2/lab1/tools/build_cmp_docs.py`) — do not edit the `.docx` by hand.
 - `docs/courses/ieee-828-2012.pdf` is a published copy of

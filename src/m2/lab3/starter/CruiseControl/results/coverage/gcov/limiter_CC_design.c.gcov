@@ -1,0 +1,42 @@
+        -:    0:Source:C:/WORKSPACE/proiecte/scade-labs/src/m2/lab3/starter/CruiseControl/jobs/codegen_21687c2/out/code/limiter_CC_design.c
+        -:    1:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:    2:** Command: swan_cg.exe config.json -student
+        -:    3:*************************************************************$ */
+        -:    4:#include "swan_sensors.h"
+        -:    5:#include "swan_consts.h"
+        -:    6:#include "limiter_CC_design.h"
+        -:    7:
+        -:    8:/* CC_design::limiter */
+function limiter_CC_design called 90 returned 100% blocks executed 86%
+       90:    9:swan_float32 limiter_CC_design(
+        -:   10:  /* input */swan_float32 input,
+        -:   11:  /* upper_limit */swan_float32 upper_limit,
+        -:   12:  /* lower_limit */swan_float32 lower_limit)
+        -:   13:{
+        -:   14:  /* output */
+        -:   15:  swan_float32 output;
+        -:   16:
+       90:   17:  if (input >= upper_limit) {
+branch  0 taken 0 (fallthrough)
+branch  1 taken 90
+condition outcomes covered 1/2
+condition  0 not covered (true)
+    #####:   18:    output = upper_limit;
+        -:   19:  }
+        -:   20:  else {
+       90:   21:    output = input;
+        -:   22:  }
+       90:   23:  if (output < lower_limit) {
+branch  0 taken 72 (fallthrough)
+branch  1 taken 18
+condition outcomes covered 2/2
+       72:   24:    output = lower_limit;
+        -:   25:  }
+       90:   26:  return output;
+        -:   27:}
+        -:   28:
+        -:   29:
+        -:   30:
+        -:   31:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:   32:** limiter_CC_design.c
+        -:   33:*************************************************************$ */

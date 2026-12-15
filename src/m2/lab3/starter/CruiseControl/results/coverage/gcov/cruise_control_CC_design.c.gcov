@@ -1,0 +1,172 @@
+        -:    0:Source:C:/WORKSPACE/proiecte/scade-labs/src/m2/lab3/starter/CruiseControl/jobs/codegen_21687c2/out/code/cruise_control_CC_design.c
+        -:    1:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:    2:** Command: swan_cg.exe config.json -student
+        -:    3:*************************************************************$ */
+        -:    4:#include "swan_sensors.h"
+        -:    5:#include "swan_consts.h"
+        -:    6:#include "cruise_control_CC_design.h"
+        -:    7:
+        -:    8:/* CC_design::cruise_control */
+function cruise_control_CC_design called 78 returned 100% blocks executed 95%
+       78:    9:void cruise_control_CC_design(
+        -:   10:  /* v_speed */swan_float32 v_speed,
+        -:   11:  /* brake */swan_float32 brake,
+        -:   12:  /* accel */swan_float32 accel,
+        -:   13:  /* on */swan_bool on,
+        -:   14:  /* res */swan_bool res,
+        -:   15:  /* set_point */swan_float32 set_point,
+        -:   16:  /* throttle */swan_float32 * restrict throttle,
+        -:   17:  outC_cruise_control_CC_design * restrict outC)
+        -:   18:{
+       78:   19:  switch (outC->mem2) {
+branch  0 taken 61
+branch  1 taken 17
+branch  2 taken 0
+       61:   20:    case SSM_st_cc_enabled_SSM1 :
+       61:   21:      if (outC->mem4) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 56
+condition outcomes covered 2/2
+        5:   22:        /* #6: */ regulator_reset_CC_design(&outC->Ctx_regulator1);
+call    0 returned 5
+        -:   23:      }
+       61:   24:      if (outC->mem4) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 56
+condition outcomes covered 2/2
+        5:   25:        outC->mem5 = swan_true;
+        -:   26:      }
+       61:   27:      outC->mem4 = swan_false;
+       61:   28:      if (outC->mem5) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 56
+condition outcomes covered 2/2
+        5:   29:        outC->mem1 = SSM_st_cc_active_SSM2;
+        -:   30:      }
+       61:   31:      if (outC->mem5) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 56
+condition outcomes covered 2/2
+        5:   32:        outC->mem3 = swan_false;
+        -:   33:      }
+       61:   34:      if (outC->mem5) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 56
+condition outcomes covered 2/2
+        5:   35:        outC->mem5 = swan_false;
+        -:   36:      }
+       61:   37:      switch (outC->mem1) {
+branch  0 taken 16
+branch  1 taken 45
+branch  2 taken 0
+       16:   38:        case SSM_st_cc_standby_SSM2 :
+       16:   39:          outC->mem3 = res && brake < swan_lit_float32(10.0);
+branch  0 taken 1 (fallthrough)
+branch  1 taken 15
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0
+condition outcomes covered 3/4
+condition  1 not covered (false)
+       16:   40:          *throttle = accel;
+       16:   41:          if (outC->mem3) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 15
+condition outcomes covered 2/2
+        1:   42:            outC->mem1 = SSM_st_cc_active_SSM2;
+        -:   43:          }
+        -:   44:          else {
+       15:   45:            outC->mem1 = SSM_st_cc_standby_SSM2;
+        -:   46:          }
+       16:   47:          break;
+       45:   48:        case SSM_st_cc_active_SSM2 :
+       45:   49:          if (outC->mem3) {
+branch  0 taken 1 (fallthrough)
+branch  1 taken 44
+condition outcomes covered 2/2
+        1:   50:            /* #6: */ regulator_reset_CC_design(&outC->Ctx_regulator1);
+call    0 returned 1
+        -:   51:          }
+        -:   52:          /* #6: */
+       45:   53:          regulator_CC_design(
+call    0 returned 45
+        -:   54:            set_point,
+        -:   55:            v_speed,
+        -:   56:            throttle,
+        -:   57:            &outC->Ctx_regulator1);
+       45:   58:          outC->mem3 = brake > swan_lit_float32(10.0) || accel > swan_lit_float32(10.0);
+branch  0 taken 42 (fallthrough)
+branch  1 taken 3
+branch  2 taken 0 (fallthrough)
+branch  3 taken 42
+condition outcomes covered 3/4
+condition  1 not covered (true)
+       45:   59:          if (outC->mem3) {
+branch  0 taken 3 (fallthrough)
+branch  1 taken 42
+condition outcomes covered 2/2
+        3:   60:            outC->mem1 = SSM_st_cc_standby_SSM2;
+        -:   61:          }
+        -:   62:          else {
+       42:   63:            outC->mem1 = SSM_st_cc_active_SSM2;
+        -:   64:          }
+       45:   65:          break;
+    #####:   66:        default :
+        -:   67:          /* this default branch is unreachable */
+    #####:   68:          break;
+        -:   69:      }
+       61:   70:      outC->mem2 = SSM_st_cc_enabled_SSM1;
+       61:   71:      break;
+       17:   72:    case SSM_st_cc_disabled_SSM1 :
+       17:   73:      outC->mem4 = on;
+       17:   74:      *throttle = accel;
+       17:   75:      if (on) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 12
+condition outcomes covered 2/2
+        5:   76:        outC->mem2 = SSM_st_cc_enabled_SSM1;
+        -:   77:      }
+        -:   78:      else {
+       12:   79:        outC->mem2 = SSM_st_cc_disabled_SSM1;
+        -:   80:      }
+       17:   81:      break;
+    #####:   82:    default :
+        -:   83:      /* this default branch is unreachable */
+    #####:   84:      break;
+        -:   85:  }
+       78:   86:}
+        -:   87:
+        -:   88:#ifndef SWAN_USER_DEFINED_INIT
+function cruise_control_init_CC_design called 6 returned 100% blocks executed 100%
+        6:   89:void cruise_control_init_CC_design(
+        -:   90:  outC_cruise_control_CC_design * restrict outC)
+        -:   91:{
+        6:   92:  /* #6: */ regulator_init_CC_design(&outC->Ctx_regulator1);
+call    0 returned 6
+        6:   93:  outC->mem1 = SSM_st_cc_active_SSM2;
+        6:   94:  outC->mem3 = swan_false;
+        6:   95:  outC->mem5 = swan_true;
+        6:   96:  outC->mem4 = swan_false;
+        6:   97:  outC->mem2 = SSM_st_cc_disabled_SSM1;
+        6:   98:}
+        -:   99:#endif /* SWAN_USER_DEFINED_INIT */
+        -:  100:
+        -:  101:
+        -:  102:#ifndef SWAN_NO_EXTERN_CALL_TO_RESET
+function cruise_control_reset_CC_design called 0 returned 0% blocks executed 0%
+    #####:  103:void cruise_control_reset_CC_design(
+        -:  104:  outC_cruise_control_CC_design * restrict outC)
+        -:  105:{
+    #####:  106:  /* #6: */ regulator_reset_CC_design(&outC->Ctx_regulator1);
+call    0 never executed
+    #####:  107:  outC->mem5 = swan_true;
+    #####:  108:  outC->mem4 = swan_false;
+    #####:  109:  outC->mem2 = SSM_st_cc_disabled_SSM1;
+    #####:  110:}
+        -:  111:#endif /* SWAN_NO_EXTERN_CALL_TO_RESET */
+        -:  112:
+        -:  113:
+        -:  114:
+        -:  115:
+        -:  116:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:  117:** cruise_control_CC_design.c
+        -:  118:*************************************************************$ */

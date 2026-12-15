@@ -102,7 +102,7 @@
 
     const reqs = has(/^requirements\//i);
     rule("requirements", "Requirements are under configuration (requirements/)", reqs.length,
-      reqs.length ? list(reqs) : "no files under requirements/", "Commit your requirements (Lab 3 Part 8) under requirements/.");
+      reqs.length ? list(reqs) : "no files under requirements/", "Commit your requirements document (Word or Markdown, Lab 3 Part 8) under requirements/.");
 
     const sproj = has(/\.sproj$/i), swan = has(/\.swan$/i);
     rule("model", "Scade One model is under configuration (*.sproj + *.swan)", sproj.length && swan.length,

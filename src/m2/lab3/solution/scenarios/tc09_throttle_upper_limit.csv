@@ -1,0 +1,7 @@
+cycle,on,set,v_speed,brake,accel,res,set_point,expected_throttle,req,note
+1,True,False,20.0,0.0,0.300,False,0.000,0.300,REQ-01,cc_disabled on this cycle: throttle mirrors accel; on -> cc_enabled
+2,True,False,20.0,0.0,0.300,False,120.000,100.000,REQ-08,set_point far above v_speed: regulator demand > 100 must be clamped to max_throttle = 100
+3,True,False,20.0,0.0,0.300,False,120.000,100.000,REQ-08,integrator (pre + limiter at +100) also saturates here - closes the 'input >= upper_limit' gap
+4,True,False,20.0,0.0,0.300,False,120.000,100.000,REQ-08,
+5,True,False,20.0,0.0,0.300,False,120.000,100.000,REQ-08,
+6,True,False,20.0,0.0,0.300,False,120.000,100.000,REQ-08,

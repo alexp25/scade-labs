@@ -312,6 +312,104 @@ edited to match the current structure.**
   checked in a browser — diagnosis is from the code (see changelog).
 - **Not done:** either page in a real browser.
 
+## Module 2 · Lab 3: coverage kit, page (run 2026-12-15)
+
+How to re-run (needs the Lab 4 generated code under
+`src/lab4/starter/CruiseControl/jobs/*/out/code/`, which is gitignored, plus
+any GCC 14+ / matching gcov; always on a **copy**, see
+`src/m2/lab3/README.md`):
+
+```
+python run_coverage.py                                      # from <copy>/CruiseControl/coverage
+python run_coverage.py --scenarios ../scenarios <repo>/src/m2/lab3/solution/scenarios
+```
+
+Actually run this session:
+
+- **Windows, Scade One Student v261 bundled MinGW GCC 14.1.0 + gcov:**
+  `run_coverage.py` end-to-end on a scratch copy of the Lab 4 project
+  (path with spaces). Baseline tc01–tc06: 69/80 statements, 31/36
+  branches, 27/30 MC/DC, 6/7 functions, 5 failed checkpoints, exit 1.
+  With `solution/scenarios`: 76/80, 34/36, 30/30, 7/7; only the two
+  `default:` cases remain. `--export-generated` produced
+  `coverage/generated/` (12 files).
+- Driver vs Lab 4's Python wrapper: same 30 checkpoints, same 5
+  failures, max |Δthrottle| 3.2e-10 against `results/summary.csv`.
+- **Activity 3B `manual_gcov.py`** (replaced the original PowerShell
+  commands, which had also been run verbatim): `tools`, `build`, `run` tc01,
+  `report` → 28.81 % lines of `cruise_control_CC_design.c`; `run` tc03
+  without `clean` → 79.66 %; `clean` + tc01 → 28.81 % again;
+  `report limiter_CC_design.c` → 0.00 % after tc01 alone, 85.71 % after
+  tc01+tc03 with only line 18 (`output = upper_limit`) `#####`. Run on
+  Windows (bundled GCC 14.1.0) and on Linux (`gcc:14` Docker, using only
+  `coverage/generated/`), identical figures.
+- **Linux, `gcc:14` Docker image (GCC 14.4.0, Python 3.13):** same kit
+  using only `coverage/generated/` (no `jobs/`, no Scade One), which is
+  the CI scenario. Figures identical to Windows. `--fail-under-*` honoured.
+  `--html` with gcovr 8.9 wrote `results/coverage/html/index.html`.
+  gcovr could **not** be installed on Windows here (no package index
+  reachable); the "gcovr not installed → skipped" path was exercised.
+- **Starter job definition:** a scratch copy of `src/m2/lab3/starter/
+  CruiseControl/` without `jobs/` reproduces the maintainer's error
+  (`pycodewrap`: "no CodeGeneration kind job named CodeGenerationJob_CC").
+  With only `jobs/codegen_21687c2/.sjob` added, the job is found (error
+  becomes "code is not generated for job", as expected before the job is
+  run). `tools/swan_cg.exe config.json -student` failed with
+  "ANSYS LICENSE MANAGER ERROR: Could not connect to license server", so
+  command-line code generation is not available here. `git check-ignore`
+  confirms: `.sjob` tracked; `config.json`, `cg_log.json`, `out/**` ignored;
+  `src/lab4/.../jobs/` still fully ignored. **Not verified:** opening the
+  starter in the Scade One IDE and running the job there.
+- *(Historical: the zip and `build_kit_zip.py` were removed later the same
+  day; the kit now ships only in `src/m2/lab3/starter/CruiseControl/coverage/`.)*
+  `build_kit_zip.py` run twice: identical MD5 (deterministic); every zip
+  member equals its `src/` file (CRLF-normalised).
+- Page: `node --check` on the inline script of `docs/m2/lab3/index.html`;
+  quiz: 10 questions, `name="qN"` matches position, every `data-correct`
+  is an existing option, key `bcadcadbac`; every relative markdown link in
+  `lab.md` resolves; no answer-key token (`tc07`–`tc11` names,
+  `REQ-DER-02`, `coverage_findings`) in `docs/m2/lab3/`.
+- `bundle exec jekyll build --destination <tmp>` succeeded; output has
+  `m2/lab3/{index.html, lab.md, coverage_kit.zip}` (zip byte-identical) and
+  the portfolio links `./m2/lab3/`.
+- Follow-up (slides added, same day): `node --check` on the inline
+  scripts again; `course-slides.js`/`auth-header.js` paths resolve;
+  `docs/courses/m2-lab3.pdf` exists for `CURRENT_LAB_ID = 'm2-lab3'`;
+  Jekyll output contains `courses/m2-lab3.pdf`. The deck was read as text
+  (`pdftotext`) to check consistency with `lab.md`. The viewer modal was
+  not opened in a browser.
+- **Not done:** the page in a real browser, `marked` rendering of
+  `lab.md`, the GitHub Actions workflow on GitHub (`ubuntu-24.04`,
+  `gcc-14`), a run on macOS.
+
+## Module 2 · Lab 2 — change management part + diagrams (run 2026-12-15)
+
+- `docs/m2/lab1/lab.md` and `docs/m2/lab2/lab.md` rendered with
+  `marked@9.1.6` in Node: Lab 2 has 3 `<figure class="diagram">` with 3
+  raw `<svg>` (no escaped HTML, no SVG wrapped in `<p>`), the
+  `#repo-checker` placeholder, headings 2A–2H; Lab 1 headings 1A–1F
+  unchanged. Each SVG parses as XML (`xml.etree`).
+- Each SVG screenshotted alone with headless Edge, and the whole page
+  served by `python -m http.server` from `docs/` and screenshotted with
+  headless Edge (1300 px wide): diagrams scale into the content column,
+  labels do not overlap (the flow diagram's legend was fixed after the
+  first screenshot). Not clicked through in an interactive browser.
+- `node --check` on `repo-checker.js` and on the inline `<script>` of
+  `docs/m2/lab2/index.html`. Checker fixtures: a compliant snapshot that
+  follows the new flow (`.docx` requirements, `release/1.0`, two baseline
+  tags) → 14/14; empty repo → only `public`; `parseRepoUrl` ok.
+- Every relative markdown link in both `lab.md` files resolves on disk; the
+  two in-page anchors match `slugify()` of unchanged headings.
+- `bundle exec jekyll build --destination <tmp>` succeeded (only the
+  pre-existing Cayman Sass warnings); `m2/lab2/{index.html, lab.md,
+  repo-checker.js}` and `courses/m2-lab2.pdf` are in the output,
+  `lab.md` and the deck byte-identical to the sources.
+- **Not done:** the new git/GitHub steps (issue template,
+  `release/1.0` flow, `baseline/req-v1.1`) were not run against a real
+  GitHub repository; the build record's tool versions were taken from
+  `src/lab4/starter/CruiseControl/{requirements.txt,
+  generate_python_wrapper.bat}`, not from a Scade One run.
+
 ## Manual/visual checks
 
 - No student-facing page exposes instructor solution content: confirmed by

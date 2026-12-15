@@ -1,0 +1,8 @@
+cycle,on,set,v_speed,brake,accel,res,set_point,reset,expected_throttle,req,note
+1,True,False,0.0,0.0,0.300,False,0.000,False,,,activate
+2,True,False,28.0,0.0,0.300,False,0.000,False,,,cc_active
+3,True,False,46.2,0.0,0.300,False,0.000,False,,,
+4,True,False,58.0,0.0,0.300,False,0.000,False,,,
+5,True,False,65.7,0.0,0.300,False,0.000,False,,,
+6,True,False,70.7,0.0,0.400,False,0.000,True,0.400,REQ-DER-02,"host calls reset before this cycle: CC restarts in cc_disabled, throttle mirrors accel - closes the 'reset never called' gap"
+7,True,False,72.0,0.0,0.400,False,0.000,False,,,on still true -> cc_enabled again (regulator reset on entry)

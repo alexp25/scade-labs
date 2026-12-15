@@ -1,0 +1,154 @@
+kind,file,line,item,covered_by_all,tc01_cc_disabled_passthrough,tc02_cc_active_regulates,tc03_brake_suspends,tc04_set_without_res_stays_suspended,tc05_res_resumes,tc06_cc_off
+functions,cruise_control_CC_design.c,9,cruise_control_CC_design,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,9,,1,1,1,1,1,1,1
+branches,cruise_control_CC_design.c,19,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,19,b1,1,1,1,1,1,1,1
+branches,cruise_control_CC_design.c,19,b2,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,19,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,20,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,21,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,21,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,21,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,21,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,21,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,22,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,24,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,24,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,24,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,24,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,24,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,25,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,27,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,28,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,28,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,28,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,28,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,28,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,29,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,31,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,31,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,31,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,31,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,31,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,32,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,34,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,34,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,34,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,34,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,34,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,35,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,37,b0,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,37,b1,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,37,b2,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,37,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,38,,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,39,b0,1,0,0,0,0,1,0
+branches,cruise_control_CC_design.c,39,b1,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,39,b2,1,0,0,0,0,1,0
+branches,cruise_control_CC_design.c,39,b3,0,0,0,0,0,0,0
+MC/DC outcomes,cruise_control_CC_design.c,39,d0c0F,1,0,0,1,1,1,0
+MC/DC outcomes,cruise_control_CC_design.c,39,d0c0T,1,0,0,0,0,1,0
+MC/DC outcomes,cruise_control_CC_design.c,39,d0c1F,0,0,0,0,0,0,0
+MC/DC outcomes,cruise_control_CC_design.c,39,d0c1T,1,0,0,0,0,1,0
+statements,cruise_control_CC_design.c,39,,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,40,,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,41,b0,1,0,0,0,0,1,0
+branches,cruise_control_CC_design.c,41,b1,1,0,0,1,1,1,0
+MC/DC outcomes,cruise_control_CC_design.c,41,d0c0F,1,0,0,1,1,1,0
+MC/DC outcomes,cruise_control_CC_design.c,41,d0c0T,1,0,0,0,0,1,0
+statements,cruise_control_CC_design.c,41,,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,42,,1,0,0,0,0,1,0
+statements,cruise_control_CC_design.c,45,,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,47,,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,48,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,49,b0,1,0,0,0,0,1,0
+branches,cruise_control_CC_design.c,49,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,49,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,49,d0c0T,1,0,0,0,0,1,0
+statements,cruise_control_CC_design.c,49,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,50,,1,0,0,0,0,1,0
+statements,cruise_control_CC_design.c,53,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,58,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,58,b1,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,58,b2,0,0,0,0,0,0,0
+branches,cruise_control_CC_design.c,58,b3,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,58,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,58,d0c0T,1,0,0,1,1,1,0
+MC/DC outcomes,cruise_control_CC_design.c,58,d0c1F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,58,d0c1T,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,58,,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,59,b0,1,0,0,1,1,1,0
+branches,cruise_control_CC_design.c,59,b1,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,59,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,cruise_control_CC_design.c,59,d0c0T,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,59,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,60,,1,0,0,1,1,1,0
+statements,cruise_control_CC_design.c,63,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,65,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,66,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,68,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,70,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,71,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,72,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,73,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,74,,1,1,1,1,1,1,1
+branches,cruise_control_CC_design.c,75,b0,1,0,1,1,1,1,1
+branches,cruise_control_CC_design.c,75,b1,1,1,0,0,0,0,0
+MC/DC outcomes,cruise_control_CC_design.c,75,d0c0F,1,1,0,0,0,0,0
+MC/DC outcomes,cruise_control_CC_design.c,75,d0c0T,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,75,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,76,,1,0,1,1,1,1,1
+statements,cruise_control_CC_design.c,79,,1,1,0,0,0,0,0
+statements,cruise_control_CC_design.c,81,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,82,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,84,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,86,,1,1,1,1,1,1,1
+functions,cruise_control_CC_design.c,89,cruise_control_init_CC_design,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,89,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,92,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,93,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,94,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,95,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,96,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,97,,1,1,1,1,1,1,1
+statements,cruise_control_CC_design.c,98,,1,1,1,1,1,1,1
+functions,cruise_control_CC_design.c,103,cruise_control_reset_CC_design,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,103,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,106,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,107,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,108,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,109,,0,0,0,0,0,0,0
+statements,cruise_control_CC_design.c,110,,0,0,0,0,0,0,0
+functions,limiter_CC_design.c,9,limiter_CC_design,1,0,1,1,1,1,1
+statements,limiter_CC_design.c,9,,1,0,1,1,1,1,1
+branches,limiter_CC_design.c,17,b0,0,0,0,0,0,0,0
+branches,limiter_CC_design.c,17,b1,1,0,1,1,1,1,1
+MC/DC outcomes,limiter_CC_design.c,17,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,limiter_CC_design.c,17,d0c0T,0,0,0,0,0,0,0
+statements,limiter_CC_design.c,17,,1,0,1,1,1,1,1
+statements,limiter_CC_design.c,18,,0,0,0,0,0,0,0
+statements,limiter_CC_design.c,21,,1,0,1,1,1,1,1
+branches,limiter_CC_design.c,23,b0,1,0,1,1,1,1,1
+branches,limiter_CC_design.c,23,b1,1,0,1,1,1,1,1
+MC/DC outcomes,limiter_CC_design.c,23,d0c0F,1,0,1,1,1,1,1
+MC/DC outcomes,limiter_CC_design.c,23,d0c0T,1,0,1,1,1,1,1
+statements,limiter_CC_design.c,23,,1,0,1,1,1,1,1
+statements,limiter_CC_design.c,24,,1,0,1,1,1,1,1
+statements,limiter_CC_design.c,26,,1,0,1,1,1,1,1
+functions,regulator_CC_design.c,10,regulator_CC_design,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,10,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,20,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,24,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,25,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,26,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,27,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,28,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,31,,1,0,1,1,1,1,1
+functions,regulator_CC_design.c,34,regulator_init_CC_design,1,1,1,1,1,1,1
+statements,regulator_CC_design.c,34,,1,1,1,1,1,1,1
+statements,regulator_CC_design.c,36,,1,1,1,1,1,1,1
+statements,regulator_CC_design.c,37,,1,1,1,1,1,1,1
+functions,regulator_CC_design.c,41,regulator_reset_CC_design,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,41,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,43,,1,0,1,1,1,1,1
+statements,regulator_CC_design.c,44,,1,0,1,1,1,1,1

@@ -21,6 +21,10 @@ Configuration Management (CM) is the discipline that makes those questions answe
 
 In [Module 2 · Lab 2](../lab2/) you then carry the plan out: you put the project under configuration on **GitHub** and let the page check your public repository against the plan.
 
+> **You do not start from a blank page.** A Word template of the plan is provided — already structured along IEEE 828, partially filled in for the Cruise Control project, with every gap marked by a red **TODO**. Download it now and keep it open while you work through the activities:
+>
+> **[⬇ CMP_template_CruiseControl.docx](CMP_template_CruiseControl.docx)**
+
 ---
 
 # Learning Objectives
@@ -84,6 +88,8 @@ IEEE Std 828-2012 defines CM as a set of lower-level processes — planning, man
 Activities 1A–1D below walk through the four decisions that matter most. Read each one, then complete the corresponding section of the template.
 
 ## Activity 1A — Configuration identification
+
+> Write your answers directly in the **[template](CMP_template_CruiseControl.docx)** you downloaded — each activity names the template section it fills.
 
 IEEE 828 asks for three things here: a **structure** of CIs, a **naming convention** that makes each one unique (and can accommodate multiple versions), and a **controlled repository** they live in.
 

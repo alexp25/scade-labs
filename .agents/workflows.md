@@ -278,23 +278,62 @@ writing.
    end of 1E (FormSubmit, or the **Email it instead** `mailto:` fallback),
    take `#cm-quiz` (1F).
 
-## Learner: Module 2 · Lab 2 — configuration management on GitHub
+## Learner: Module 2 · Lab 2 — configuration and change management on GitHub
 
-1. Prerequisites: the completed CMP from M2 Lab 1, the Lab 4
+Two sessions: 1–3 below are Lesson 1 (configuration), 4–5 are Lesson 2
+(change management).
+
+1. Prerequisites: the completed CMP from M2 Lab 1 (the page re-links the
+   template `../lab1/CMP_template_CruiseControl.docx`), the Lab 4
    `CruiseControl/` folder; a GitHub account.
 2. "Getting Started with Git" (skippable if already set up): install Git,
    set `user.name`/`user.email`/`init.defaultBranch main`, sign in to GitHub
    (Git Credential Manager on Windows, `gh auth login` elsewhere), read the
    four-places model and the command table, run the Step 6 practice in a
    throw-away `git-practice/` folder.
-3. Create a public repo with `requirements/`, the unchanged Lab 4
-   `CruiseControl/` folder, `verification/`, `docs/CMP_CruiseControl.docx`
-   and a Scade-aware `.gitignore` (2A); tag `baseline/req-v1.0`, create
-   `develop`, protect `main` (2B); run one change through issue →
-   `feature/REQ-07-…` → traced commits → PR → `develop` → `main` →
-   `v1.0.0` + GitHub Release (2C); write the traceability chain in the
-   README (2D).
-4. Paste the repo URL into the checker (Activity 2E), fix failures, re-check.
+3. Create a public repo with `requirements/` (the requirements document,
+   `.docx` or `.md`, with a revision history; `CruiseControl/requirements.txt`
+   is the Python deps file, not this), the unchanged Lab 4 `CruiseControl/`
+   folder, `verification/`, `docs/CMP_CruiseControl.docx` and a Scade-aware
+   `.gitignore` (2A); tag `baseline/req-v1.0` on the requirements document,
+   create `develop`, protect `main` (2B).
+4. Change management on one change to REQ-07 (make it measurable): issue
+   with impact analysis → `feature/REQ-07-…` → requirement rev 1.1 + `tc07`
+   scenario → regression run → reviewed PR into `develop` →
+   `baseline/req-v1.1` (2C); `release/1.0` + rebuild from controlled inputs
+   + `verification/BUILD.md` (2D); PR `release/1.0 → main`, `v1.0.0`, GitHub
+   Release with manifest and evidence, merge `main` back into `develop` (2E);
+   change traceability chain in the README (2F); FCA/PCA audit table in the
+   README (2G).
+5. Paste the repo URL into the checker (Activity 2H), fix failures, re-check.
+
+## Learner: Module 2 · Lab 3: verification, validation and coverage
+
+1. Prerequisites: the Lab 4 `CruiseControl/` project with code generated
+   (`CodeGenerationJob_CC` → `jobs/*/out/code/`), Scade One Student
+   installed (for its bundled GCC/gcov), Python 3.
+2. 3A: the M2 Lab 3 starter (`src/m2/lab3/starter/CruiseControl/`) is
+   the Lab 4 project with `coverage/` and the predefined
+   `CodeGenerationJob_CC` (`jobs/codegen_21687c2/.sjob`); students run the
+   job in the IDE, then work in it, or copy `coverage/` into their own
+   `CruiseControl/`. 3B: one
+   step-by-step instrumented build + `gcov -b -c -g` with
+   `python manual_gcov.py tools|build|run|report|clean` (prints each command;
+   same on Windows/Linux/macOS). 3C: `python run_coverage.py` baseline. 3D: classify every gap in
+   `coverage_analysis_template.md`. 3E: new requirement-based scenario CSVs
+   in `CruiseControl/scenarios/`, re-run. 3F: failures coverage cannot show
+   + MC/DC vector sets. 3G (optional): `--export-generated`, copy
+   `ci/coverage.yml` to `.github/workflows/`, PR. 3H: `#vv-quiz`.
+3. Hand-in: `coverage_analysis.md` + new scenarios (+ kit) committed to the
+   M2 repository through a pull request.
+
+## Maintainer: changing the Module 2 · Lab 3 coverage kit
+
+1. Edit `src/m2/lab3/starter/CruiseControl/coverage/`.
+2. Re-run the kit on a **copy** of the Lab 4 project (both the baseline and
+   the `solution/scenarios` run, see `src/m2/lab3/README.md`) and update
+   `docs/m2/lab3/lab.md` and `src/m2/lab3/solution/coverage_findings.md`
+   if output, options or figures changed.
 
 ## Maintainer: regenerating the Module 2 · Lab 1 CMP documents
 

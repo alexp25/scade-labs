@@ -1,0 +1,46 @@
+# GitHub Actions workflow -- Module 2 Lab 3, Activity 3G (optional).
+# Copy this file to .github/workflows/coverage.yml at the ROOT of your
+# repository (the one from Module 2 Lab 2, with CruiseControl/ at its root).
+#
+# On every push and pull request it compiles the generated C code with
+# coverage, replays every scenario, and fails the check if a requirement
+# checkpoint fails or coverage drops under the thresholds below.
+#
+# Prerequisite: GitHub's runner has no Scade One and your jobs/ folder is
+# .gitignored, so first run (on your PC, after code generation):
+#     python run_coverage.py --export-generated
+# and commit CruiseControl/coverage/generated/ as a GENERATED item.
+name: coverage
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-and-measure:
+    runs-on: ubuntu-24.04            # ships gcc-14, needed for MC/DC (-fcondition-coverage)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gcovr (HTML report only; run_coverage.py itself needs no packages)
+        run: pip install gcovr
+
+      - name: Verification + structural coverage of the generated code
+        working-directory: CruiseControl/coverage
+        run: >
+          python run_coverage.py
+          --gcc gcc-14 --gcov gcov-14
+          --html
+          --fail-under-statements 90
+          --fail-under-branches 90
+
+      - name: Keep the report as a build artifact
+        if: always()                   # also when the gate failed -- that is when you need it
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: CruiseControl/results/coverage/

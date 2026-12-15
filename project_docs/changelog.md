@@ -5,6 +5,117 @@ maintainer documentation. One entry per work session. Newest first.
 
 ---
 
+## 2026-12-15 — Module 2 · Lab 2: change management part (Lesson 2), diagrams, requirements document baseline
+
+### Summary for reporting
+
+Maintainer review of the Lesson 1 labs plus the new Lesson 2 deck
+("Change Management and Its Implications", now `docs/courses/m2-lab2.pdf`).
+M2 Lab 2 now covers Lessons 1–2 (2 × 2 h) and is renamed "Configuration and
+Change Management of a Scade One Project on GitHub". Decisions with the
+maintainer: Lesson 2 is a new part of Lab 2, not a new lab (CI/CD stays in
+M2 Lab 3 Part 6); the requirements document may be Word or Markdown; the
+trace activity moves into the change-management part.
+
+### Changes
+
+- `docs/m2/lab1/lab.md`: template download callout at the end of Context,
+  reminder at the start of Activity 1A.
+- `docs/m2/lab2/lab.md`: new header/context/objectives/recap rows; Step 4
+  gets a "Why four places?" table and an inline SVG diagram (replacing the
+  ASCII art); Step 5 gets a commit-graph SVG (branch/merge/tag/push/pull);
+  2A requirements document (`.docx` or `.md`, revision history) vs the
+  Python deps `requirements.txt`, template re-link; 2B baseline names the
+  requirements document. New part "Change Management: from Request to
+  Controlled Release" with recap + flow SVG and Activities 2C change
+  control (REQ-07 made measurable; issue template with impact analysis;
+  `baseline/req-v1.1`), 2D build management (`release/1.0`,
+  `verification/BUILD.md`), 2E release management, 2F change traceability
+  (was 2D), 2G FCA/PCA audit, 2H checker (was 2E). Summary and hand-in
+  updated.
+- `docs/m2/lab2/index.html`: new title/header/footer, Lessons 1–2,
+  `.diagram` CSS. `repo-checker.js`: `requirements` hint text only (rules
+  unchanged). `docs/index.html` card, `docs/account/index.html`
+  `LAB_TITLES`.
+- `docs/m2/lab3/lab.md` 3E: continue scenario numbering after a Lab 2
+  `tc07`.
+- Docs: `.agents/{lab-map, publishing, workflows, domain, verification,
+  architecture, testing}.md`, ADR 0003 note, `project_docs/labs/{m2-lab2-…,
+  m2-lab1-…, portfolio-map}.md`, `docs/changelog/changelog.md`.
+
+### Validation
+
+See `.agents/testing.md` → "Module 2 · Lab 2 — change management part".
+Jekyll build succeeded. Not walked through on a real GitHub repository.
+
+---
+
+## 2026-12-15 — Module 2 · Lab 3: verification, validation and structural coverage of generated C
+
+### Summary for reporting
+
+New lab `m2-lab3` from the instructor's Lesson 3 notes (verification →
+CI/CD → automation; coverage at C level on the generated code with gcov,
+driven by the test scenarios; Scade model coverage is not in the Student
+edition; "use Python"). Key finding: Scade One Student v261 ships GCC/gcov
+14.1.0, which has MC/DC (`-fcondition-coverage`), so students need nothing
+new. The lab compiles the Lab 4 generated C with instrumentation, replays
+the Lab 4 scenario CSVs through a C driver, and a stdlib-only Python script
+reports verification + statement/branch/MC/DC coverage + a gap worklist.
+The shipped Lab 4 model's defects (missing `not on` transition, REQ-02 not
+implemented, `accel` guard mis-traced) became the "what coverage cannot
+show" lesson. Design: ADR 0004.
+
+### Changes
+
+- New `docs/m2/lab3/{index.html, lab.md, coverage_kit.zip}`. Activities
+  3A–3H, `#vv-quiz` (10 questions).
+- Follow-up: new starter project `src/m2/lab3/starter/CruiseControl/`, a
+  byte-identical copy of the git-tracked Lab 4 starter project plus
+  `coverage/` (the kit; its only copy). `src/lab4/` is unchanged (a brief
+  variant that put the kit in the Lab 4 starter was reverted). 3A step 2 now
+  points to the starter.
+- Follow-up: the starter now ships the job definition
+  `jobs/codegen_21687c2/.sjob` (root `.gitignore` un-ignores only that file
+  for this starter), fixing "no CodeGeneration kind job named
+  CodeGenerationJob_CC". 3A reordered (1 get the starter, 2 run the job in
+  the IDE) and corrected: `generate_python_wrapper.bat` does not generate
+  code, and the Student edition has no command-line code generation. No student had downloaded the
+  repository yet, so `docs/m2/lab3/coverage_kit.zip` and
+  `src/m2/lab3/tools/build_kit_zip.py` were removed. The M2 Lab 3 page got
+  the Starter Code button (to `src/m2/lab3/starter`). ADR 0004 item 4 amended.
+- Follow-up: Activity 3B (and the 3A compiler check) no longer use
+  PowerShell. New kit file `manual_gcov.py` runs the gcov steps one at a
+  time (`tools` / `build` / `run <csv>` / `report [file.c]` / `clean`) and
+  prints each gcc/gcov command, so 3B works the same on Windows, Linux and
+  macOS. New 3B question 4 (per-file report of the limiter). The other
+  `py -3` / PowerShell blocks in `lab.md` became `python`.
+- Follow-up: the maintainer added `docs/courses/m2-lab3.pdf` (Lesson 3 deck).
+  The page now has the Course Slides button (same wiring as M2 Lab 2).
+  `lab.md` names the lesson after the deck and links to it in three places:
+  the interlock example, "same logical execution cycle" (3F) and
+  regression/baselines (3G).
+- New `src/m2/lab3/`: `starter/coverage/{cc_test_driver.c, run_coverage.py,
+  coverage_analysis_template.md, ci/coverage.yml, README.txt, .gitignore}`,
+  `tools/build_kit_zip.py`, `solution/{coverage_findings.md,
+  scenarios/tc07–tc11}`, `README.md`.
+- `docs/index.html` (Module 2 card 3), `docs/admin/index.html`,
+  `docs/account/index.html` (`m2-lab3` labels).
+- Docs: `.agents/{lab-map, architecture, domain, publishing, python,
+  verification, scade-models, integrations, workflows, testing}.md`, new
+  ADR 0004, new `project_docs/labs/m2-lab3-verification-coverage.md`,
+  `project_docs/labs/portfolio-map.md`, `docs/changelog/changelog.md`.
+- Nothing under `src/lab4/` was modified; its model defects are documented,
+  not fixed.
+
+### Validation
+
+See `.agents/testing.md` → "Module 2 · Lab 3". Kit run on Windows (bundled
+GCC 14.1) and Linux (GCC 14.4, Docker) with identical figures; Jekyll build
+ok. Not tested in a real browser; the GitHub Actions workflow was not run.
+
+---
+
 ## 2026-10-30 — Module 2: the CM lab split into Lab 1 (plan) and Lab 2 (GitHub + checker)
 
 ### Summary for reporting

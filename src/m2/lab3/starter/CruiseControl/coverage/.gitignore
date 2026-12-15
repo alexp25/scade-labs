@@ -1,0 +1,4 @@
+# Build products of run_coverage.py -- rebuilt on every run, not configuration items.
+build/
+# Scratch folder of the manual gcov run (Activity 3B).
+manual/

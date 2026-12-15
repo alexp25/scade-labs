@@ -1,0 +1,9 @@
+cycle,on,set,v_speed,brake,accel,res,set_point,expected_throttle,req,note
+1,True,False,100.0,0.0,0.300,False,0.000,,,activate
+2,True,False,110.0,0.0,0.300,False,0.000,,,cc_active
+3,True,False,120.0,0.0,0.300,False,0.000,,,
+4,True,False,128.0,0.0,0.300,False,0.000,,,
+5,True,False,133.0,0.0,0.300,False,0.000,,,v_speed > 130 km/h: REQ-02 requires deactivation
+6,True,False,136.0,0.0,0.300,False,0.000,0.300,REQ-02,deactivated: throttle must mirror accel - EXPECTED TO FAIL: no generated code compares v_speed with 130
+7,True,False,138.0,0.0,0.300,False,0.000,0.300,REQ-02,
+8,True,False,139.0,0.0,0.300,False,0.000,0.300,REQ-02,

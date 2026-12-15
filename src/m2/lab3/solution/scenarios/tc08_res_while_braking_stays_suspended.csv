@@ -1,0 +1,12 @@
+cycle,on,set,v_speed,brake,accel,res,set_point,expected_throttle,req,note
+1,True,False,0.0,0.0,0.300,False,0.000,,,activate
+2,True,False,28.0,0.0,0.300,False,0.000,,,cc_active
+3,True,False,46.2,0.0,0.300,False,0.000,,,
+4,True,False,58.0,0.0,0.300,False,0.000,,,
+5,True,False,65.7,0.0,0.300,False,0.000,,,
+6,True,False,70.7,0.0,0.300,False,0.000,,,
+7,True,False,70.7,15.0,0.300,False,0.000,,,"brake -> cc_standby; transition cycle not checked here, see tc03 cycle 7"
+8,True,False,45.6,15.0,0.300,True,0.000,0.300,"REQ-01,REQ-04",res pressed WHILE braking must not resume - closes the 'res and brake < 10.0' MC/DC gap
+9,True,False,31.8,15.0,0.300,True,0.000,0.300,"REQ-01,REQ-04",
+10,True,False,24.3,15.0,0.300,True,0.000,0.300,"REQ-01,REQ-04",
+11,True,False,24.3,0.0,0.300,False,0.000,0.300,REQ-04,brake released but no res yet - still suspended
