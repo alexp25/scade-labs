@@ -28,7 +28,7 @@ The Lesson 3 deck ("Verification of Critical Software with Scade One") was added
 |---|---|---|
 | `docs/m2/lab3/lab.md` | Lesson content (single source of truth) | yes |
 | `docs/m2/lab3/index.html` | Shell copied from M2 Lab 2 + Lab 1's `initQuiz()` (retargeted to `#vv-quiz`); Course Slides button → `docs/courses/m2-lab3.pdf` | yes |
-| `src/m2/lab3/starter/CruiseControl/` | Starter project: byte-identical copy of the git-tracked Lab 4 starter project plus `jobs/codegen_21687c2/.sjob` (job definition only) and `coverage/`, the kit: `cc_test_driver.c`, `manual_gcov.py`, `run_coverage.py`, `coverage_analysis_template.md`, `ci/coverage.yml`, `README.txt`, `.gitignore` | via the Starter Code button (GitHub) |
+| `src/m2/lab3/starter/CruiseControl/` | Starter project: byte-identical copy of the git-tracked Lab 4 starter project plus `jobs/codegen_21687c2/.sjob` (job definition only) and `coverage/`, the kit: `cc_test_driver.c`, `manual_gcov.py`, `run_coverage.py`, `report_html.py`, `coverage_analysis_template.md`, `ci/coverage.yml`, `README.txt`, `.gitignore` | via the Starter Code button (GitHub) |
 | `src/m2/lab3/solution/coverage_findings.md` | Instructor answer key | **no** |
 | `src/m2/lab3/solution/scenarios/tc07–tc11` | Reference gap-closing scenarios | **no** |
 | `src/m2/lab3/README.md` | Maintainer notes | no |
@@ -60,7 +60,7 @@ The Lesson 3 deck ("Verification of Critical Software with Scade One") was added
   succeeds (GCC 14+). Otherwise it reports "n/a".
 - Outputs to `<CruiseControl>/results/coverage/` (already gitignored by
   M2 Lab 2's `.gitignore`): `coverage_summary.md`, `verification.csv`,
-  `coverage_matrix.csv`, `gcov/*.gcov`, optional `html/` via gcovr.
+  `coverage_matrix.csv`, `gcov/*.gcov`, `html/` (built-in HTML report, always), optional `gcovr/` via `--gcovr`.
 - Exit 0 = gates passed, 1 = checkpoint failed / threshold missed, 2 = setup.
 - The driver supports an optional `reset` CSV column (calls
   `cruise_control_reset_CC_design()` before that cycle). Lab 4's
@@ -80,6 +80,6 @@ See `.agents/testing.md` → "Module 2 · Lab 3". In short: the kit was run
 end-to-end on Windows with the Scade-bundled GCC 14.1.0 and on Linux in
 the `gcc:14` Docker image (GCC 14.4.0), with identical figures. The C
 driver matches Lab 4's Python-wrapper results on all 30 checkpoints.
-`--html` was verified with gcovr 8.9 (Linux only). The Activity 3B
+gcovr's HTML (then `--html`, now `--gcovr`) was verified with gcovr 8.9 (Linux only). The Activity 3B
 `manual_gcov.py` steps were run on Windows and on Linux (same figures). The GitHub Actions workflow and the
 page in a real browser were **not** run.

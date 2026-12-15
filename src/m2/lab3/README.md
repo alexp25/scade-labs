@@ -5,7 +5,7 @@ Decision record: `.agents/decisions/0004-m2-lab3-coverage-of-generated-c.md`.
 
 | Path | What it is | Published? |
 |---|---|---|
-| `starter/CruiseControl/` | Student starter: a byte-identical copy of the git-tracked files of `src/lab4/starter/CruiseControl/`, plus `coverage/`, the kit: `cc_test_driver.c`, `manual_gcov.py`, `run_coverage.py`, `coverage_analysis_template.md`, `ci/coverage.yml`, `README.txt`, `.gitignore`. Only copy of the kit. Also ships `jobs/codegen_21687c2/.sjob` (the `CodeGenerationJob_CC` definition; un-ignored in the root `.gitignore`, its output stays ignored). Refresh the copied project if the Lab 4 starter changes | Via the Starter Code button on the page |
+| `starter/CruiseControl/` | Student starter: a byte-identical copy of the git-tracked files of `src/lab4/starter/CruiseControl/`, plus `coverage/`, the kit: `cc_test_driver.c`, `manual_gcov.py`, `run_coverage.py`, `report_html.py`, `coverage_analysis_template.md`, `ci/coverage.yml`, `README.txt`, `.gitignore`. Only copy of the kit. Also ships `jobs/codegen_21687c2/.sjob` (the `CodeGenerationJob_CC` definition; un-ignored in the root `.gitignore`, its output stays ignored). Refresh the copied project if the Lab 4 starter changes | Via the Starter Code button on the page |
 | `solution/coverage_findings.md` | Instructor answer key: baseline figures, gap classification, MC/DC sets, failures coverage cannot show | **No — never copy into `docs/`** |
 | `solution/scenarios/tc07…tc11*.csv` | Reference gap-closing scenarios (tc11 is *expected* to fail: REQ-02 is not implemented in the shipped model) | **No** |
 

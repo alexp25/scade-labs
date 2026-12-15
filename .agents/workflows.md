@@ -314,6 +314,23 @@ with Lab 5 (created earlier the same day), which still lacks its
 `LAB_TITLES` entries and a `.agents/workflows.md` section as of this
 writing.
 
+## Rule: students never write to the course repository
+
+Every lab's `lab.md` carries a `> **⚠️ Your work goes in your own
+repository.** …` (or `**⚠️ Your own repository only.**`) blockquote,
+right after the metadata bullet list (SCADE AI labs: after the intro). It
+says the course repository (`alexp25/scade-labs`) is read-only course
+material, and that every commit, push, branch, pull request, tag, issue or
+release happens in a repository in the student's own GitHub account. The
+wording is tailored: plain (Labs 1, 5, 6), with the Starter Code button
+(Labs 2, 3, 4), the student's CM repository (M2 Labs 1–3; M2 Lab 3's 3G
+step and hand-in also say "your own"), the student's fork (SCADE AI Labs
+1–2). SCADE AI Lab 2 uses a **fork** (`<your-username>/scade-labs`, same
+name so its later paths stay valid) for the computer → Raspberry Pi
+transfer; it used to have students branch and push in the course
+repository itself. A new lab must include the notice, and any instruction
+that writes to GitHub must name the student's own repository.
+
 ## Learner: Module 2 · Lab 1 — configuration management plan
 
 1. Prerequisites: Lab 3 requirements and the Lab 4 `CruiseControl/` project

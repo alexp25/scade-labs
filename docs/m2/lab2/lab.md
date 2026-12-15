@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Prerequisites:** [Module 2 · Lab 1](../lab1/) (your completed CM plan — if you have not finished it, the template is still available: **[⬇ CMP_template_CruiseControl.docx](../lab1/CMP_template_CruiseControl.docx)**), [Lab 3](../../lab3/) (the Cruise Control requirements) and [Lab 4](../../lab4/) (the Cruise Control Scade One project folder). The **Course Slides** button above opens the Lesson 2 slides (change management); the Lesson 1 slides are on [Lab 1's page](../lab1/).
 
+> **⚠️ Your own repository only.** Every Git and GitHub write in this lab (commit, push, branch, merge, tag, issue, pull request, release) happens in the repository **you** create in your own GitHub account in Activity 2A (for example `<your-username>/cruise-control-cm`). Never in this course's repository (`alexp25/scade-labs`): it is read-only course material. If you take files from it, such as the Lab 4 project, copy them into your own repository.
+
 ---
 
 # Context

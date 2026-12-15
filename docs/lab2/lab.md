@@ -6,6 +6,8 @@
 - **Language:** Python 3
 - **Work mode:** Individual
 
+> **⚠️ Your work goes in your own repository.** The **Starter Code** button opens this course's GitHub repository (`alexp25/scade-labs`). It is read-only course material: download or copy the files you need, and never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account.
+
 ---
 
 ## Objectives
@@ -240,7 +242,7 @@ With 400 requirements instead of 6, what would happen to the traceability matrix
 
 When your implementation is correct, running the file produces:
 
-```
+```output
 Quick checks:
 SUSPENDED
 SUSPENDED

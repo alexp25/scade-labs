@@ -41,8 +41,12 @@ Findings that shaped the decision:
    no pip access is assumed). It parses `gcov --json-format --stdout`
    (GCC ≥ 9), runs gcov once per scenario (who covers what) and once for
    all scenarios (totals; MC/DC independence pairs can span tests, so
-   per-scenario results are not unioned for the totals). gcovr is optional
-   (`--html`) and LCOV/llvm-cov are only described in the lab.
+   per-scenario results are not unioned for the totals). The HTML report
+   is built in (`report_html.py`, stdlib, always written to
+   `results/coverage/html/`): gcovr needs pip (it could not even be installed
+   on the maintainer's Windows machine) and knows nothing about scenarios or
+   requirements. gcovr stays optional (`--gcovr`, writes `gcovr/`) for
+   comparison; LCOV/llvm-cov are only described in the lab.
 3. **Verification and coverage in one run.** The script also checks every
    `expected_throttle` checkpoint (same 1e-3 tolerance as Lab 4), so the
    lab can contrast "covered" with "verified", and its exit code is a CI

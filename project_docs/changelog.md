@@ -75,6 +75,30 @@ show" lesson. Design: ADR 0004.
   `coverage/` (the kit; its only copy). `src/lab4/` is unchanged (a brief
   variant that put the kit in the Lab 4 starter was reverted). 3A step 2 now
   points to the starter.
+- Follow-up: program-output samples in `lab.md` (gcov annotated source in
+  3B, console output in 3C) use a new ```` ```output ```` fence, styled dark
+  (terminal look) and not run through highlight.js. Then extended to every
+  lab page (`docs/lab1`–`lab6`, `docs/m2/lab1`–`lab2`,
+  `docs/SCADE_AI_labs/lab1`–`lab2` `index.html`: same CSS rule + highlight
+  selector `pre code:not(.language-output)`); Lab 2's "Expected Output"
+  block retagged `output`. Labs 3/4 show run output as screenshots and the
+  SCADE AI labs have no fenced output samples, so nothing else retagged.
+- Follow-up: every lab (`docs/lab1`–`lab6`, `docs/m2/lab1`–`lab3`,
+  `docs/SCADE_AI_labs/lab1`–`lab2` `lab.md`) now has a "⚠️ Your work goes in
+  your own repository" notice: the course repository `alexp25/scade-labs`
+  is read-only; commits, pushes, branches and pull requests go to the
+  student's own GitHub repository. SCADE AI Lab 2's Git workflow changed
+  from branching and pushing in the course repository to a fork
+  (`<your-username>/scade-labs`). M2 Lab 3's 3G step and hand-in say "your
+  own" repository. Rule recorded in `.agents/workflows.md`.
+- Follow-up: built-in HTML coverage report. New kit file `report_html.py`
+  (stdlib); `run_coverage.py` always writes `results/coverage/html/`:
+  overview (summary cards, verification, per-file and per-scenario bars,
+  gap worklist linked to the source) and one annotated-source page per
+  generated file (line colours, counts, `B x/y` / `C x/y` markers with
+  hover details, scenarios per line, a per-scenario selector). gcovr option
+  renamed `--html` → `--gcovr` (writes `gcovr/`); `ci/coverage.yml` no
+  longer installs gcovr. `lab.md` 3C/3D/3G and the tool table updated.
 - Follow-up: the starter now ships the job definition
   `jobs/codegen_21687c2/.sjob` (root `.gitignore` un-ignores only that file
   for this starter), fixing "no CodeGeneration kind job named

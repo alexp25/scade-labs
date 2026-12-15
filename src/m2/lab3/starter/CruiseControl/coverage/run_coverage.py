@@ -23,7 +23,8 @@ Outputs (default <CruiseControl>/results/coverage/):
   verification.csv         every checkpoint: scenario, cycle, req, expected, actual, PASS/FAIL
   coverage_matrix.csv      every coverage item x every scenario (1 = covered by it alone)
   gcov/*.gcov              gcov's annotated copies of the generated sources
-  html/index.html          only with --html (needs: pip install gcovr)
+  html/index.html          HTML report: overview + annotated source per file (open in a browser)
+  gcovr/index.html         only with --gcovr (needs: pip install gcovr)
 
 Exit code: 0 = all gates passed, 1 = a checkpoint failed or a --fail-under
 threshold was missed, 2 = setup problem (no compiler, no generated code, ...).
@@ -41,6 +42,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from report_html import write_html
 
 HERE = Path(__file__).resolve().parent
 DRIVER_SRC = HERE / "cc_test_driver.c"
@@ -340,7 +343,30 @@ def is_after_default(src, line):
     return False
 
 
-def write_reports(out, codegen, gcc_version, mcdc, scenarios, results, totals, per_scen):
+def collect_gaps(codegen, totals):
+    """Every item no scenario covered, one row each (a never-called function is one row)."""
+    gaps = []
+    dead_fns = {(f, info["name"]): info for (k, f, _, _), (c, info) in totals.items() if k == "F" and not c}
+    for key in sorted(totals, key=lambda k: (k[1], k[2], "FSBC".index(k[0]), k[3])):
+        kind, fname, line, detail = key
+        covered, info = totals[key]
+        if covered:
+            continue
+        if kind == "S" and (fname, info.get("function_name")) in dead_fns:
+            continue                              # reported once, on the function row
+        src = source_lines(codegen, fname)
+        text = src[line - 1] if 0 < line <= len(src) else ""
+        fn_name = info.get("function_name", info.get("name", "")) if isinstance(info, dict) else ""
+        hint = describe_gap(kind, detail if kind != "F" else info["name"], text, fn_name)
+        if kind == "F":
+            hint += f" (lines {info['start_line']}-{info['end_line']} never executed)"
+        elif kind == "S" and is_after_default(src, line):
+            hint = "closes the default case above"
+        gaps.append({"file": fname, "line": line, "kind": kind, "text": text.strip(), "hint": hint})
+    return gaps
+
+
+def write_reports(out, codegen, gcc_version, mcdc, scenarios, results, totals, per_scen, gaps):
     out.mkdir(parents=True, exist_ok=True)
     all_checks = [c for _, (_, checks) in results.items() for c in checks]
 
@@ -412,36 +438,19 @@ def write_reports(out, codegen, gcc_version, mcdc, scenarios, results, totals, p
               "**unreachable / defensive code** (justify it), or **deactivated code**.\n")
     md.append("| File:line | Kind | Source | Hint | Your classification |")
     md.append("|---|---|---|---|---|")
-    gaps = 0
-    dead_fns = {(f, info["name"]): info for (k, f, _, _), (c, info) in totals.items() if k == "F" and not c}
-    for key in sorted(totals, key=lambda k: (k[1], k[2], "FSBC".index(k[0]), k[3])):
-        kind, fname, line, detail = key
-        covered, info = totals[key]
-        if covered:
-            continue
-        if kind == "S" and (fname, info.get("function_name")) in dead_fns:
-            continue                              # reported once, on the function row
-        gaps += 1
-        src = source_lines(codegen, fname)
-        text = src[line - 1] if 0 < line <= len(src) else ""
-        fn_name = info.get("function_name", info.get("name", "")) if isinstance(info, dict) else ""
-        hint = describe_gap(kind, detail if kind != "F" else info["name"], text, fn_name)
-        if kind == "F":
-            hint += f" (lines {info['start_line']}-{info['end_line']} never executed)"
-        elif kind == "S" and is_after_default(src, line):
-            hint = "closes the default case above"
-        shown = text.strip().replace("|", "\\|")
+    for g in gaps:
+        shown = g["text"].replace("|", "\\|")
         if len(shown) > 70:
             shown = shown[:67] + "..."
-        md.append(f"| {fname}:{line} | {KIND_NAMES[kind]} | `{shown}` | {hint} | |")
-    if gaps == 0:
+        md.append(f"| {g['file']}:{g['line']} | {KIND_NAMES[g['kind']]} | `{shown}` | {g['hint']} | |")
+    if not gaps:
         md.append("| - | - | - | everything is covered | |")
     md.append("")
     md.append("Annotated sources: `gcov/*.gcov` (`#####` = line never executed, "
               "`branch N taken 0` = branch never taken, `condition N not covered (true/false)` = MC/DC gap).\n")
 
     (out / "coverage_summary.md").write_text("\n".join(md), encoding="utf-8")
-    return all_checks, gaps
+    return all_checks
 
 
 def console_summary(scenarios, results, totals):
@@ -466,15 +475,15 @@ def console_summary(scenarios, results, totals):
 def run_gcovr_html(gcov, env, codegen, obj_dir, out):
     probe = run([sys.executable, "-m", "gcovr", "--version"], env, check=False)
     if probe.returncode != 0:
-        print("  --html: gcovr is not installed (pip install gcovr); skipped.")
+        print("  --gcovr: gcovr is not installed (pip install gcovr); skipped.")
         return
-    html = out / "html"
+    html = out / "gcovr"
     if html.exists():
         shutil.rmtree(html)
     html.mkdir(parents=True)
     run([sys.executable, "-m", "gcovr", "--gcov-executable", gcov, "--root", codegen,
          "--html-details", html / "index.html", "--print-summary", obj_dir], env, cwd=obj_dir)
-    print(f"  HTML report: {html / 'index.html'}")
+    print(f"  gcovr report: {html / 'index.html'}")
 
 
 # ----------------------------------------------------------------------------
@@ -491,7 +500,9 @@ def main():
     ap.add_argument("--swan-include", help="folder containing swan_config.h")
     ap.add_argument("--out", help="report folder (default: <project>/results/coverage)")
     ap.add_argument("--no-mcdc", action="store_true", help="do not use -fcondition-coverage")
-    ap.add_argument("--html", action="store_true", help="also write an HTML report with gcovr (pip install gcovr)")
+    ap.add_argument("--gcovr", action="store_true",
+                    help="also write gcovr's HTML report to <out>/gcovr/ (needs: pip install gcovr); "
+                         "the built-in report in <out>/html/ is always written")
     ap.add_argument("--fail-under-statements", type=float, default=0, metavar="PCT")
     ap.add_argument("--fail-under-branches", type=float, default=0, metavar="PCT")
     ap.add_argument("--fail-under-mcdc", type=float, default=0, metavar="PCT")
@@ -545,14 +556,19 @@ def main():
         clear_gcda(obj_dir)                       # all scenarios together -> the totals
         for s in scenarios:
             run_scenario(exe, env, s)
-        totals = coverage_items(gcov_json(gcov, env, obj_dir, sources, mcdc))
+        total_files = gcov_json(gcov, env, obj_dir, sources, mcdc)
+        totals = coverage_items(total_files)
         gcov_text_reports(gcov, env, obj_dir, sources, out / "gcov", mcdc)
 
-        all_checks, gaps = write_reports(out, codegen, gcc_version, mcdc, scenarios, results, totals, per_scen)
+        gaps = collect_gaps(codegen, totals)
+        all_checks = write_reports(out, codegen, gcc_version, mcdc, scenarios, results, totals, per_scen, gaps)
+        html_index = write_html(out, codegen, gcc_version, mcdc, scenarios, results, totals, per_scen,
+                                total_files, gaps)
         console_summary(scenarios, results, totals)
-        if args.html:
+        if args.gcovr:
             run_gcovr_html(gcov, env, codegen, obj_dir, out)
-        print(f"  {gaps} coverage gap(s) listed in {out / 'coverage_summary.md'}")
+        print(f"  {len(gaps)} coverage gap(s) listed in {out / 'coverage_summary.md'}")
+        print(f"  HTML report: {html_index}   <- open it in a browser")
     except SetupError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2

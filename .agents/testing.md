@@ -592,6 +592,16 @@ Actually run this session:
   `--html` with gcovr 8.9 wrote `results/coverage/html/index.html`.
   gcovr could **not** be installed on Windows here (no package index
   reachable); the "gcovr not installed → skipped" path was exercised.
+- **Built-in HTML report (`report_html.py`):** written on every run to
+  `results/coverage/html/` (index + 3 source pages). Windows (bundled GCC
+  14.1) baseline and baseline + `solution/scenarios` (95.0 / 94.4 / 100 /
+  100 %), and Linux `gcc:14` Docker from `coverage/generated/` only: same
+  figures as the console/Markdown. Rendered with headless Chrome
+  (screenshots checked: cards, tables, gap links, annotated source,
+  ligatures off so `->`/`>=` show as typed); the Scenario selector was
+  driven by an injected `change` event (tc01 only → only its lines green).
+  `--gcovr` without gcovr installed → "skipped" message. The CI workflow
+  (no gcovr step any more) was **not** run on GitHub.
 - **Starter job definition:** a scratch copy of `src/m2/lab3/starter/
   CruiseControl/` without `jobs/` reproduces the maintainer's error
   (`pycodewrap`: "no CodeGeneration kind job named CodeGenerationJob_CC").

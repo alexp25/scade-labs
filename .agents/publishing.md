@@ -191,6 +191,15 @@ do not use `scrollIntoView()` there — it also scrolls the page and, with
   the maintainer on 2026-12-15. There is no original under
   `project_docs/courses/m2/`. `docs/m2/lab3/index.html` has the same
   slot/script wiring as `docs/m2/lab2/index.html`.
+- **Output samples convention (all lab pages):** a fenced block tagged
+  ```` ```output ```` (what a program prints) renders in a dark terminal style
+  (`#lab-content pre code.language-output`, defined in every lab
+  `index.html`: `docs/lab1`–`lab6`, `docs/m2/lab1`–`lab3`,
+  `docs/SCADE_AI_labs/lab1`–`lab2`) and is skipped by highlight.js (the
+  highlight loop selects `pre code:not(.language-output)`). Use
+  ```` ```text ```` for commands to type and folder trees. A new lab page
+  must copy both the CSS rule and the selector. Current uses: Lab 2
+  "Expected Output", M2 Lab 3 (3B gcov annotated source, 3C console output).
 - M2 Lab 3 publishes no download: its kit is in its starter project
   (`src/m2/lab3/starter/CruiseControl/coverage/`, linked by the page's Starter
   Code button). Never put generated Scade code / `swan_config.h` in `docs/`.

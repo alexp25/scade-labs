@@ -9,6 +9,25 @@ validation notes, file lists, and session narration. Newest first.
 
 ---
 
+## 2026-12-15 — Your work goes in your own GitHub repository
+
+Every lab now says clearly that the course's GitHub repository is
+read-only: commits, pushes, branches and pull requests go to a repository
+in the student's own GitHub account. SCADE AI Laboratory 2 now has
+students fork the course repository and push to their fork, instead of
+pushing branches to the course repository.
+
+---
+
+## 2026-12-15 — Program output shown in a dark "terminal" style
+
+On every lab page, samples of what a program prints (for example Lab 2's
+expected verification report and Module 2 Lab 3's gcov and coverage
+output) now appear on a dark background, so they stand apart from the
+commands you type and from code.
+
+---
+
 ## 2026-12-15 — Module 2 · Lab 2: Change Management (Lesson 2)
 
 Module 2 · Lab 2 is now "Configuration and Change Management of a Scade One
@@ -33,6 +52,8 @@ Student and a downloadable Python kit. They explain every untested piece
 of code, add requirement-based tests, see what coverage cannot catch, and
 can run everything automatically on GitHub. The lab has its own starter project: the Lab 4 Cruise Control project with the coverage kit added. The step-by-step gcov run is
 a small Python script, so it works the same on Windows, Linux and macOS.
+Each run also writes an HTML coverage report to open in a browser, with
+the annotated generated code and a view per test scenario.
 10-question quiz. Registered on
 the portfolio, the admin/account labels and the slides viewer (Lesson 3
 deck).

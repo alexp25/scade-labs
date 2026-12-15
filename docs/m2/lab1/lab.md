@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Prerequisites:** [Lab 3](../../lab3/) (the Cruise Control requirements REQ-01, REQ-02, REQ-04, REQ-07, REQ-08) and [Lab 4](../../lab4/) (the Cruise Control Scade One project). Have seen the Module 2 Lesson 1 slides — open them any time with the **Course Slides** button above.
 
+> **⚠️ Your work goes in your own repository.** The repository your plan describes is one **you** create in your own GitHub account in [Module 2 · Lab 2](../lab2/). It is never this course's repository (`alexp25/scade-labs`), which is read-only course material: never commit, push, create branches or open pull requests in it.
+
 ---
 
 # Context

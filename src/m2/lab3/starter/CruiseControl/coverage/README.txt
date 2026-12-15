@@ -12,6 +12,7 @@ instead, copy this folder into your CruiseControl/ folder:
         |-- cc_test_driver.c              C test driver: replays one scenario CSV
         |-- manual_gcov.py                the gcov steps one at a time (Activity 3B)
         |-- run_coverage.py               build + run + verify + gcov + report
+        |-- report_html.py                the HTML report (used by run_coverage.py)
         |-- coverage_analysis_template.md your hand-in, fill it in
         |-- ci/coverage.yml               optional GitHub Actions workflow (Activity 3G)
         `-- .gitignore                    ignores build/ and manual/
@@ -31,6 +32,8 @@ It uses the GCC and gcov that ship INSIDE Scade One Student
 Only the Python standard library is needed.
 
 Results go to CruiseControl/results/coverage/:
+    html/index.html         the HTML report -- open it in a browser (overview,
+                            annotated source per file, per-scenario view)
     coverage_summary.md     the report (verification + coverage + gap worklist)
     verification.csv        every expected_throttle checkpoint, PASS/FAIL
     coverage_matrix.csv     which scenario covers which line/branch/condition
@@ -40,7 +43,7 @@ Useful options (python run_coverage.py --help for all):
     --scenarios ../scenarios/tc01_cc_disabled_passthrough.csv   only some scenarios
     --scade-install "C:\Program Files\Ansys Inc\v261\Scade One Student\Scade One"
     --codegen-dir <folder>         if the generated code is somewhere else
-    --html                         HTML report too (needs: pip install gcovr)
+    --gcovr                        gcovr's HTML report too, for comparison (needs: pip install gcovr)
     --fail-under-branches 90       exit code 1 if branch coverage < 90 %
     --export-generated             copy generated code to coverage/generated/ (for CI)
 

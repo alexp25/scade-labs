@@ -150,7 +150,10 @@ output back (see `.agents/testing.md`).
   C with the bundled/located GCC, runs `cc_test_driver.c` per scenario,
   checks `expected_throttle` (tol 1e-3, as in Lab 4), parses
   `gcov --json-format --stdout` (one JSON document per source; GCC ≥ 9)
-  and writes `results/coverage/`. `--html` shells out to `python -m gcovr`
+  and writes `results/coverage/`. Always writes the HTML report via `report_html.py` (same folder, stdlib only:
+  `html/index.html` overview + one annotated-source page per generated `.c`,
+  with a small inline script for the per-scenario view; fonts use no
+  ligatures so `->`/`>=` show as typed). `--gcovr` shells out to `python -m gcovr`
   if installed. Exit codes 0/1/2 = pass / gate failed / setup error.
 - `src/m2/lab3/starter/CruiseControl/coverage/manual_gcov.py` (Activity 3B): stdlib only,
   imports the `find_*` discovery helpers from `run_coverage.py` (so the two

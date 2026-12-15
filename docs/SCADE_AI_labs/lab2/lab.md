@@ -8,6 +8,8 @@ Training, hyperparameter search, pruning and quantization experiments, Scade One
 
 Complete Laboratory 1 first, particularly its data preparation and Sections 28 to 30 on the importer, code generation, and Python wrapper.
 
+> **⚠️ Your work goes in your own repository.** In this laboratory you use Git to move files from the computer to the Raspberry Pi. Do it in **your own fork** of the course repository (section 4), never in the course repository itself (`alexp25/scade-labs`): it is read-only course material. Every branch, commit and push in this laboratory happens in your fork.
+
 ## 1. Learning outcomes and practical scope
 
 By the end of the laboratory, you should be able to distinguish parameter storage, activation memory, and total application memory; compare CNNs using validation performance and deployment cost; run a small hyperparameter search and an unstructured pruning experiment; explain structured channel pruning; examine a Keras quantization experiment and some of the limitations of the currently available SCADE One importer; export complete Keras models; compare Keras and generated C scores; compile C for Linux ARM64; and measure the complete audio-to-prediction pipeline.
@@ -28,13 +30,13 @@ Training can run on a supported Windows, macOS, or Linux installation with compa
 
 In case you skipped the first lab, follow the instructions within it for setting up Jupyter Notebook, for installing SCADE One and for converting a Keras model into a SCADE One model using the dedicated module.
 
-Clone the official repository locally.
+Fork the course repository to your own GitHub account: open <https://github.com/alexp25/scade-labs>, click **Fork**, and keep the name `scade-labs`. Then clone **your fork** locally:
 
-git clone <https://github.com/alexp25/scade-labs.git>
+`git clone https://github.com/<your-username>/scade-labs.git`
 
 If you don’t have the git utility installed, follow the instructions on <https://git-scm.com/install/> to install it.
 
-Check the current branch with git status. Create a new branch using the command : git checkout -b \<unique branch name\> . Check the already created branches of the repository beforehand to make sure that the branch name is not already taken. The new branch will be particularly useful later because you will have to move from the computer to the Raspberry Pi the python wrappers for running the C code equivalent to the Keras models. Another alternative would be to use a USB stick for moving the files, but using the repository is more convenient.
+Check the current branch with git status. Create a new branch in your fork using the command : git checkout -b \<branch name\> . The new branch will be particularly useful later because you will have to move from the computer to the Raspberry Pi the python wrappers for running the C code equivalent to the Keras models. Another alternative would be to use a USB stick for moving the files, but using your fork is more convenient. Never push to the course repository (`alexp25/scade-labs`): your work belongs in your fork.
 
 ![](Lab2_Model_Optimization_and_Export_for_Embedded_Deployment_assets/media/image1.png)
 
@@ -96,11 +98,11 @@ sudo apt install -y code
 
 Reboot the system then by running : sudo reboot
 
-Choose a working directory where you can clone the official repository. It might come in handy later. You could call the directory “GitHub Projects” or something similar and you could place it it /home/\<user name\>/.
+Choose a working directory where you can clone your fork of the course repository. It might come in handy later. You could call the directory “GitHub Projects” or something similar and you could place it it /home/\<user name\>/.
 
 Open the terminal and change the current directory to the previously created directory.
 
-git clone <https://github.com/alexp25/scade-labs.git>
+`git clone https://github.com/<your-username>/scade-labs.git`
 
 Change the current branch to the previously created one.
 
@@ -1228,9 +1230,9 @@ Within this chapter we are going to export the application prototype implemented
 
 You can either use the already existing files from the repository found at <https://github.com/alexp25/scade-labs/tree/main/src/SCADE_AI_labs/raspberry_pi> or create them one by one in your workspace. The repository was already cloned in the setup section in the beginning of the lab.
 
-If you haven’t created your own branch so far for transferring the Keras models from one computer to another, then create it now. Make sure your current branch is “main”. You can check it either by running git status or git branch. Use the command git checkout -b \<new branch name\> for creating the new branch.We need a new branch in this chapter for transferring easily the generated C code to the Raspberry Pi. It is not a good idea to push it to the main branch, so you won’t have permissions to do this. Now, add the directories created by SCADE One during the execution of the code generation jobs, commit and push them.
+If you haven’t created your own branch so far for transferring the Keras models from one computer to another, then create it now. Make sure your current branch is “main”. You can check it either by running git status or git branch. Use the command git checkout -b \<new branch name\> for creating the new branch.We need a new branch in this chapter for transferring easily the generated C code to the Raspberry Pi. Keep it off your fork's main branch. Now, add the directories created by SCADE One during the execution of the code generation jobs, commit and push them to your fork (never to the course repository).
 
-Under the lab2 directory move each wrapper under a directory called “Code gen \<model name\>”. Then, commit and push the wrappers.
+Under the lab2 directory move each wrapper under a directory called “Code gen \<model name\>”. Then, commit and push the wrappers to your fork.
 
 In case you wish to create the files manually, start by creating a new directory which you can call “raspberry_pi” where you are going to store the source files.
 
@@ -1683,7 +1685,7 @@ The script locates the repository relative to its own location. It uses:
 
 \- the generated headers and \`swan_config.h\` from the original wrapper.
 
-The projects are under \`docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/\`. The original wrappers are under \`src/SCADE_AI_labs/lab2/Code gen \<model\>/Wrapper\_\<model\>/\`. The check includes the \`swan_cg_files.txt\` manifest; if a file is missing, the script reports its path. In that case, check that the job files were also committed and pushed to GitHub, then update the copy on the Pi.
+The projects are under \`docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/\`. The original wrappers are under \`src/SCADE_AI_labs/lab2/Code gen \<model\>/Wrapper\_\<model\>/\`. The check includes the \`swan_cg_files.txt\` manifest; if a file is missing, the script reports its path. In that case, check that the job files were also committed and pushed to your fork, then update the copy on the Pi.
 
 The two \`Wrapper\_\*.c\` files contain auxiliary allocation functions with Windows-specific syntax. The proxies for these two stateless models call the models' C functions directly; those auxiliary functions are not needed in the Linux library and are excluded from compilation. The original C, Python, DLL, and Ansys header files remain unchanged
 

@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Prerequisites:** [Lab 3](../../lab3/) (the Cruise Control requirements REQ-01, 02, 04, 07, 08), [Lab 4](../../lab4/) (the Cruise Control Scade One project, its scenario CSVs and its code generation job). For Activity 3G, your repository from [Module 2 · Lab 2](../lab2/). Have seen the Module 2 Lesson 3 slides. You can open them at any time with the **Course Slides** button above.
 
+> **⚠️ Your own repository only.** The **Starter Code** button opens this course's GitHub repository (`alexp25/scade-labs`). It is read-only course material: download the starter from it, and never commit, push, create branches or open pull requests in it. Activity 3G and the hand-in use **your own** Module 2 repository, the one you created in your own GitHub account in [Module 2 · Lab 2](../lab2/).
+
 ---
 
 # Context
@@ -77,7 +79,7 @@ At C level, `||` and `&&` are **short-circuit** operators. GCC therefore counts 
 |---|---|---|---|---|
 | **GCC gcov** | ✅ | ✅ | ⚠️ GCC 14+ only (`-fcondition-coverage`). **Scade One Student ships GCC 14.1**, so you have it | Basic C coverage (**used in this lab**) |
 | LCOV | ✅ | ✅ | ❌ mainly reporting over gcov-style data | Nice HTML reports |
-| gcovr | ✅ | ✅ | ⚠️ depends on the compiler's coverage data | CI, XML/HTML reports (optional `--html` in this lab) |
+| gcovr | ✅ | ✅ | ⚠️ depends on the compiler's coverage data | CI, XML/HTML reports (optional `--gcovr` in this lab, to compare with the built-in HTML report) |
 | LLVM llvm-cov | ✅ | ✅ | ⚠️ compiler/version dependent | Clang-based projects |
 | OpenCppCoverage | ✅ | ❌ line coverage only | ❌ | Mainly Windows C/C++ |
 
@@ -97,6 +99,7 @@ CruiseControl/
     ├── cc_test_driver.c                 C test driver: replays ONE scenario CSV through the generated code
     ├── manual_gcov.py                   the gcov steps one at a time (Activity 3B)
     ├── run_coverage.py                  Python automation: build → run → verify → gcov → report
+    ├── report_html.py                   the HTML report that run_coverage.py writes
     ├── coverage_analysis_template.md    your hand-in
     ├── ci/coverage.yml                  GitHub Actions workflow (Activity 3G)
     ├── README.txt, .gitignore
@@ -151,7 +154,7 @@ What each step runs (all files go to `coverage/manual/`):
 
 `report` prints the summary and writes `manual/cruise_control_CC_design.c.gcov`, an annotated copy of the source:
 
-```text
+```output
        12:   19:  switch (outC->mem2) {          ← executed 12 times
 branch  0 taken 0                                ← a switch case never taken
     #####:   20:    case SSM_st_cc_enabled_SSM1 : ← ##### = NEVER executed
@@ -189,7 +192,7 @@ cd CruiseControl/coverage
 python run_coverage.py
 ```
 
-```text
+```output
 ==========================================================================
   VERIFICATION (requirements-based checkpoints)
 ==========================================================================
@@ -205,16 +208,24 @@ python run_coverage.py
   functions          .. / ..     ..%
 ```
 
-Open `CruiseControl/results/coverage/coverage_summary.md`:
+Open **`CruiseControl/results/coverage/html/index.html`** in your browser. It is the HTML report: the same content as `coverage_summary.md` (next to it), with coverage bars and links into the code:
 
 | Section | What it tells you |
 |---|---|
 | 1. Verification | per scenario: checkpoints passed/failed, requirements traced |
 | 2. Structural coverage | statements / branches / MC/DC / functions, per generated file |
 | 3. What each scenario covers on its own | coverage of each scenario alone, and how many items **only** that scenario covers |
-| 4. Gap worklist | every statement, branch, MC/DC outcome and function that **no** scenario covered, with the source line and a hint |
+| 4. Gap worklist | every statement, branch, MC/DC outcome and function that **no** scenario covered, with the source line and a hint. Click a row to jump to that line |
 
-`coverage_matrix.csv` (item × scenario) and `gcov/*.gcov` hold the raw data behind it.
+Click a file name to open its **annotated source**:
+
+- line colours: **green** covered, **amber** executed but a branch or MC/DC outcome is missing, **red** (`#####`) never executed;
+- the **count** column says how many times the line ran;
+- markers such as **`B 3/4`** (branches taken) and **`C 3/4`** (MC/DC condition outcomes shown independent). Hover over a marker to see *which* branch or condition is missing;
+- the right column lists the scenarios that execute the line on their own;
+- the **Scenario** list at the top shows what **one** scenario covers on its own (statements only).
+
+`coverage_matrix.csv` (item × scenario) and `gcov/*.gcov` (gcov's own annotated sources, the format you met in 3B) hold the raw data behind it.
 
 **Answer in your template (section 1):**
 
@@ -229,7 +240,7 @@ Open `CruiseControl/results/coverage/coverage_summary.md`:
 
 ## Activity 3D: Explain every gap
 
-For **every** row of the gap worklist, find out *why* no scenario reached it and classify it with the table from the recap. Use the Lab 4 state table, the scenario CSVs, your Lab 3 requirements, and the annotated `gcov/*.gcov` files. Fill section 2 of the template.
+For **every** row of the gap worklist, find out *why* no scenario reached it and classify it with the table from the recap. Use the Lab 4 state table, the scenario CSVs, your Lab 3 requirements, and the annotated source pages of the HTML report (or `gcov/*.gcov`). Fill section 2 of the template.
 
 **Worked example: `limiter_CC_design.c`, `if (input >= upper_limit)` never true.**
 
@@ -290,9 +301,9 @@ The last step of the lesson: **verification → CI/CD → automation**. It is th
     ```
 
     This copies the generated `.c/.h` and `swan_config.h` into `coverage/generated/`. Commit it as a **generated configuration item** (Module 2 Lab 1): never edited by hand, re-exported every time the model changes.
-2. Copy `coverage/ci/coverage.yml` to **`.github/workflows/coverage.yml`** at the root of your Module 2 repository (the one with `CruiseControl/` at its root).
+2. Copy `coverage/ci/coverage.yml` to **`.github/workflows/coverage.yml`** at the root of **your own** Module 2 repository (the one in your GitHub account with `CruiseControl/` at its root, never the course repository).
 3. Commit the workflow, the kit, your new scenarios and `coverage_analysis.md` on a branch, as your CMP says, and open a pull request.
-4. In the pull request's **Checks** tab, open the `coverage` run. Download the `coverage-report` artifact.
+4. In the pull request's **Checks** tab, open the `coverage` run. Download the `coverage-report` artifact and open `html/index.html` in it.
 
 The workflow fails if **a checkpoint fails** or coverage drops below `--fail-under-statements 90` / `--fail-under-branches 90`. With the failures from Activity 3F still in the model, **the check is red, and it should be.** The gate turns green only when the model is fixed and re-exported, or when a failure is resolved through change control. Think about which of the two is appropriate for each failure.
 
@@ -407,4 +418,4 @@ The workflow fails if **a checkpoint fails** or coverage drops below `--fail-und
 - **Coverage cannot find missing code, unimplemented requirements, or unchecked outputs.** High coverage with failing or absent checkpoints is not a pass.
 - Coverage of the **generated C code**, measured with the GCC/gcov pair shipped with Scade One, takes the place of model coverage that the Student edition does not provide. Automated with Python, the same run becomes a **CI gate** on every change.
 
-**Hand in:** commit `coverage_analysis.md` (from the template), your new scenario CSVs and the coverage kit to your Module 2 repository through a pull request, following your CMP. If you did Activity 3G, the pull request also shows the `coverage` check.
+**Hand in:** commit `coverage_analysis.md` (from the template), your new scenario CSVs and the coverage kit to **your own** Module 2 repository (in your GitHub account) through a pull request, following your CMP. If you did Activity 3G, the pull request also shows the `coverage` check.

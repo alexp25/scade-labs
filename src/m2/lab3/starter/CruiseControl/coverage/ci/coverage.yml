@@ -26,19 +26,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install gcovr (HTML report only; run_coverage.py itself needs no packages)
-        run: pip install gcovr
-
       - name: Verification + structural coverage of the generated code
         working-directory: CruiseControl/coverage
         run: >
           python run_coverage.py
           --gcc gcc-14 --gcov gcov-14
-          --html
           --fail-under-statements 90
           --fail-under-branches 90
 
-      - name: Keep the report as a build artifact
+      - name: Keep the report (incl. the HTML report in html/) as a build artifact
         if: always()                   # also when the gate failed -- that is when you need it
         uses: actions/upload-artifact@v4
         with:

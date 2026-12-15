@@ -1,6 +1,8 @@
 <span id="_Toc242962054" class="anchor"></span>**Laboratory 1 — Introduction to AI Methods for Embedded Systems (Using Keras)**
 
 
+> **⚠️ Your work goes in your own repository.** This course's GitHub repository (`alexp25/scade-labs`), which holds the reference notebook and the importer, is read-only course material. Download what you need; never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account (Laboratory 2 shows how to fork the course repository).
+
 # 1. Laboratory Overview
 
 Artificial Intelligence methods are increasingly used for tasks that are difficult to solve using explicitly programmed rules. Examples include sensor interpretation, anomaly detection, image recognition, audio classification, predictive maintenance, and medical signal analysis. Such tasks, especially those who need to be performed in real time, cannot often be deployed on a general purpose computer having all the resources in the world available. These need to be deployed as embedded systems which have limited processing power, memory, storage and sometimes even limited battery life.
