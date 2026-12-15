@@ -1,5 +1,71 @@
 # Testing / validation
 
+## SCADE AI Lab 2 single-choice quiz on 2026-12-10
+
+- Headless Chrome served locally: 11 questions/33 unchanged choice texts,
+  consecutive numbering, mouse/keyboard exclusive selection, empty/partial
+  submission without grading or locking, full scoring (11/11, 0/11, 6/11),
+  disabled graded inputs and full reset all passed.
+- Optional tracking arguments checked with a stub: `scade-ai-lab2`,
+  `final-quiz`, score, total. No real Firebase writes were made.
+- Desktop and 390-pixel mobile screenshots inspected; no horizontal page
+  overflow, no browser page errors. Seven tables/five images retained;
+  all content before Final Questions byte-identical to pre-edit snapshot.
+  Inline JS syntax and `git diff --check` passed.
+- Jekyll build attempted in `docs/`, blocked by missing locked Bundler
+  4.0.10 under system Ruby 2.6. No live deployment claimed.
+
+## SCADE AI Lab 2 publishing checks on 2026-12-09
+
+- Moved Markdown and five images are byte-identical to their source;
+  both DOCX hashes unchanged. Old Markdown/assets removed from `src/`.
+- marked 9.1.6 render and local HTTP/headless Chrome checks passed:
+  seven tables, 25 code blocks, five loaded images, 34 TOC entries,
+  Final Questions navigation, portfolio navigation and relative links.
+  Desktop/mobile screenshots inspected; no mobile page overflow or
+  browser page errors. Inline JavaScript syntax checked on all four
+  changed HTML pages. `git diff --check` passed.
+- `bundle exec jekyll build --destination <tmp>` attempted in `docs/`:
+  blocked by missing locked Bundler 4.0.10 (system Ruby is 2.6).
+  No successful Jekyll build or live GitHub deployment is claimed.
+- No model/code execution or authenticated Firebase writes. Details and
+  source boundaries: `project_docs/labs/scade-ai-lab-2-review-notes.md`.
+
+## SCADE AI Lab 2 Word review on 2026-12-06
+
+Only the original Word handout, its instructor review report, and
+maintenance notes changed. Validation used extracted handout code in a
+temporary repository layout; it did not alter notebooks, native source,
+generated artifacts, or the user's protected `_copy.docx`.
+
+- Embedded Python snippets parsed; 13 questions/39 options and one keyed
+  answer per question were checked. Five original inline images remained.
+- Independently recalculated the two CNN parameter/MAC totals and the
+  ResNet total: 90,057 Conv/Dense parameters + 2,816 BN values = 92,873
+  values = 371,492 float32 bytes = 362.785 KiB. Checked memory units.
+- Synthetic 100-patient/400-file split: patient groups disjoint, both
+  classes present, all copies and memberships recorded, source hashes
+  unchanged, and nonempty-output rerun rejected. Plot helper saved a
+  populated accuracy/recall image and closed its figure.
+- The corrected embedded builder's `--check` passed against both real
+  supplied jobs and the current `Wrappper_` proxy paths. This was an input
+  check only, with no C compilation or real native inference.
+- Extracted Pi modules passed synthetic WAV/filter/STFT/tensor checks and
+  stub-proxy reset/cycle/label/error/report checks using the existing
+  repository Python environment. No training or full-dataset evaluation.
+- DOCX rendering uses the bundled Codex Python/LibreOffice runtime;
+  final page images are inspected for both deliverables. Temporary
+  scripts/renders are outside the repository. See the review note for
+  final page counts and preservation details.
+- `git diff --check` and the separate cruise-control browser/starter
+  comparison passed. No AI Lab 2 published page exists; no website source
+  changed, so Jekyll/browser checks do not apply.
+
+No real-data repartition, new accuracy evaluation, Scade One import or
+regeneration, Pi dependency installation, Linux ARM64 execution, timing,
+or RAM fit was validated. The handout's patient metadata and numerical
+equivalence procedures still require authentic data/tool/target access.
+
 **No linter, formatter, static type checker, test framework (pytest, unittest
 runner, etc.), or CI workflow exists in this repository.** Do not invent one.
 All "tests" below are plain scripts a human runs and reads printed PASS/FAIL
@@ -311,6 +377,183 @@ edited to match the current structure.**
   page's inline scripts passes. The scrolling behaviour itself was **not**
   checked in a browser — diagnosis is from the code (see changelog).
 - **Not done:** either page in a real browser.
+
+## SCADE AI · Lab 2 — native Keras quantization example
+
+- Use the repository `.venv/bin/python` (tested: Keras 3.15.1 / TensorFlow
+  2.21.0). Run the imports/options defining `val_70`, `CLASS_NAMES`,
+  `IMAGE_SIZE`, `BATCH_SIZE`, `TRAIN_SEED`, the `load_images` and
+  `prepare_resnet_input` definitions, then both code cells under
+  `Quantization example`. Do not execute data splitting/training/tuning or
+  pruning as part of validation.
+- Requires the existing `resnet50_murmur_detection_copy.keras` and validation
+  PNG directories. The default rewrites ordinary channels-last Conv2D as
+  patch extraction plus Dense, then quantizes every Dense kernel. Check
+  float32 rewrite equivalence, actual INT8 kernel dtypes, save/reload output
+  equivalence, and that the original source model's hash is unchanged.
+- Confirm the generated `resnet50_murmur_detection_copy_int8.keras` is a ZIP
+  archive containing `config.json`, `metadata.json`, and `model.weights.h5`.
+  In a fresh process, load using `tf.keras.models.load_model(...,
+  compile=False)` without custom objects and compare predictions. This
+  catches the previous error of writing TFLite bytes with a `.keras` suffix.
+- Exercise `QUANTIZE_CONVOLUTIONS = False` in a temporary directory: two
+  Dense kernels must be INT8 and six Conv2D kernels must stay float32, with
+  successful save/reload/inference. For the convolution rewrite, compare
+  float32 outputs for 1x1/3x3 kernels, stride 1/2, dilation 1/2,
+  same/valid padding, bias/no bias, and ReLU/linear activations; unsupported
+  grouped convolutions must raise explicitly.
+- **Run 2026-11-23 (current example):** both notebook cells executed unchanged
+  against the real model and eight preprocessed validation images. Float32
+  rewrite check and quantized save/reload check passed; all eight kernels
+  were INT8. Original file: 453.6 KiB; native quantized Keras file: 228.6 KiB.
+  Maximum score difference from the original on these eight images:
+  0.028426. The original file hash was unchanged. The genuine `.keras`
+  output was kept in the notebook directory, replacing the old misnamed
+  TFLite artifact. Fresh-process loading/inference with `tf.keras` passed.
+  Six convolution rewrite geometry cases, grouped-convolution rejection,
+  and the Dense-only fallback's dtype/save/reload checks also passed.
+  The AST-based helper extraction emitted TensorFlow AutoGraph source-code
+  lookup warnings; execution completed successfully.
+- Notebook JSON, unique cell IDs and all code-cell syntax validated; all
+  cells before the quantization heading preserved exactly. The separate
+  cruise-control Lab 2 browser `STARTER_CODE` still matches its standalone
+  starter. `git diff --check` passed.
+- This model retains float32 biases/scales/batch normalization/residuals and
+  float32 I/O. Full float32-versus-INT8 accuracy comparison, runtime
+  performance, Scade One import and embedded deployment have not been
+  validated. The saved INT8 model test-set evaluation is recorded below.
+  No published AI Lab 2 page exists to rebuild/synchronize.
+- **Historical, superseded example (also 2026-11-23):** the original TFLite
+  full integer conversion passed with 200 training calibration images and
+  INT8/INT32 tensors only (117.7 KiB). It was replaced by the native Keras
+  mixed-precision example above; its calibration/interpreter procedure is
+  no longer the notebook workflow.
+
+## SCADE AI · Lab 2 — test the saved INT8 model
+
+- Under `Test the saved models`, the active cell selects
+  `resnet50_murmur_detection_copy_int8`, loads the native `.keras` file into
+  `int8_resnet50_model`, and assigns it to `model` for the existing loop.
+  Every original testing line is preserved, either active or commented.
+- Run imports/options plus the `load_images` and `prepare_resnet_input`
+  definitions first. The latter appears later in the notebook, so execute
+  its definition before returning to the testing section. The quantization
+  cells need not rerun if the genuine saved artifact already exists.
+- Keep `test_70`, `shuffle=False`, ResNet input preprocessing, threshold 0.5,
+  Normal=0/Murmur=1, and the original prediction/report logic. Inputs remain
+  float32 RGB; no INT8 casting or TFLite scaling/dequantization is needed.
+- **Run 2026-11-23:** the updated cell executed unchanged using the real
+  saved model and all 1,279 images in the configured testing folder (1,047
+  Normal, 232 Murmur). Confusion matrix: `[[970, 77], [110, 122]]`; accuracy
+  approximately 85.4%, Murmur precision 61.3%, Murmur recall 52.6%.
+  This evaluates the quantized model only, not its change from float32.
+- Verified float32, three-channel inputs; finite predictions; both classes;
+  one raw-score row per test image; confusion-matrix total matches the test
+  count; model file hash unchanged. Raw predictions were saved to
+  `resnet50_murmur_detection_copy_int8_test_predictions.txt`; the report and
+  confusion matrix were appended to
+  `resnet50_murmur_detection_copy_int8.txt`. Both outputs remain in the
+  notebook directory. Reruns overwrite predictions and append a new report.
+- Notebook JSON and every code cell parse; only the testing instructions
+  and active test cell changed in this follow-up. Original lines are
+  preserved verbatim, active or commented; other cells/metadata preserved.
+  Stale test outputs cleared. `git diff --check` and the separate published
+  cruise-control Lab 2 browser/starter consistency check passed. No site or
+  Scade One source changed, so no Jekyll build or proprietary-tool check
+  applies to this edit.
+
+## SCADE AI — Raspberry Pi audio-to-C pipeline
+
+**Current build workflow, 2026-11-30:** generated jobs and original Windows
+proxies for the CNN/ResNet are now present and tracked. The maintainer
+removed the jobs/ global ignore; only target-local generated/ build output
+is ignored. `build_models.py --check` verifies all build inputs without
+writing; `build_models.py` compiles both, or `--model <native-name>` selects
+one. `check_native.py` calls the real libraries using zero tensors. See
+the English README for all steps after cloning onto the Pi.
+
+**Dependency instruction correction, 2026-11-30:** the user reported
+`Unable to locate package python3-librosa` and externally-managed system
+pip. README now installs librosa through the explicit venv interpreter,
+uses binary-only pip installs, and includes interpreter/OS diagnostics.
+Debian package availability, librosa installation and PyPA environment
+guidance were checked against their primary documentation. README shell
+blocks passed `sh -n`, Python snippets parsed, and `git diff --check`
+passed. No apt/pip install on the Pi was executed or claimed.
+
+**Run 2026-11-30 on macOS ARM64:** both build input checks passed, including
+invocation outside the repository working directory; missing-source check
+reported the missing path. The actual new builder compiled/linked both
+libraries and produced adapted proxy copies. `check_native.py` passed:
+CNN score 0.049382150173187256; ResNet score 0.3624531626701355 for zero
+input. These are call/ABI checks, not accuracy evidence or exact expected
+values on all platforms. `check_pipeline.py` and Python compilation passed.
+README shell snippets passed sh syntax checks. All original Ansys proxy,
+C, DLL, manifest and vendor-header bytes matched Git; source jobs/resources
+were confirmed tracked; local build outputs confirmed ignored. Existing
+browser/standalone starter content matched apart from its terminal blank
+line. `git diff --check` passed. Linux build flags, target package install,
+actual Pi execution, RAM and <=60 s performance remain unverified. No
+published source changed; Jekyll/GUI regeneration checks do not apply.
+
+Current implementation (2026-11-29) uses librosa for loading/STFT/dB/plotting
+and the exact notebook butter/lfilter helper. The 2026-11-24 results below
+are historical checks of the earlier soundfile/custom-STFT/SOS version.
+The smoke script now asserts librosa load equality and exact direct-filter
+and STFT agreement; it allows librosa/Numba imports and still excludes
+TensorFlow/Keras. High-sample-rate SOS stability is no longer claimed.
+
+**Run 2026-11-29:** updated smoke checks and Python compilation passed.
+A separate comparison extracted Lab 1's actual `butter_low_pass` and
+`save_spectrogram` functions (correcting only the invalid figure-size
+expression to 6x4 inches at 100 dpi). At 4 and 8 kHz, 3-second synthetic
+WAVs produced exactly equal loaded samples, filtered samples and RGB plot
+pixels. All 16 profiles' tensors exactly matched Lab 2's TensorFlow PNG
+grayscale/resize/normalization/ResNet preparation. No model inference was
+run. Notebook JSON/code syntax, existing browser/standalone starter content
+(ignoring its existing terminal blank line), and `git diff --check` passed.
+Pi performance and generated-C validation remain pending.
+
+- From repo root: `.venv/bin/python src/SCADE_AI_labs/raspberry_pi/check_pipeline.py`.
+  On a configured Pi, `python3 check_pipeline.py` inside that directory is
+  equivalent. This is a plain assert/PASS script, not a new test framework.
+- Run `python -m py_compile` on `config.py`, `preprocessing.py`,
+  `inference.py`, `run.py`, and `check_pipeline.py` in the new directory.
+- **Run 2026-11-24 on the local desktop:** all smoke checks passed:
+  PCM16/PCM24/float WAV decode, stereo-to-mono and preserved sample rate;
+  filter agreement with the notebook's direct form at 4 kHz and finite
+  second-order-section output at 2/44.1/48 kHz; STFT shape/dB/silence;
+  600x400 plot and both model input formats; proxy reset/cycle/HWC copy
+  through a temporary Python stub; Normal/Murmur threshold boundary and
+  invalid-score rejection; worker error propagation; integrated runner
+  timing/RAM-report fields with stub inference. No TensorFlow, Keras,
+  librosa or Numba was imported by that smoke-check process.
+- **Separate desktop parity check, run 2026-11-24:** all 16 profile names,
+  input shapes and single sigmoid outputs matched the actual Lab 2 Keras
+  ZIP metadata. Synthetic audio at 4 kHz/3.4 s, 44.1 kHz/2 s, 4 kHz/0.08 s
+  and 2 kHz/62 s produced exactly matching dB matrices and 600x400 RGB
+  plots compared with librosa STFT/amplitude_to_db/specshow in the same
+  environment (using the intended 6x4 inch/100 dpi figure). For every
+  profile, final 64x64 tensors exactly matched TensorFlow PNG grayscale
+  decoding, bilinear resize, CNN normalization and ResNet preprocessing.
+  This used existing desktop NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2,
+  librosa 1.0.0 and TensorFlow 2.21.0; it did not run model inference or
+  retrain/alter any model. Other rendering environments may differ.
+- Existing cruise-control Lab 2 browser and standalone starter content
+  compared after ignoring their pre-existing terminal blank-line
+  difference. AI notebook JSON/code-cell syntax and `git diff --check`
+  also checked. No published source changed, so Jekyll/browser checks
+  and proprietary model-generation checks do not apply to this task.
+- **Historical pending state (2026-11-24):** generated models/proxies had not been supplied. No real
+  C inference, ARM64 loader/build, Scade import (including INT8 operation
+  compatibility), target package install, Pi RAM fit or Pi 60-second
+  performance was validated. Once artifacts arrive, inspect actual
+  module/class/input/output names, use the Linux ARM64 native library,
+  configure the relevant profile, and run `/usr/bin/time -v python3 run.py`
+  on the actual Pi/SD card. Internal total includes scientific imports
+  through classification; external wall time also includes interpreter
+  startup/output/shutdown. Record the first font-cache run and subsequent
+  fresh-process measurements. The target is measured, not enforced.
 
 ## Module 2 · Lab 3: coverage kit, page (run 2026-12-15)
 

@@ -200,3 +200,27 @@ do not use `scrollIntoView()` there — it also scrolls the page and, with
   `project_docs/courses/m2/828-2012 1.pdf` (university-licensed; published
   at the maintainer's direction for course use, ADR 0003), linked from
   `docs/m2/lab1/lab.md` ("The IEEE 828 CMP outline").
+
+## SCADE AI Lab 2 publication on 2026-12-09
+
+- Route: `/SCADE_AI_labs/lab2/`; shell:
+  `docs/SCADE_AI_labs/lab2/index.html`; fetched content: sibling `lab.md`.
+  This is the moved Word-to-Markdown snapshot, not another Markdown copy.
+- Five original images remain in the sibling
+  `Lab2_Model_Optimization_and_Export_for_Embedded_Deployment_assets/media/`
+  directory; references are relative and survive the project base path.
+- Shell follows AI Lab 1: marked 9.1.6, highlight.js 11.9.0, TOC and
+  sidebar-only scroll-spy, optional shared auth at `../../assets/js/`.
+  Lab 2 has no MathJax dependency and no new CDN dependencies.
+- Portfolio card and both account/admin title maps use `scade-ai-lab2`.
+  Since 2026-12-10, the 11 current Final Questions use single-choice radio
+  inputs and Check Answers/Try Again controls. `lab.md` holds question
+  markup and `data-correct` values; the page shell holds scoped styling
+  and `initQuiz()`. This is a client-side practice quiz like AI Lab 1;
+  correctness values are inspectable in the public HTML. The separate
+  instructor review/report stays private. The Markdown download requires
+  no login.
+- No slides file/widget or deployment workflow was added. Existing classic
+  branch/`docs` publishing remains unchanged. Local browser checks do not
+  establish that changes have reached GitHub Pages; commit/push and the
+  configured GitHub Pages build are still needed.

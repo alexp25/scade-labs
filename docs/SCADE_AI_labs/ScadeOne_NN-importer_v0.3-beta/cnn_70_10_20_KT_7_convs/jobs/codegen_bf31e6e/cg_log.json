@@ -1,0 +1,83 @@
+{
+"version" : "1",
+"cg_version" : "Version 2.4.0 - Build 0955",
+"log_entries": [
+{
+  "timestamp" : "2026-11-25T22:52:27Z",
+  "tool" : "SWAN-CG",
+  "severity" : "INFO",
+  "message_kind" : "cg_options",
+  "message" : {
+    "target" : "C",
+    "files" : [
+      "..\\..\\assets\\cnn_70_10_20_KT_7_convs.swan",
+      "..\\..\\assets\\cnn_70_10_20_KT_7_convs.swani",
+      "..\\..\\keras_lib\\assets\\keras-activations.swan",
+      "..\\..\\keras_lib\\assets\\keras-layers.swan",
+      "..\\..\\keras_lib\\assets\\keras-utils.swan",
+      "..\\..\\keras_lib\\assets\\math.swan",
+      "..\\..\\keras_lib\\assets\\math.swani"
+    ],
+    "roots" : [ "cnn_70_10_20_KT_7_convs::cnn_70_10_20_KT_7_convs" ],
+    "target_dir" : "out",
+    "keep_assertions" : false,
+    "wrap_c_ops" : false,
+    "warn_error" : false,
+    "significance_length" : 31,
+    "name_length" : 200,
+    "static_locals" : false,
+    "expansion" : [ "Expand", [ ] ],
+    "probe" : [ "Probe", [ ] ],
+    "globals_prefix" : "",
+    "root_interface_as_globals" : false,
+    "basic" : false,
+    "student" : true,
+    "prototyping" : false
+  }
+},
+{
+  "timestamp" : "2026-11-25T22:52:27Z",
+  "tool" : "SWAN-CG",
+  "severity" : "NOTICE",
+  "message_kind" : "diagnostic",
+  "message" : {
+    "key" : "sls.cyclicdecl.cyclic_use_dependency",
+    "template" : "use directive {{ loc }} is involved in a circular module dependency. This setup is deprecated and may become an error in a future release.",
+    "parameters" : {
+      "loc" : [
+        "file_location",
+        {
+          "path" : "C:/GitHub Projects/scade-labs/docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/cnn_70_10_20_KT_7_convs/keras_lib/assets/keras-activations.swan",
+          "lc_range" : [ 4, 0, 4, 16 ],
+          "range" : [ 46, 62 ]
+        }
+      ]
+    },
+    "level" : "WARNING"
+  }
+},
+{
+  "timestamp" : "2026-11-25T22:52:27Z",
+  "tool" : "SWAN-CG",
+  "severity" : "NOTICE",
+  "message_kind" : "diagnostic",
+  "message" : {
+    "key" : "sls.cyclicdecl.cyclic_use_dependency",
+    "template" : "use directive {{ loc }} is involved in a circular module dependency. This setup is deprecated and may become an error in a future release.",
+    "parameters" : {
+      "loc" : [
+        "file_location",
+        {
+          "path" : "C:/GitHub Projects/scade-labs/docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/cnn_70_10_20_KT_7_convs/keras_lib/assets/keras-utils.swan",
+          "lc_range" : [ 4, 0, 4, 22 ],
+          "range" : [ 46, 68 ]
+        }
+      ]
+    },
+    "level" : "WARNING"
+  }
+}],
+"warnings_count" : 2,
+"errors_count" : 0,
+"failures_count" : 0
+}

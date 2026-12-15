@@ -161,3 +161,107 @@ output back (see `.agents/testing.md`).
   `-fcondition-coverage`, so it needs GCC 14+.
 - The kit writes `coverage/build/`, `coverage/manual/` and `results/coverage/` next to itself.
   Never run it inside `src/lab4/`; use a copy (see `src/m2/lab3/README.md`).
+
+## SCADE AI · Lab 2 — Transfer Learning summary export
+
+In `src/SCADE_AI_labs/lab2/lab2.ipynb`, the Transfer Learning cell selects
+`best_model` using KerasTuner's validation PR-AUC ranking, displays its summary,
+and writes the summary through `print_fn` to `{best_model.name}.txt` in the
+kernel's working directory (UTF-8, overwritten on rerun). The current model
+name produces `resnet50_murmur_detection.txt`; the model itself is saved
+separately as `{best_model.name}.keras`. This notebook is separate from the
+published cruise-control Lab 2 and has no corresponding `docs/` Lab 2 page.
+
+## SCADE AI · Lab 2 — INT8 quantization example
+
+The notebook's `Quantization example` section loads
+`resnet50_murmur_detection_copy.keras` and saves a native Keras archive,
+`resnet50_murmur_detection_copy_int8.keras`, using `model.save()`. Loading
+uses `keras.models.load_model(..., compile=False)` with no custom objects;
+`tf.keras.models.load_model` is also supported in the tested environment.
+Do not use `TFLiteConverter` or write TFLite bytes with a `.keras` extension.
+
+Keras 3.15.1 supports Dense INT8 quantization but not Conv2D directly.
+`QUANTIZE_CONVOLUTIONS = True` rewrites each ordinary channels-last Conv2D
+as patch extraction plus a Dense projection, reshaping its original kernel
+without retraining. Unit-stride 1x1 convolutions use Dense directly. This
+quantizes all six convolution kernels and the two original Dense kernels
+using built-in `model.quantize("int8", filters=...)`. Setting the option to
+False leaves Conv2D unchanged and quantizes only the two Dense kernels.
+Unsupported groups/data format/unequal dilation raise an error.
+
+Biases, scales, batch normalization, residual operations, and model I/O
+remain float32; this is mixed precision, not integer-only inference. The
+rewrite changes the internal graph, can increase memory/latency, and does
+not imply compatibility with downstream Scade importers. No custom layer
+classes or new packages are needed. Generated `.keras` files are runtime
+outputs, not maintained source; rerunning replaces the output file.
+
+Run imports/options, `load_images`, `prepare_resnet_input`, and the two
+quantization cells only. Eight validation images from `val_70` check float32
+rewrite equivalence before quantization and save/reload equivalence after
+quantization; the actual INT8 kernel dtypes are asserted and reported.
+There is no calibration pass, splitting, pruning, or retraining.
+
+The earlier `Test the saved models` cell now selects the saved quantized
+model by default, loads it into `int8_resnet50_model`, and aliases it as
+`model` so the existing prediction/report loop stays unchanged. The former
+pruned-model selection and generic loading lines remain commented. Testing
+still uses `load_images(test_70, shuffle=False).map(prepare_resnet_input)`: no
+manual INT8 casting or output dequantization. Run the ResNet helper
+definition (located later in the notebook) before returning to this cell.
+With threshold 0.5, raw scores overwrite
+`resnet50_murmur_detection_copy_int8_test_predictions.txt`; the report and
+confusion matrix append to `resnet50_murmur_detection_copy_int8.txt`, created
+if missing. This evaluation does not change the saved model.
+
+## SCADE AI — Raspberry Pi inference pipeline
+
+`src/SCADE_AI_labs/raspberry_pi/` is a standalone, hand-maintained runtime
+for a 1 GB Raspberry Pi 3 B with 64-bit Raspberry Pi OS. `config.py` selects
+one hardcoded SD-card WAV and one of all 16 current Lab 2 model names.
+The Pi runs generated C through a proxy only; it never loads `.keras` or
+imports TensorFlow or Keras. NumPy, SciPy, Matplotlib/Agg and librosa
+supply preprocessing. Librosa also brings its soundfile/Numba dependencies.
+Runtime install/run instructions are in the directory's README.
+
+`preprocessing.py` now follows the notebooks at the user's request
+(2026-11-29): `librosa.load(path, sr=None)` supplies native-rate mono
+float32 audio; Lab 1's `butter_low_pass` uses `signalpy.butter`/`lfilter`
+with order 11/cutoff 600 Hz; `librosa.stft` uses 8192 FFT/window and hop 512;
+`librosa.amplitude_to_db(..., ref=np.max)` produces relative dB; and
+`librosa.display.specshow` recreates Lab 1's
+600x400 plot including axes/title/colorbar before grayscale/bilinear resize.
+CNN profiles use 64x64x1 normalized grayscale; ResNet profiles use
+64x64x3 replicated grayscale with BGR mean subtraction, including the
+mixed-precision INT8 variant's float32 interface. WAVs are neither trimmed
+nor resampled; the 600 Hz filter needs a sample rate above 1200 Hz.
+The whole WAV, complex STFT, dB matrix and plot mesh scale with recording
+length/sample rate. The direct filter inherits the notebook's potential
+high-sample-rate numerical instability. NumPy still matches Lab 2's image
+resize/grayscale/ResNet tensor values without a TensorFlow dependency.
+
+`inference.py` implements Lab 1's reset/input-copy/cycle/output proxy API
+with an adjustable worker-thread stack (initially 64 MiB per profile).
+`run.py` reports Normal=0/Murmur=1 at score >= threshold (default 0.5),
+per-stage elapsed times, total from before scientific imports, and peak
+process RAM. `/usr/bin/time -v python3 run.py` measures complete process
+wall time, including interpreter startup/output/shutdown. No timeout is
+enforced. The two supplied models now have real proxy settings; other
+profiles remain placeholders. `NATIVE_MODELS` names `cnn_70_10_20_KT_7_convs`
+and `resnet50_murmur_detection`; the earlier CNN name
+`70_10_20_KT_cnn_7_convs` is an alias for the renamed CNN profile.
+
+`build_models.py` is a stdlib-only native compiler driver. It checks source
+files/manifests, then builds generated model C plus `resources/constants.c`
+and `keras_lib/resources/math_imported.c`, using the original wrapper's
+`swan_config.h`. Linux uses gcc C99/-O2/-fPIC/-shared/-Wl,-z,defs and -lm;
+macOS supports local verification using -dynamiclib. Compilation is
+sequential. `--check` is read-only; `--model` selects one native model.
+Outputs go into ignored `generated/<native-name>/`: native library plus a
+proxy copy with its library filename and void return adjusted by the script.
+Original Ansys files stay unchanged. No generator API is needed at runtime
+or to compile these existing jobs. `check_native.py` calls both real C
+models using zero tensors; this checks the ABI/call, not accuracy.
+Pi installation, Linux ARM64 execution and the 60-second Pi target remain
+unverified. See `.agents/testing.md` for actual local checks.

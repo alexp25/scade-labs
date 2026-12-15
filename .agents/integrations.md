@@ -28,6 +28,31 @@ unchanged.
 | GitHub Actions (`ubuntu-24.04`, `actions/checkout@v4`, `setup-python@v5`, `upload-artifact@v4`) | M2 Lab 3 Activity 3G: coverage gate in the **student's own** repository | `src/m2/lab3/starter/CruiseControl/coverage/ci/coverage.yml` | remote, GitHub-hosted | student CI, optional | action major versions pinned | Not used by this repository (still no `.github/workflows/`). Relies on `gcc-14`/`gcov-14` being on the runner image. **Not executed** in this repo's validation |
 | `python-docx` (1.1.0 verified) | Generates the Module 2 · Lab 1 CMP template + reference `.docx` | `src/m2/lab1/tools/build_cmp_docs.py` | local (pip) | maintainer, regeneration-time only | not pinned (no requirements file for this tool) | Students never run it |
 
+## SCADE AI Raspberry Pi runtime
+
+`src/SCADE_AI_labs/raspberry_pi/requirements.txt` lists NumPy >=1.20,
+SciPy >=1.7, Matplotlib >=3.5 and librosa >=0.10 (not exact pins).
+The README installs NumPy/SciPy/Matplotlib with apt, then installs librosa
+with the explicit `.venv/bin/python -m pip` in a system-site-packages venv.
+The earlier apt `python3-librosa` instruction failed on the user's Pi and
+was removed: Debian's package search, checked 2026-11-30, lists it only in testing/
+unstable, not Bookworm/Trixie. `--only-binary=:all:` avoids silently building
+heavy dependencies; lack of a matching wheel requires Python/OS diagnostics.
+The OS Python's externally-managed protection is preserved (no sudo pip or
+--break-system-packages). See the README for primary documentation links.
+Package installation on ARM64 has not been exercised. The runtime is
+offline after installation and artifact provisioning. It imports neither
+TensorFlow/Keras nor the Ansys generator API. Librosa is now used for
+loading/STFT/dB/plotting, bringing soundfile and Numba transitively. The
+two supplied proxies use only pathlib/ctypes at runtime. Native compilation
+requires gcc/libc/libm (build-essential on Raspberry Pi OS), not the Ansys
+generator package. `build_models.py` creates target-local native libraries
+and adapted proxy copies. The jobs/ global ignore was removed by the
+maintainer; local `raspberry_pi/generated/` remains ignored intentionally.
+Development-only tensor-parity checks use desktop TensorFlow; TensorFlow
+is not a Pi runtime dependency. Soundfile is imported directly only in
+smoke checks to write synthetic WAV fixtures.
+
 ## Offline / reproducibility concerns worth flagging to a maintainer
 
 - Lab 2's live-editor path (Skulpt + CodeMirror + marked.js + highlight.js)

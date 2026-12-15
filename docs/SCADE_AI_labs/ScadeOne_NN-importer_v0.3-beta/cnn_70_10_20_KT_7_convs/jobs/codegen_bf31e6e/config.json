@@ -1,0 +1,20 @@
+{
+  "files": [
+    "..\\..\\assets\\cnn_70_10_20_KT_7_convs.swan",
+    "..\\..\\assets\\cnn_70_10_20_KT_7_convs.swani",
+    "..\\..\\keras_lib\\assets\\keras-activations.swan",
+    "..\\..\\keras_lib\\assets\\keras-layers.swan",
+    "..\\..\\keras_lib\\assets\\keras-utils.swan",
+    "..\\..\\keras_lib\\assets\\math.swan",
+    "..\\..\\keras_lib\\assets\\math.swani"
+  ],
+  "roots": [
+    "cnn_70_10_20_KT_7_convs::cnn_70_10_20_KT_7_convs"
+  ],
+  "target_dir": "out",
+  "target": "C",
+  "keep_assertions": false,
+  "metadata": {
+    "date": "2026-11-25T22:52:26.8038479Z"
+  }
+}

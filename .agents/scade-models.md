@@ -185,6 +185,33 @@ open, edit, regenerate, or add any `#pragma requirement` link to any file
 under `src/lab4/`. Part 2's proposed REQ-09/REQ-10 Emergency Braking
 extension is paper-only for the same reason — see `.agents/verification.md`.
 
+## SCADE AI — Raspberry Pi native model build
+
+`src/SCADE_AI_labs/raspberry_pi/inference.py` is a **hand-authored adapter**,
+not generated wrapper output. It expects the Lab 1 tutorial's float32 HWC
+ctypes tensor and `inputs`/`outputs`, `reset()`/`cycle()` proxy interface.
+The actual source jobs are now present under
+`docs/SCADE_AI_labs/ScadeOne_NN-importer_v0.3-beta/`:
+`cnn_70_10_20_KT_7_convs/jobs/codegen_bf31e6e/out/code/` and
+`resnet50_murmur_detection/jobs/codegen_e314c32/out/code/`. Weights/constants
+are in each project's `resources/constants.c`; imported math is in
+`keras_lib/resources/math_imported.c`. Original proxy folders are under
+`src/SCADE_AI_labs/lab2/Code gen <native-name>/Wrapper_<native-name>/`.
+The maintainer removed the global jobs/ ignore so these sources can be
+committed and cloned. Native outputs alone are ignored locally.
+
+Hand-maintained `raspberry_pi/build_models.py` verifies manifests and builds
+the two stateless models. It omits the Windows-only auxiliary wrapper C
+allocation functions because these Python proxies call the root functions
+directly and have no native context/reset. It includes the vendor
+`swan_config.h` unchanged. The script derives local proxy copies from the
+original Python output with only the library filename and void return
+adjusted. Output is ignored `raspberry_pi/generated/<native-name>/`.
+Do not hand-edit those copies: rerun the script. The original generated
+Python/C/DLL/manifest/vendor files remain unchanged. All other model
+profiles still need C artifacts; INT8 importer support is not assumed.
+See `.agents/testing.md` for local C calls and unverified Pi checks.
+
 ## Module 2 · Lab 3: consumer of Lab 4's generated C (read-only)
 
 M2 Lab 3 compiles the C in `CruiseControl/jobs/codegen_<id>/out/code/`
