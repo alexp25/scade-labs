@@ -1,0 +1,14 @@
+{
+  "files": [
+    "..\\..\\assets\\Supervision.swan"
+  ],
+  "roots": [
+    "Supervision::supervisor"
+  ],
+  "target_dir": "out",
+  "target": "C",
+  "keep_assertions": false,
+  "metadata": {
+    "date": "2026-12-19T19:57:57.5447133Z"
+  }
+}

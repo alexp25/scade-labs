@@ -1,0 +1,25 @@
+{
+  "Version": "2.2",
+  "Kind": "CodeGeneration",
+  "Properties": {
+    "RootDeclarations": [
+      "Supervision::supervisor"
+    ],
+    "Name": "CodeGenerationJob_supervisor",
+    "CustomArguments": "",
+    "Expansion": "None",
+    "ExpansionExp": "",
+    "ExpansionNoExp": "",
+    "NameLength": "200",
+    "SignificanceLength": "31",
+    "KeepAssume": "False",
+    "GlobalsPrefix": "",
+    "UseMacros": "False",
+    "StaticLocals": "False",
+    "Probes": "False",
+    "RootInterfaceAsGlobals": "False"
+  },
+  "InputPaths": [
+    "assets/Supervision.swan"
+  ]
+}

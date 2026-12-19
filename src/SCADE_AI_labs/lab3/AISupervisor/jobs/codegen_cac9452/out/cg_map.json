@@ -1,0 +1,284 @@
+{
+  "version" : "0.1",
+  "model" : [
+    [ "predefined_type", { "id" : 8, "name" : "bool" } ],
+    [ "predefined_type", { "id" : 9, "name" : "char" } ],
+    [ "predefined_type", { "id" : 10, "name" : "int8" } ],
+    [ "predefined_type", { "id" : 11, "name" : "int16" } ],
+    [ "predefined_type", { "id" : 12, "name" : "int32" } ],
+    [ "predefined_type", { "id" : 13, "name" : "int64" } ],
+    [ "predefined_type", { "id" : 14, "name" : "uint8" } ],
+    [ "predefined_type", { "id" : 15, "name" : "uint16" } ],
+    [ "predefined_type", { "id" : 16, "name" : "uint32" } ],
+    [ "predefined_type", { "id" : 17, "name" : "uint64" } ],
+    [ "predefined_type", { "id" : 18, "name" : "float32" } ],
+    [ "predefined_type", { "id" : 19, "name" : "float64" } ],
+    [
+      "operator",
+      {
+        "id" : 21,
+        "path" : "Supervision::supervisor",
+        "inputs" : [
+          { "id" : 23, "name" : "request" },
+          { "id" : 24, "name" : "reset" },
+          { "id" : 25, "name" : "acknowledge" },
+          { "id" : 26, "name" : "pair_ready" },
+          { "id" : 27, "name" : "worker_error" },
+          { "id" : 28, "name" : "timed_out" },
+          { "id" : 29, "name" : "cnn_score" },
+          { "id" : 30, "name" : "resnet_score" },
+          { "id" : 31, "name" : "threshold" }
+        ],
+        "outputs" : [
+          { "id" : 32, "name" : "state_code" },
+          { "id" : 33, "name" : "start_analysis" },
+          { "id" : 34, "name" : "busy" },
+          { "id" : 35, "name" : "result_valid" },
+          { "id" : 36, "name" : "class_id" },
+          { "id" : 37, "name" : "disagreement" },
+          { "id" : 38, "name" : "error_code" }
+        ],
+        "root" : true,
+        "instances" : [ [ "operator", { "id" : 52, "path" : "#1:", "operator" : 22 } ] ]
+      }
+    ],
+    [
+      "operator",
+      {
+        "id" : 22,
+        "path" : "Supervision::compare_models",
+        "inputs" : [
+          { "id" : 250, "name" : "cnn_score" },
+          { "id" : 251, "name" : "resnet_score" },
+          { "id" : 252, "name" : "threshold" }
+        ],
+        "outputs" : [
+          { "id" : 253, "name" : "scores_valid" },
+          { "id" : 254, "name" : "same_class" },
+          { "id" : 255, "name" : "cnn_class" },
+          { "id" : 256, "name" : "resnet_class" }
+        ]
+      }
+    ],
+    [ "elaboration", { "id" : 0 } ]
+  ],
+  "code" : [
+    {
+      "interface_file" : "supervisor_Supervision.h",
+      "implementation_file" : "supervisor_Supervision.c",
+      "declarations" : [
+        [ "macro", { "id" : 2013, "name" : "SWAN_supervisor_Supervision_H_" } ],
+        [
+          "struct",
+          {
+            "id" : 2006,
+            "name" : "outC_supervisor_Supervision",
+            "fields" : [ { "id" : 1925, "name" : "mem1", "type" : 1367 } ]
+          }
+        ],
+        [
+          "function",
+          {
+            "id" : 21,
+            "name" : "supervisor_Supervision",
+            "parameters" : [
+              { "id" : 23, "name" : "request", "type" : 1979 },
+              { "id" : 24, "name" : "reset", "type" : 1979 },
+              { "id" : 25, "name" : "acknowledge", "type" : 1979 },
+              { "id" : 26, "name" : "pair_ready", "type" : 1979 },
+              { "id" : 27, "name" : "worker_error", "type" : 1979 },
+              { "id" : 28, "name" : "timed_out", "type" : 1979 },
+              { "id" : 29, "name" : "cnn_score", "type" : 1942 },
+              { "id" : 30, "name" : "resnet_score", "type" : 1942 },
+              { "id" : 31, "name" : "threshold", "type" : 1942 },
+              { "id" : 32, "name" : "state_code", "type" : 1935, "pointer" : true },
+              { "id" : 33, "name" : "start_analysis", "type" : 1979, "pointer" : true },
+              { "id" : 34, "name" : "busy", "type" : 1979, "pointer" : true },
+              { "id" : 35, "name" : "result_valid", "type" : 1979, "pointer" : true },
+              { "id" : 36, "name" : "class_id", "type" : 1935, "pointer" : true },
+              { "id" : 37, "name" : "disagreement", "type" : 1979, "pointer" : true },
+              { "id" : 38, "name" : "error_code", "type" : 1935, "pointer" : true },
+              { "id" : 2008, "name" : "outC", "type" : 2006, "pointer" : true }
+            ]
+          }
+        ],
+        [
+          "function",
+          {
+            "id" : 2009,
+            "name" : "supervisor_reset_Supervision",
+            "parameters" : [
+              { "id" : 2010, "name" : "outC", "type" : 2006, "pointer" : true }
+            ]
+          }
+        ],
+        [
+          "function",
+          {
+            "id" : 2011,
+            "name" : "supervisor_init_Supervision",
+            "parameters" : [
+              { "id" : 2012, "name" : "outC", "type" : 2006, "pointer" : true }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "interface_file" : "compare_models_Supervision.h",
+      "implementation_file" : "compare_models_Supervision.c",
+      "declarations" : [
+        [ "macro", { "id" : 2004, "name" : "SWAN_compare_models_Supervision_H_" } ],
+        [
+          "function",
+          {
+            "id" : 22,
+            "name" : "compare_models_Supervision",
+            "parameters" : [
+              { "id" : 250, "name" : "cnn_score", "type" : 1942 },
+              { "id" : 251, "name" : "resnet_score", "type" : 1942 },
+              { "id" : 252, "name" : "threshold", "type" : 1942 },
+              { "id" : 253, "name" : "scores_valid", "type" : 1979, "pointer" : true },
+              { "id" : 254, "name" : "same_class", "type" : 1979, "pointer" : true },
+              { "id" : 255, "name" : "cnn_class", "type" : 1935, "pointer" : true },
+              { "id" : 256, "name" : "resnet_class", "type" : 1935, "pointer" : true }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "interface_file" : "swan_types.h",
+      "implementation_file" : "swan_types.c",
+      "declarations" : [
+        [ "macro", { "id" : 1950, "name" : "SWAN_TYPES_H_" } ],
+        [
+          "enum",
+          {
+            "id" : 1367,
+            "name" : "SSM_ST_SSM1",
+            "tag_name" : "swan_tag_SSM_ST_SSM1",
+            "values" : [
+              { "id" : 1368, "name" : "SSM_st_IDLE_SSM1" },
+              { "id" : 1369, "name" : "SSM_st_STARTING_SSM1" },
+              { "id" : 1370, "name" : "SSM_st_WAITING_SSM1" },
+              { "id" : 1371, "name" : "SSM_st_ACCEPTED_SSM1" },
+              { "id" : 1372, "name" : "SSM_st_DISAGREEMENT_SSM1" },
+              { "id" : 1373, "name" : "SSM_st_ERROR_SSM1" }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "interface_file" : "swan_consts.h",
+      "implementation_file" : "swan_consts.c",
+      "declarations" : [ [ "macro", { "id" : 1949, "name" : "SWAN_CONSTS_H_" } ] ]
+    },
+    {
+      "interface_file" : "swan_sensors.h",
+      "declarations" : [ [ "macro", { "id" : 1948, "name" : "SWAN_SENSORS_H_" } ] ]
+    },
+    {
+      "interface_file" : "swan_config.h",
+      "user_provided" : true,
+      "declarations" : [
+        [ "predefined_type", { "id" : 1933, "name" : "swan_int8" } ],
+        [ "predefined_type", { "id" : 1934, "name" : "swan_int16" } ],
+        [ "predefined_type", { "id" : 1935, "name" : "swan_int32" } ],
+        [ "predefined_type", { "id" : 1936, "name" : "swan_int64" } ],
+        [ "predefined_type", { "id" : 1937, "name" : "swan_uint8" } ],
+        [ "predefined_type", { "id" : 1938, "name" : "swan_uint16" } ],
+        [ "predefined_type", { "id" : 1939, "name" : "swan_uint32" } ],
+        [ "predefined_type", { "id" : 1940, "name" : "swan_uint64" } ],
+        [ "predefined_type", { "id" : 1941, "name" : "swan_size" } ],
+        [ "predefined_type", { "id" : 1942, "name" : "swan_float32" } ],
+        [ "predefined_type", { "id" : 1943, "name" : "swan_float64" } ],
+        [ "macro", { "id" : 1959, "name" : "swan_incr" } ],
+        [ "macro", { "id" : 1960, "name" : "swan_cond" } ],
+        [ "macro", { "id" : 1961, "name" : "swan_not" } ],
+        [ "macro", { "id" : 1962, "name" : "swan_xor" } ],
+        [ "macro", { "id" : 1963, "name" : "swan_or" } ],
+        [ "macro", { "id" : 1964, "name" : "swan_and" } ],
+        [ "macro", { "id" : 1965, "name" : "swan_index" } ],
+        [ "macro", { "id" : 1966, "name" : "swan_diff" } ],
+        [ "macro", { "id" : 1967, "name" : "swan_eq" } ],
+        [ "macro", { "id" : 1968, "name" : "swan_assign_union" } ],
+        [ "macro", { "id" : 1969, "name" : "swan_assign_array" } ],
+        [ "macro", { "id" : 1970, "name" : "swan_assign_struct" } ],
+        [ "macro", { "id" : 1971, "name" : "swan_assign" } ],
+        [ "macro", { "id" : 1974, "name" : "swan_guarantee" } ],
+        [ "macro", { "id" : 1975, "name" : "swan_assume" } ],
+        [ "macro", { "id" : 1976, "name" : "swan_assert" } ],
+        [ "macro", { "id" : 1977, "name" : "swan_false" } ],
+        [ "macro", { "id" : 1978, "name" : "swan_true" } ],
+        [ "predefined_type", { "id" : 1979, "name" : "swan_bool" } ],
+        [ "predefined_type", { "id" : 1980, "name" : "swan_char" } ],
+        [ "macro", { "id" : 1981, "name" : "swan_lit_int8" } ],
+        [ "macro", { "id" : 1982, "name" : "swan_lit_int16" } ],
+        [ "macro", { "id" : 1983, "name" : "swan_lit_int32" } ],
+        [ "macro", { "id" : 1984, "name" : "swan_lit_int64" } ],
+        [ "macro", { "id" : 1985, "name" : "swan_lsl_uint8" } ],
+        [ "macro", { "id" : 1986, "name" : "swan_lnot_uint8" } ],
+        [ "macro", { "id" : 1987, "name" : "swan_lit_uint8" } ],
+        [ "macro", { "id" : 1988, "name" : "swan_lsl_uint16" } ],
+        [ "macro", { "id" : 1989, "name" : "swan_lnot_uint16" } ],
+        [ "macro", { "id" : 1990, "name" : "swan_lit_uint16" } ],
+        [ "macro", { "id" : 1991, "name" : "swan_lsl_uint32" } ],
+        [ "macro", { "id" : 1992, "name" : "swan_lnot_uint32" } ],
+        [ "macro", { "id" : 1993, "name" : "swan_lit_uint32" } ],
+        [ "macro", { "id" : 1994, "name" : "swan_lsl_uint64" } ],
+        [ "macro", { "id" : 1995, "name" : "swan_lnot_uint64" } ],
+        [ "macro", { "id" : 1996, "name" : "swan_lit_uint64" } ],
+        [ "macro", { "id" : 1997, "name" : "swan_lit_size" } ],
+        [ "macro", { "id" : 1998, "name" : "swan_lit_float32" } ],
+        [ "macro", { "id" : 1999, "name" : "swan_lit_float64" } ],
+        [ "macro", { "id" : 2000, "name" : "swan_diff_char" } ],
+        [ "macro", { "id" : 2001, "name" : "swan_eq_char" } ],
+        [ "macro", { "id" : 2002, "name" : "swan_lit_char" } ]
+      ]
+    }
+  ],
+  "mapping" : [
+    { "model_id" : 8, "code_id" : 1979 },
+    { "model_id" : 9, "code_id" : 1980 },
+    { "model_id" : 10, "code_id" : 1933 },
+    { "model_id" : 11, "code_id" : 1934 },
+    { "model_id" : 12, "code_id" : 1935 },
+    { "model_id" : 13, "code_id" : 1936 },
+    { "model_id" : 14, "code_id" : 1937 },
+    { "model_id" : 15, "code_id" : 1938 },
+    { "model_id" : 16, "code_id" : 1939 },
+    { "model_id" : 17, "code_id" : 1940 },
+    { "model_id" : 18, "code_id" : 1942 },
+    { "model_id" : 19, "code_id" : 1943 },
+    { "model_id" : 21, "code_id" : 21, "role" : "CycleMethod" },
+    { "model_id" : 21, "code_id" : 2006, "role" : "ContextType" },
+    { "model_id" : 21, "code_id" : 2009, "role" : "ResetMethod" },
+    { "model_id" : 21, "code_id" : 2011, "role" : "InitMethod" },
+    { "model_id" : 22, "code_id" : 22, "role" : "CycleMethod" },
+    { "model_id" : 23, "code_id" : 23 },
+    { "model_id" : 24, "code_id" : 24 },
+    { "model_id" : 25, "code_id" : 25 },
+    { "model_id" : 26, "code_id" : 26 },
+    { "model_id" : 27, "code_id" : 27 },
+    { "model_id" : 28, "code_id" : 28 },
+    { "model_id" : 29, "code_id" : 29 },
+    { "model_id" : 30, "code_id" : 30 },
+    { "model_id" : 31, "code_id" : 31 },
+    { "model_id" : 32, "code_id" : 32 },
+    { "model_id" : 33, "code_id" : 33 },
+    { "model_id" : 34, "code_id" : 34 },
+    { "model_id" : 35, "code_id" : 35 },
+    { "model_id" : 36, "code_id" : 36 },
+    { "model_id" : 37, "code_id" : 37 },
+    { "model_id" : 38, "code_id" : 38 },
+    { "model_id" : 250, "code_id" : 250 },
+    { "model_id" : 251, "code_id" : 251 },
+    { "model_id" : 252, "code_id" : 252 },
+    { "model_id" : 253, "code_id" : 253 },
+    { "model_id" : 254, "code_id" : 254 },
+    { "model_id" : 255, "code_id" : 255 },
+    { "model_id" : 256, "code_id" : 256 }
+  ]
+}

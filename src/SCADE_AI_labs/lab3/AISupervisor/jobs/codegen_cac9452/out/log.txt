@@ -1,0 +1,9 @@
+<JobStatus:Completed>12/19/2026 9:57:59 PM
+<JobCommandLine>"C:\Program Files\Ansys Inc\v261\Scade One Student\Scade One\tools\swan_cg.exe" config.json -student
+<JobWorkingDirectory>C:\GitHub Projects\scade-labs\src\SCADE_AI_labs\lab3\AISupervisor\jobs\codegen_cac9452
+Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955
+Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+
+1 warning was found
+No error was found
+No failure occurred

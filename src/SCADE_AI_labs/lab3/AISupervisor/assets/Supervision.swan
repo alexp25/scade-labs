@@ -1,0 +1,590 @@
+-- version swan: 2025.2 graph: 2.1
+node supervisor (request : bool;
+                 reset : bool;
+                 acknowledge : bool;
+                 pair_ready : bool;
+                 worker_error : bool;
+                 timed_out : bool;
+                 cnn_score : float32;
+                 resnet_score : float32;
+                 threshold : float32;)
+  returns (state_code : int32;
+           start_analysis :bool;
+           busy : bool;
+           result_valid : bool;
+           class_id : int32;
+           disagreement : bool;
+           error_code : int32;)
+{
+  diagram
+    (#16 expr cnn_score
+    #pragma diagram {"xy":"H31480;V55217","wh":"14000;3200"} #end)
+    (#17 expr resnet_score
+    #pragma diagram {"xy":"H30480;V45883","wh":"16000;3200"} #end)
+    (#25 def scores_valid
+    #pragma diagram {"xy":"H118080;V57300","wh":"16000;3200"} #end)
+    (#26 def same_class
+    #pragma diagram {"xy":"H119080;V42900","wh":"14000;3200"} #end)
+    (#27 def cnn_class
+    #pragma diagram {"xy":"H119080;V47700","wh":"14000;3200"} #end)
+    (#28 def resnet_class
+    #pragma diagram {"xy":"H118080;V52500","wh":"16000;3200"} #end)
+    (#0 expr threshold
+    #pragma diagram {"xy":"H31480;V50550","wh":"14000;3200"} #end)
+    (#1 block compare_models
+    #pragma diagram {"xy":"H74280;V50550","wh":"20000;14000"} #end)
+    
+    (#2 wire #16 => #1 .(cnn_score))
+    (#29 wire #17 => #1 .(resnet_score))
+    (#30 wire #0 => #1 .(threshold))
+    (#31 wire #1 .(same_class) => #26
+    #pragma diagram {"wp":"v-4950|#1 h23800 v-2700 #26"} #end)
+    (#32 wire #1 .(resnet_class) => #28
+    #pragma diagram {"wp":"v1950|#1 #28"} #end)
+    (#33 wire #1 .(cnn_class) => #27
+    #pragma diagram {"wp":"v-2850|#1 #27"} #end)
+    (#34 wire #1 .(scores_valid) => #25
+    #pragma diagram {"wp":"v4350|#1 h9266 v2400 #25"} #end)
+    
+    (var
+        scores_valid : bool;
+        same_class : bool;
+        cnn_class : int32;
+        resnet_class : int32;)
+    (automaton #35
+      initial state #36 IDLE
+      #pragma diagram {"xy":"h-117817;v1775","wh":"50613;68812"} #end :
+        diagram
+          (#18 def state_code
+          #pragma diagram {"xy":"h9918;v-28806","wh":"14000;3200"} #end)
+          (#19 def start_analysis
+          #pragma diagram {"xy":"h9693;v-19944","wh":"18000;3200"} #end)
+          (#20 def busy
+          #pragma diagram {"xy":"h8837;v-10660"} #end)
+          (#21 def result_valid
+          #pragma diagram {"xy":"h12632;v190","wh":"16000;3200"} #end)
+          (#22 def class_id
+          #pragma diagram {"xy":"h8806;v22912","wh":"12000;3200"} #end)
+          (#23 def disagreement
+          #pragma diagram {"xy":"h13307;v16190","wh":"16000;3200"} #end)
+          (#24 def error_code
+          #pragma diagram {"xy":"h12031;v28806","wh":"14000;3200"} #end)
+          (#42 expr 0_i32
+          #pragma diagram {"xy":"h-14082;v-28806","wh":"10000;3200"} #end)
+          (#43 expr false
+          #pragma diagram {"xy":"h-16307;v-19944","wh":"10000;3200"} #end)
+          (#44 expr false
+          #pragma diagram {"xy":"h-12163;v-10660","wh":"10000;3200"} #end)
+          (#45 expr false
+          #pragma diagram {"xy":"h-12368;v190","wh":"10000;3200"} #end)
+          (#46 expr false
+          #pragma diagram {"xy":"h-11693;v16190","wh":"10000;3200"} #end)
+          (#47 expr -1_i32
+          #pragma diagram {"xy":"h-14194;v22912","wh":"10000;3200"} #end)
+          (#48 expr 0_i32
+          #pragma diagram {"xy":"h-11969;v28806","wh":"10000;3200"} #end)
+          
+          (#49 wire #42 => #18)
+          (#50 wire #43 => #19)
+          (#51 wire #44 => #20)
+          (#52 wire #45 => #21)
+          (#53 wire #46 => #23)
+          (#54 wire #47 => #22)
+          (#55 wire #48 => #24)
+      state #37 STARTING
+      #pragma diagram {"xy":"h-53654;v1775","wh":"49613;68812"} #end :
+        diagram
+          (#56 def result_valid
+          #pragma diagram {"xy":"h12132;v190","wh":"16000;3200"} #end)
+          (#57 def start_analysis
+          #pragma diagram {"xy":"h8193;v-19944","wh":"18000;3200"} #end)
+          (#58 expr 0_i32
+          #pragma diagram {"xy":"h-12469;v28806","wh":"10000;3200"} #end)
+          (#59 def class_id
+          #pragma diagram {"xy":"h8306;v22912","wh":"12000;3200"} #end)
+          (#60 def state_code
+          #pragma diagram {"xy":"h9418;v-28806","wh":"14000;3200"} #end)
+          (#61 def disagreement
+          #pragma diagram {"xy":"h12807;v16190","wh":"16000;3200"} #end)
+          (#62 def busy
+          #pragma diagram {"xy":"h7337;v-10660"} #end)
+          (#63 def error_code
+          #pragma diagram {"xy":"h11531;v28806","wh":"14000;3200"} #end)
+          (#64 expr true
+          #pragma diagram {"xy":"h-16807;v-19944"} #end)
+          (#65 expr true
+          #pragma diagram {"xy":"h-12663;v-10660"} #end)
+          (#66 expr 1_i32
+          #pragma diagram {"xy":"h-14582;v-28806","wh":"10000;3200"} #end)
+          (#67 expr false
+          #pragma diagram {"xy":"h-12868;v190","wh":"10000;3200"} #end)
+          (#68 expr false
+          #pragma diagram {"xy":"h-12193;v16190","wh":"10000;3200"} #end)
+          (#69 expr -1_i32
+          #pragma diagram {"xy":"h-14694;v22912","wh":"10000;3200"} #end)
+          
+          (#70 wire #68 => #61)
+          (#71 wire #69 => #59)
+          (#72 wire #65 => #62)
+          (#73 wire #66 => #60)
+          (#74 wire #64 => #57)
+          (#75 wire #67 => #56)
+          (#76 wire #58 => #63)
+      state #38 WAITING
+      #pragma diagram {"xy":"h10509;v1775","wh":"50613;68812"} #end :
+        diagram
+          (#77 def result_valid
+          #pragma diagram {"xy":"h12632;v190","wh":"16000;3200"} #end)
+          (#78 def start_analysis
+          #pragma diagram {"xy":"h9693;v-19944","wh":"18000;3200"} #end)
+          (#79 expr 0_i32
+          #pragma diagram {"xy":"h-11969;v28806","wh":"10000;3200"} #end)
+          (#80 def class_id
+          #pragma diagram {"xy":"h8806;v22912","wh":"12000;3200"} #end)
+          (#81 def state_code
+          #pragma diagram {"xy":"h9918;v-28806","wh":"14000;3200"} #end)
+          (#82 def disagreement
+          #pragma diagram {"xy":"h13307;v16190","wh":"16000;3200"} #end)
+          (#83 def busy
+          #pragma diagram {"xy":"h7837;v-10660"} #end)
+          (#84 def error_code
+          #pragma diagram {"xy":"h12031;v28806","wh":"14000;3200"} #end)
+          (#85 expr false
+          #pragma diagram {"xy":"h-16307;v-19944","wh":"10000;3200"} #end)
+          (#86 expr true
+          #pragma diagram {"xy":"h-12163;v-10660"} #end)
+          (#87 expr 2_i32
+          #pragma diagram {"xy":"h-14082;v-28806","wh":"10000;3200"} #end)
+          (#88 expr false
+          #pragma diagram {"xy":"h-12368;v190","wh":"10000;3200"} #end)
+          (#89 expr false
+          #pragma diagram {"xy":"h-11693;v16190","wh":"10000;3200"} #end)
+          (#90 expr -1_i32
+          #pragma diagram {"xy":"h-14194;v22912","wh":"10000;3200"} #end)
+          
+          (#91 wire #89 => #82)
+          (#92 wire #90 => #80)
+          (#93 wire #86 => #83)
+          (#94 wire #87 => #81)
+          (#95 wire #85 => #78)
+          (#96 wire #88 => #77)
+          (#97 wire #79 => #84)
+      state #39 ACCEPTED
+      #pragma diagram {"xy":"h11621;v112424","wh":"50613;68812"} #end :
+        diagram
+          (#98 def result_valid
+          #pragma diagram {"xy":"h11632;v190","wh":"16000;3200"} #end)
+          (#99 def start_analysis
+          #pragma diagram {"xy":"h9693;v-19944","wh":"18000;3200"} #end)
+          (#100 expr 0_i32
+          #pragma diagram {"xy":"h-11969;v28806","wh":"10000;3200"} #end)
+          (#101 def class_id
+          #pragma diagram {"xy":"h10919;v22912","wh":"12000;3200"} #end)
+          (#102 def state_code
+          #pragma diagram {"xy":"h9918;v-28806","wh":"14000;3200"} #end)
+          (#103 def disagreement
+          #pragma diagram {"xy":"h13307;v16190","wh":"16000;3200"} #end)
+          (#104 def busy
+          #pragma diagram {"xy":"h8837;v-10660"} #end)
+          (#105 def error_code
+          #pragma diagram {"xy":"h12031;v28806","wh":"14000;3200"} #end)
+          (#106 expr false
+          #pragma diagram {"xy":"h-16307;v-19944","wh":"10000;3200"} #end)
+          (#107 expr false
+          #pragma diagram {"xy":"h-12163;v-10660","wh":"10000;3200"} #end)
+          (#108 expr 3_i32
+          #pragma diagram {"xy":"h-14082;v-28806","wh":"10000;3200"} #end)
+          (#109 expr true
+          #pragma diagram {"xy":"h-12368;v190"} #end)
+          (#110 expr false
+          #pragma diagram {"xy":"h-11693;v16190","wh":"10000;3200"} #end)
+          (#111 expr cnn_class
+          #pragma diagram {"xy":"h-14081;v22912","wh":"14000;3200"} #end)
+          
+          (#112 wire #110 => #103)
+          (#113 wire #111 => #101)
+          (#114 wire #107 => #104)
+          (#115 wire #108 => #102)
+          (#116 wire #106 => #99)
+          (#117 wire #109 => #98)
+          (#118 wire #100 => #105)
+      state #40 DISAGREEMENT
+      #pragma diagram {"xy":"h118896;v7669","wh":"49939;68812"} #end :
+        diagram
+          (#119 def result_valid
+          #pragma diagram {"xy":"h12969;v190","wh":"16000;3200"} #end)
+          (#120 def start_analysis
+          #pragma diagram {"xy":"h10031;v-19944","wh":"18000;3200"} #end)
+          (#121 expr 0_i32
+          #pragma diagram {"xy":"h-11632;v28806","wh":"10000;3200"} #end)
+          (#122 def class_id
+          #pragma diagram {"xy":"h9143;v22912","wh":"12000;3200"} #end)
+          (#123 def state_code
+          #pragma diagram {"xy":"h10256;v-28806","wh":"14000;3200"} #end)
+          (#124 def disagreement
+          #pragma diagram {"xy":"h12644;v16190","wh":"16000;3200"} #end)
+          (#125 def busy
+          #pragma diagram {"xy":"h9174;v-10660"} #end)
+          (#126 def error_code
+          #pragma diagram {"xy":"h12368;v28806","wh":"14000;3200"} #end)
+          (#127 expr false
+          #pragma diagram {"xy":"h-15969;v-19944","wh":"10000;3200"} #end)
+          (#128 expr false
+          #pragma diagram {"xy":"h-11826;v-10660","wh":"10000;3200"} #end)
+          (#129 expr 4_i32
+          #pragma diagram {"xy":"h-13744;v-28806","wh":"10000;3200"} #end)
+          (#130 expr false
+          #pragma diagram {"xy":"h-12031;v190","wh":"10000;3200"} #end)
+          (#131 expr true
+          #pragma diagram {"xy":"h-11356;v16190"} #end)
+          (#132 expr -1_i32
+          #pragma diagram {"xy":"h-13857;v22912","wh":"10000;3200"} #end)
+          
+          (#133 wire #131 => #124)
+          (#134 wire #132 => #122)
+          (#135 wire #128 => #125)
+          (#136 wire #129 => #123)
+          (#137 wire #127 => #120)
+          (#138 wire #130 => #119)
+          (#139 wire #121 => #126)
+      state #41 ERROR
+      #pragma diagram {"xy":"h16815;v-104437","wh":"98000;84785"} #end :
+        diagram
+          (#140 def error_code
+          #pragma diagram {"xy":"h38000;v29293","wh":"14000;3200"} #end)
+          (#141 expr false
+          #pragma diagram {"xy":"h-4198;v-27930","wh":"10000;3200"} #end)
+          (#142 expr false
+          #pragma diagram {"xy":"h-54;v-18647","wh":"10000;3200"} #end)
+          (#143 expr 5_i32
+          #pragma diagram {"xy":"h-1973;v-36793","wh":"10000;3200"} #end)
+          (#144 expr false
+          #pragma diagram {"xy":"h-259;v-7797","wh":"10000;3200"} #end)
+          (#145 expr false
+          #pragma diagram {"xy":"h415;v8203","wh":"10000;3200"} #end)
+          (#146 expr -1_i32
+          #pragma diagram {"xy":"h-2085;v14926","wh":"10000;3200"} #end)
+          (#147 def result_valid
+          #pragma diagram {"xy":"h24741;v-7797","wh":"16000;3200"} #end)
+          (#148 def start_analysis
+          #pragma diagram {"xy":"h21802;v-27930","wh":"18000;3200"} #end)
+          (#3 expr if #4 then #5 else #6
+            where
+              (#4 group)
+              (#5 group)
+              (#6 group)
+          #pragma diagram {"xy":"h14000;v29293"} #end)
+          (#150 def class_id
+          #pragma diagram {"xy":"h20915;v14926","wh":"12000;3200"} #end)
+          (#151 def state_code
+          #pragma diagram {"xy":"h22027;v-36793","wh":"14000;3200"} #end)
+          (#152 def disagreement
+          #pragma diagram {"xy":"h25415;v8203","wh":"16000;3200"} #end)
+          (#153 def busy
+          #pragma diagram {"xy":"h20946;v-18647"} #end)
+          (#7 expr if #8 then #9 else #149
+            where
+              (#8 group)
+              (#9 group)
+              (#149 group)
+          #pragma diagram {"xy":"h-8000;v34893"} #end)
+          (#154 expr worker_error
+          #pragma diagram {"xy":"h-11000;v22793","wh":"16000;3200"} #end)
+          (#161 expr 1_i32
+          #pragma diagram {"xy":"h-8000;v26493","wh":"10000;3200"} #end)
+          (#162 expr timed_out
+          #pragma diagram {"xy":"h-38000;v28393","wh":"14000;3200"} #end)
+          (#163 expr 2_i32
+          #pragma diagram {"xy":"h-36000;v32993","wh":"10000;3200"} #end)
+          (#164 expr 3_i32
+          #pragma diagram {"xy":"h-36000;v36793","wh":"10000;3200"} #end)
+          
+          (#165 wire #154 => #4
+          #pragma diagram {"wp":"#154 h18500 #4"} #end)
+          (#155 wire #144 => #147)
+          (#156 wire #141 => #148)
+          (#157 wire #143 => #151)
+          (#158 wire #142 => #153)
+          (#159 wire #146 => #150)
+          (#160 wire #145 => #152)
+          (#166 wire #161 => #5
+          #pragma diagram {"wp":"#161 h10458 v900 #5"} #end)
+          (#167 wire #162 => #8
+          #pragma diagram {"wp":"#162 h24500 #8"} #end)
+          (#168 wire #163 => #9)
+          (#169 wire #164 => #149)
+          (#170 wire #7 => #6
+          #pragma diagram {"wp":"#7 h6458 v-3700 #6"} #end)
+          (#171 wire #3 => #140)
+      :1: #36 until if (request)
+      restart #37
+      #pragma diagram {"tp":"h25307;v-234|#36 h4683 h4683 h-24807;v-234|#37"} #end;
+      :1: #37 until if (true)
+      restart #38
+      #pragma diagram {"tp":"h24807;v-234|#37 h4683 h4683 h-25307;v-234|#38"} #end;
+      :6: #38 unless if (pair_ready and scores_valid and same_class)
+      restart #39
+      #pragma diagram {"tp":"h556;v34406|#38 v13945 v13945 h-556;v-34406|#39"} #end;
+      :5: #38 unless if (pair_ready and scores_valid and not same_class)
+      restart #40
+      #pragma diagram {"tp":"h25307;v2947|#38 h19370 h19370 h-24969;v-2947|#40"} #end;
+      :2: #38 unless if (worker_error)
+      restart #41
+      #pragma diagram {"tp":"h0;v-34406|#38 v-9805 v-9805 h-6307;v42393|#41"} #end;
+      :1: #36 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-23548;v34406|#36 v500 v500 v500 v1559 h-1083;v1559 h-2167 h-2167 h-1083;v-6500 v-6500 v-5149 v-5149 v-5149 v-2741 h1371;v-2741 h1371 h667 h667 h-25307;v5094|#36"} #end;
+      :1: #37 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-23711;v-34406|#37 v-500 v-500 v-500 v-1535 h-3070;v-1535 h-3070 h-6826 h-6826 h-6826 h-2570 h-2570;v1285 v1285 v667 v667 h8693;v-34406|#36"} #end;
+      :1: #38 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-23874;v-34406|#38 v-500 v-500 v-500 v-1535 h-3070;v-1535 h-3070 h-30993 h-30993 h-30993 h-2570 h-2570;v1285 v1285 v667 v667 h193;v-34406|#36"} #end;
+      :3: #38 until if (timed_out)
+      restart #41
+      #pragma diagram {"tp":"h4826;v-34406|#38 v-9805 v-9805 h-1481;v42393|#41"} #end;
+      :4: #38 until if (pair_ready and not scores_valid)
+      restart #41
+      #pragma diagram {"tp":"h0;v-34406|#38 v-9805 v-9805 h-6307;v42393|#41"} #end;
+      :1: #39 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-25307;v-32025|#39 h-500 h-35211 h-17105 h-25658 h-25658;v-21109 v-21109 v-667 v-667 h0;v34406|#36"} #end;
+      :2: #39 unless if (acknowledge)
+      restart #36
+      #pragma diagram {"tp":"h-25307;v-27525|#39 h-500 h-35211 h-17105 h-25658 h-25658;v-23359 v-23359 v-667 v-667 h0;v34406|#36"} #end;
+      :1: #40 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-24969;v33230|#40 h-500 h-142963 h-21809 h-8547 h-4273;v-1444 v-2887 v-7367 v-18965 v-2115 v-4230 h-1058;v-2115 h-2115 h-1058 h-3448 h25307;v0|#36"} #end;
+      :2: #40 unless if (acknowledge)
+      restart #36
+      #pragma diagram {"tp":"h-24969;v30230|#40 h-500 h-149415 h-17588 h-9060 h-4530;v-1808 v-3616 v-7021 v-7021 v-7021 v-3345 h-1673;v-3345 h-1673 h-667 h-667 h25307;v2947|#36"} #end;
+      :1: #41 unless if (reset)
+      restart #36
+      #pragma diagram {"tp":"h-49000;v37336|#41 h-500 h-29044 h-14022 h-21033 h-21033;v16235 v16235 v667 v667 h0;v-34406|#36"} #end;
+      :2: #41 unless if (acknowledge)
+      restart #36
+      #pragma diagram {"tp":"h-49000;v28336|#41 h-500 h-38994 h-18997 h-37994 h-18997;v12132 v24264 v12132 v12132 v12132 v2541 h1271;v2541 h1271 h667 h667 h-25307;v0|#36"} #end;
+    #pragma diagram {"xy":"H435165;V95601","wh":"303731;301660"} #end)
+}
+
+function compare_models (cnn_score : float32;
+                         resnet_score : float32;
+                         threshold : float32;)
+  returns (scores_valid : bool;
+           same_class : bool;
+           cnn_class : int32;
+           resnet_class : int32;)
+{
+  diagram
+    (#0 expr 0.0_f32
+    #pragma diagram {"xy":"H-458;V-5238","wh":"12000;3200"} #end)
+    (#2 expr 1.0_f32
+    #pragma diagram {"xy":"H-458;V2262","wh":"12000;3200"} #end)
+    (#3 expr cnn_score
+    #pragma diagram {"xy":"H-1458;V-9038","wh":"14000;3200"} #end)
+    (#4 expr resnet_score
+    #pragma diagram {"xy":"H-2458;V19441","wh":"16000;3200"} #end)
+    (#5 expr 0_i32
+    #pragma diagram {"xy":"H5777;V95156","wh":"10000;3200"} #end)
+    (#82 expr 1_i32
+    #pragma diagram {"xy":"H6776;V111381","wh":"10000;3200"} #end)
+    (#7 expr #8 >= #9
+      where
+        (#8 group)
+        (#9 group)
+    #pragma diagram {"xy":"H22542;V-7138"} #end)
+    (#10 expr #11 <= #12
+      where
+        (#11 group)
+        (#12 group)
+    #pragma diagram {"xy":"H22542;V362"} #end)
+    (#13 expr #14 and #15
+      where
+        (#14 group)
+        (#15 group)
+    #pragma diagram {"xy":"H46542;V-1538"} #end)
+    (#16 def cnn_in_range
+    #pragma diagram {"xy":"H73542;V-1538","wh":"16000;3200"} #end)
+    (#17 expr cnn_score
+    #pragma diagram {"xy":"H-1458;V-1538","wh":"14000;3200"} #end)
+    (#18 expr 1_i32
+    #pragma diagram {"xy":"H5777;V91356","wh":"10000;3200"} #end)
+    (#26 expr 1.0_f32
+    #pragma diagram {"xy":"H-458;V30741","wh":"12000;3200"} #end)
+    (#27 def resnet_in_range
+    #pragma diagram {"xy":"H75542;V26941","wh":"20000;3200"} #end)
+    (#28 expr resnet_score
+    #pragma diagram {"xy":"H-2458;V26941","wh":"16000;3200"} #end)
+    (#29 expr #30 <= #31
+      where
+        (#30 group)
+        (#31 group)
+    #pragma diagram {"xy":"H22542;V28841"} #end)
+    (#32 expr #33 >= #34
+      where
+        (#33 group)
+        (#34 group)
+    #pragma diagram {"xy":"H22542;V21341"} #end)
+    (#35 expr #36 and #37
+      where
+        (#36 group)
+        (#37 group)
+    #pragma diagram {"xy":"H46542;V26941"} #end)
+    (#38 expr 0.0_f32
+    #pragma diagram {"xy":"H-458;V23241","wh":"12000;3200"} #end)
+    (#46 expr #47 and #48
+      where
+        (#47 group)
+        (#48 group)
+    #pragma diagram {"xy":"H32402;V43013"} #end)
+    (#49 expr cnn_in_range
+    #pragma diagram {"xy":"H-2598;V41113","wh":"16000;3200"} #end)
+    (#50 expr resnet_in_range
+    #pragma diagram {"xy":"H-4598;V44913","wh":"20000;3200"} #end)
+    (#53 def scores_valid
+    #pragma diagram {"xy":"H87752;V49848","wh":"16000;3200"} #end)
+    (#55 expr cnn_score
+    #pragma diagram {"xy":"H-5032;V57054","wh":"14000;3200"} #end)
+    (#56 expr #57 >= #58
+      where
+        (#57 group)
+        (#58 group)
+    #pragma diagram {"xy":"H18968;V58954"} #end)
+    (#6 def cnn_class
+    #pragma diagram {"xy":"H51777;V93256","wh":"14000;3200"} #end)
+    (#59 expr threshold
+    #pragma diagram {"xy":"H-5032;V60854","wh":"14000;3200"} #end)
+    (#60 def resnet_positive
+    #pragma diagram {"xy":"H47968;V72861","wh":"20000;3200"} #end)
+    (#61 expr #62 >= #63
+      where
+        (#62 group)
+        (#63 group)
+    #pragma diagram {"xy":"H20968;V72861"} #end)
+    (#64 expr threshold
+    #pragma diagram {"xy":"H-3032;V74761","wh":"14000;3200"} #end)
+    (#65 def cnn_positive
+    #pragma diagram {"xy":"H43968;V58954","wh":"16000;3200"} #end)
+    (#66 expr resnet_score
+    #pragma diagram {"xy":"H-4032;V70961","wh":"16000;3200"} #end)
+    (#73 expr if #74 then #75 else #76
+      where
+        (#74 group)
+        (#75 group)
+        (#76 group)
+    #pragma diagram {"xy":"H27777;V93256"} #end)
+    (#77 expr cnn_positive
+    #pragma diagram {"xy":"H2777;V86756","wh":"16000;3200"} #end)
+    (#83 def resnet_class
+    #pragma diagram {"xy":"H53776;V113281","wh":"16000;3200"} #end)
+    (#84 expr if #85 then #86 else #87
+      where
+        (#85 group)
+        (#86 group)
+        (#87 group)
+    #pragma diagram {"xy":"H28776;V113281"} #end)
+    (#88 expr resnet_positive
+    #pragma diagram {"xy":"H1776;V106781","wh":"20000;3200"} #end)
+    (#89 expr 0_i32
+    #pragma diagram {"xy":"H6776;V115181","wh":"10000;3200"} #end)
+    (#94 expr #95 = #96
+      where
+        (#95 group)
+        (#96 group)
+    #pragma diagram {"xy":"H22968;V131041"} #end)
+    (#97 expr cnn_class
+    #pragma diagram {"xy":"H-1032;V129141","wh":"14000;3200"} #end)
+    (#98 expr resnet_class
+    #pragma diagram {"xy":"H-2032;V132941","wh":"16000;3200"} #end)
+    (#99 def same_class
+    #pragma diagram {"xy":"H46968;V131041","wh":"14000;3200"} #end)
+    (#1 expr threshold
+    #pragma diagram {"xy":"H-7452;V-28526","wh":"14000;3200"} #end)
+    (#103 expr 0.0_f32
+    #pragma diagram {"xy":"H-6452;V-24726","wh":"12000;3200"} #end)
+    (#104 expr #105 >= #106
+      where
+        (#105 group)
+        (#106 group)
+    #pragma diagram {"xy":"H16548;V-26626"} #end)
+    (#107 expr #108 <= #109
+      where
+        (#108 group)
+        (#109 group)
+    #pragma diagram {"xy":"H16548;V-19126"} #end)
+    (#110 expr 1.0_f32
+    #pragma diagram {"xy":"H-6452;V-17226","wh":"12000;3200"} #end)
+    (#54 expr threshold_in_range
+    #pragma diagram {"xy":"H30752;V51748","wh":"22000;3200"} #end)
+    (#111 expr threshold
+    #pragma diagram {"xy":"H-7452;V-21026","wh":"14000;3200"} #end)
+    (#112 def threshold_in_range
+    #pragma diagram {"xy":"H70548;V-21026","wh":"22000;3200"} #end)
+    (#113 expr #114 and #115
+      where
+        (#114 group)
+        (#115 group)
+    #pragma diagram {"xy":"H40548;V-21026"} #end)
+    (#123 expr #124 and #125
+      where
+        (#124 group)
+        (#125 group)
+    #pragma diagram {"xy":"H60752;V49848"} #end)
+    
+    (#19 wire #3 => #8)
+    (#20 wire #0 => #9)
+    (#21 wire #17 => #11)
+    (#22 wire #2 => #12)
+    (#23 wire #7 => #14
+    #pragma diagram {"wp":"#7 h4503 v3700 #14"} #end)
+    (#24 wire #10 => #15)
+    (#25 wire #13 => #16)
+    (#39 wire #29 => #37)
+    (#40 wire #28 => #30)
+    (#41 wire #26 => #31)
+    (#42 wire #32 => #36
+    #pragma diagram {"wp":"#32 h4503 v3700 #36"} #end)
+    (#43 wire #38 => #34)
+    (#44 wire #4 => #33)
+    (#45 wire #35 => #27)
+    (#51 wire #49 => #47)
+    (#52 wire #50 => #48)
+    (#67 wire #55 => #57)
+    (#68 wire #59 => #58)
+    (#69 wire #66 => #62)
+    (#70 wire #56 => #65)
+    (#71 wire #64 => #63)
+    (#72 wire #61 => #60)
+    (#78 wire #77 => #74
+    #pragma diagram {"wp":"#77 h18500 #74"} #end)
+    (#79 wire #18 => #75)
+    (#80 wire #5 => #76)
+    (#81 wire #73 => #6)
+    (#90 wire #89 => #87)
+    (#91 wire #88 => #85
+    #pragma diagram {"wp":"#88 h18500 #85"} #end)
+    (#92 wire #84 => #83)
+    (#93 wire #82 => #86)
+    (#100 wire #94 => #99)
+    (#101 wire #98 => #96)
+    (#102 wire #97 => #95)
+    (#126 wire #46 => #124
+    #pragma diagram {"wp":"#46 h4675 v4935 #124"} #end)
+    (#116 wire #104 => #114
+    #pragma diagram {"wp":"#104 h7500 v3700 #114"} #end)
+    (#117 wire #110 => #109)
+    (#118 wire #1 => #105)
+    (#119 wire #107 => #115)
+    (#120 wire #113 => #112)
+    (#121 wire #103 => #106)
+    (#122 wire #111 => #108)
+    (#127 wire #54 => #125)
+    (#128 wire #123 => #53)
+    
+    (var
+        cnn_in_range : bool;
+        resnet_in_range : bool;
+        cnn_positive : bool;
+        resnet_positive : bool;
+        threshold_in_range : bool;)
+}

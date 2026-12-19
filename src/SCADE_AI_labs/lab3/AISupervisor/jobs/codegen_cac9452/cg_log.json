@@ -1,0 +1,54 @@
+{
+"version" : "1",
+"cg_version" : "Version 2.4.0 - Build 0955",
+"log_entries": [
+{
+  "timestamp" : "2026-12-19T19:57:57Z",
+  "tool" : "SWAN-CG",
+  "severity" : "INFO",
+  "message_kind" : "cg_options",
+  "message" : {
+    "target" : "C",
+    "files" : [ "..\\..\\assets\\Supervision.swan" ],
+    "roots" : [ "Supervision::supervisor" ],
+    "target_dir" : "out",
+    "keep_assertions" : false,
+    "wrap_c_ops" : false,
+    "warn_error" : false,
+    "significance_length" : 31,
+    "name_length" : 200,
+    "static_locals" : false,
+    "expansion" : [ "Expand", [ ] ],
+    "probe" : [ "Probe", [ ] ],
+    "globals_prefix" : "",
+    "root_interface_as_globals" : false,
+    "basic" : false,
+    "student" : true,
+    "prototyping" : false
+  }
+},
+{
+  "timestamp" : "2026-12-19T19:57:57Z",
+  "tool" : "SWAN-CG",
+  "severity" : "NOTICE",
+  "message_kind" : "diagnostic",
+  "message" : {
+    "key" : "sls.structuralcheck.unused_local",
+    "template" : "Unused local {{ loc }}",
+    "parameters" : {
+      "loc" : [
+        "file_location",
+        {
+          "path" : "C:/GitHub Projects/scade-labs/src/SCADE_AI_labs/lab3/AISupervisor/assets/Supervision.swan",
+          "lc_range" : [ 53, 8, 53, 20 ],
+          "range" : [ 1931, 1943 ]
+        }
+      ]
+    },
+    "level" : "WARNING"
+  }
+}],
+"warnings_count" : 1,
+"errors_count" : 0,
+"failures_count" : 0
+}
