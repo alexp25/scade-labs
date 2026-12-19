@@ -9,6 +9,55 @@ validation notes, file lists, and session narration. Newest first.
 
 ---
 
+## 2026-12-15 — Your work goes in your own GitHub repository
+
+Every lab now says clearly that the course's GitHub repository is
+read-only: commits, pushes, branches and pull requests go to a repository
+in the student's own GitHub account. SCADE AI Laboratory 2 now has
+students fork the course repository and push to their fork, instead of
+pushing branches to the course repository.
+
+---
+
+## 2026-12-15 — Program output shown in a dark "terminal" style
+
+On every lab page, samples of what a program prints (for example Lab 2's
+expected verification report and Module 2 Lab 3's gcov and coverage
+output) now appear on a dark background, so they stand apart from the
+commands you type and from code.
+
+---
+
+## 2026-12-15 — Module 2 · Lab 2: Change Management (Lesson 2)
+
+Module 2 · Lab 2 is now "Configuration and Change Management of a Scade One
+Project on GitHub" and covers Lessons 1 and 2. New second half: students
+take one requirement change from a change request with impact analysis to
+an audited release (change control, build management, release management,
+functional and physical configuration audit) and write its traceability
+chain. The Git section gets diagrams for the four places and for
+branch/merge/tag, with an explanation of why Git has four places. The
+requirements document (Word or Markdown) is now the first baseline. Lab 1
+reminds students to download the plan template. Lab 2's slides button now
+opens the Lesson 2 deck.
+
+---
+
+## 2026-12-15 — Module 2 · Lab 3: Verification, Validation and Coverage (new lab)
+
+New lab for Lesson 3. Students measure how well their Lab 4 tests exercise
+the C code Scade One generates for the Cruise Control (statement, branch
+and MC/DC coverage), using the compiler that already ships with Scade One
+Student and a downloadable Python kit. They explain every untested piece
+of code, add requirement-based tests, see what coverage cannot catch, and
+can run everything automatically on GitHub. The lab has its own starter project: the Lab 4 Cruise Control project with the coverage kit added. The step-by-step gcov run is
+a small Python script, so it works the same on Windows, Linux and macOS.
+Each run also writes an HTML coverage report to open in a browser, with
+the annotated generated code and a view per test scenario.
+10-question quiz. Registered on
+the portfolio, the admin/account labels and the slides viewer (Lesson 3
+deck).
+
 ## 2026-10-30 — Module 2: Configuration Management split into two labs
 
 The Module 2 configuration management lab is now two labs. **Lab 1** is the

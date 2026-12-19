@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Recommended prerequisite:** None — this is the first lab in the portfolio
 
+> **⚠️ Your work goes in your own repository.** This course's GitHub repository (`alexp25/scade-labs`) is read-only course material. Never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account.
+
 ---
 
 # Context

@@ -1,0 +1,57 @@
+        -:    0:Source:C:/WORKSPACE/proiecte/scade-labs/src/m2/lab3/starter/CruiseControl/jobs/codegen_21687c2/out/code/regulator_CC_design.c
+        -:    1:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:    2:** Command: swan_cg.exe config.json -student
+        -:    3:*************************************************************$ */
+        -:    4:#include "swan_sensors.h"
+        -:    5:#include "swan_consts.h"
+        -:    6:#include "limiter_CC_design.h"
+        -:    7:#include "regulator_CC_design.h"
+        -:    8:
+        -:    9:/* CC_design::regulator */
+function regulator_CC_design called 45 returned 100% blocks executed 100%
+       45:   10:void regulator_CC_design(
+        -:   11:  /* set_point */swan_float32 set_point,
+        -:   12:  /* speed */swan_float32 speed,
+        -:   13:  /* throttle */swan_float32 * restrict throttle,
+        -:   14:  outC_regulator_CC_design * restrict outC)
+        -:   15:{
+        -:   16:  swan_float32 x1;
+        -:   17:  swan_float32 x2;
+        -:   18:
+        -:   19:  x2 = /* #25: */
+       45:   20:    limiter_CC_design(
+call    0 returned 45
+        -:   21:      outC->mem1,
+        -:   22:      swan_lit_float32(100.0),
+        -:   23:      - swan_lit_float32(100.0));
+       45:   24:  x1 = set_point - speed;
+       45:   25:  outC->mem1 = x1 + x2;
+       45:   26:  *throttle = /* #28: */
+       45:   27:    limiter_CC_design(
+       45:   28:      swan_lit_float32(0.5) * x1 + outC->mem1,
+call    0 returned 45
+        -:   29:      swan_lit_float32(100.0),
+        -:   30:      swan_lit_float32(0.0));
+       45:   31:}
+        -:   32:
+        -:   33:#ifndef SWAN_USER_DEFINED_INIT
+function regulator_init_CC_design called 6 returned 100% blocks executed 100%
+        6:   34:void regulator_init_CC_design(outC_regulator_CC_design * restrict outC)
+        -:   35:{
+        6:   36:  outC->mem1 = swan_lit_float32(0.2);
+        6:   37:}
+        -:   38:#endif /* SWAN_USER_DEFINED_INIT */
+        -:   39:
+        -:   40:
+function regulator_reset_CC_design called 6 returned 100% blocks executed 100%
+        6:   41:void regulator_reset_CC_design(outC_regulator_CC_design * restrict outC)
+        -:   42:{
+        6:   43:  outC->mem1 = swan_lit_float32(0.2);
+        6:   44:}
+        -:   45:
+        -:   46:
+        -:   47:
+        -:   48:
+        -:   49:/* $ Ansys Scade One - Swan Code Generator - Version 2.4.0 - Build 0955 
+        -:   50:** regulator_CC_design.c
+        -:   51:*************************************************************$ */

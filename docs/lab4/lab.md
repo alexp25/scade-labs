@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Prerequisites:** [Lab 2 — Applying the SDLC (Python)](../lab2/) (conceptual) · [Lab 3 — Software Requirements Engineering, Scade One &amp; Traceability](../lab3/) (hard prerequisite — Scade One install, Swan basics, and the REQ-01–REQ-08 requirement set all come from there)
 
+> **⚠️ Your work goes in your own repository.** The **Starter Code** button opens this course's GitHub repository (`alexp25/scade-labs`). It is read-only course material: download or copy the files you need, and never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account.
+
 ---
 
 ## Context

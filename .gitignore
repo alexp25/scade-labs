@@ -217,6 +217,13 @@ _site/
 .sass-cache/
 
 # SCADE generated code and build artifacts
+jobs/
+# ...except the M2 Lab 3 starter's job DEFINITION (jobs/<id>/.sjob), so its
+# CodeGenerationJob_CC exists when the project is opened; the job's output
+# (out/, cg_log.json, config.json) stays ignored.
+!src/m2/lab3/starter/CruiseControl/jobs/
+src/m2/lab3/starter/CruiseControl/jobs/*/*
+!src/m2/lab3/starter/CruiseControl/jobs/*/.sjob
 **/counter_wrapper/*.c
 **/counter_wrapper/*.def
 **/counter_wrapper/*.dll

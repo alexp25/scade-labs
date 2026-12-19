@@ -26,8 +26,9 @@ scade-labs/
 │   ├── lab5/{index.html, lab.md}                     Lab 5 page (design principles, reading + quiz only, no src/lab5/) — see note below, this tree predates its addition
 │   ├── lab6/{index.html, lab.md}                     Lab 6 page (software architecture, reading + hands-on written exercise + quiz, no src/lab6/; the only lab page loading Mermaid.js)
 │   ├── m2/lab1/{index.html, lab.md, cmp-submit.js, CMP_template_CruiseControl.docx}  Module 2 · Lab 1 (CM Plan; ID `m2-lab1`; two levels deep → `../../` asset paths — ADR 0003)
-│   ├── m2/lab2/{index.html, lab.md, repo-checker.js}  Module 2 · Lab 2 (CM on GitHub + repo checker; ID `m2-lab2`)
-│   ├── courses/{lab1..lab6, m2-lab1, m2-lab2}.pdf, ieee-828-2012.pdf  published slide decks for the "Course Slides" button + the IEEE 828 standard linked from M2 Lab 1
+│   ├── m2/lab2/{index.html, lab.md, repo-checker.js}  Module 2 · Lab 2 (CM + change management on GitHub, inline SVG diagrams, repo checker; ID `m2-lab2`)
+│   ├── m2/lab3/{index.html, lab.md}  Module 2 · Lab 3 (V&V + gcov coverage of generated C; ID `m2-lab3`; starter src/m2/lab3/starter/CruiseControl/ — ADR 0004; slides `docs/courses/m2-lab3.pdf`)
+│   ├── courses/{lab1..lab6, m2-lab1, m2-lab2, m2-lab3}.pdf, ieee-828-2012.pdf  published slide decks for the "Course Slides" button + the IEEE 828 standard linked from M2 Lab 1
 │   ├── assets/js/{firebase-config.js, firebase-client.js, auth-header.js}  Firebase bootstrap + shared auth/tracking widget (ADR 0002)
 │   ├── account/index.html                            login/register + "my progress" page
 │   ├── admin/index.html                               admin-only progress view (protected by Firestore rules, not by hiding this URL)
@@ -38,7 +39,7 @@ scade-labs/
 │   ├── lab3/{starter, solution}  (both hold requirements text + a Scade One project — demo.sproj, blocks.swan, test.swant, wrappers, Python test scripts; starter/ has blocks.swan/test.swant flattened, which breaks Scade One's discovery, left as-is per maintainer instruction; solution/ has the correct assets/ layout and actually opens — see .agents/scade-models.md)
 │   └── lab4/starter/CruiseControl/  (Swan model + C/Python wrapper; populated/working, doubles as the reference — no separate solution/)
 │   └── m2/lab1/{tools/build_cmp_docs.py, solution/CMP_CruiseControl_reference.docx, README.md}  generator for both CMP .docx files + instructor-only reference (never under docs/)
-│   └── SCADE_AI_labs/raspberry_pi/  standalone WAV-to-Lab-2-generated-C runtime; build_models.py compiles the two supplied jobs into ignored local generated/ outputs; configuration, librosa preprocessing, proxy adapter, timing runner and smoke checks
+│   └── m2/lab3/{starter/CruiseControl/, solution/{coverage_findings.md, scenarios/}, README.md}  starter = copy of the Lab 4 starter project + coverage/ kit; instructor-only answer key + reference scenarios
 ├── old/                  tracked legacy archive (old/lab2_old/, old/scade_demo/) — superseded, not linked from any published page
 └── scade_demo/           untracked local Scade One codegen job output at repo root — not part of the curriculum, left as-is
 ```
@@ -120,6 +121,8 @@ acts as a static-file build/serve tool, not a templating engine. Full detail:
   own portfolio section. Source PDFs in `project_docs/courses/m2/`
   (unpublished originals); the IEEE 828 copy is also published as
   `docs/courses/ieee-828-2012.pdf` at the maintainer's direction. See ADR 0003.
+  Since 2026-12-15 also `docs/m2/lab3/` + `src/m2/lab3/` (V&V and
+  structural coverage of the Lab 4 generated C code; ADR 0004).
 - **Legacy/out of scope:** `old/lab2_old/` and `old/scade_demo/` (tracked,
   superseded), and root `scade_demo/` (untracked local SCADE codegen job
   output). None are referenced from any published page (verified: no

@@ -132,7 +132,29 @@ Only concepts actually present in this repo, and the concrete role each plays he
   `baseline/req|des|ver-vX.Y`); **release** = a delivered baseline
   (`vMAJOR.MINOR.PATCH[-rcN]` tag + GitHub Release); **CMP** = Configuration
   Management Plan (IEEE 828 Annex D, D.1–D.9); **change request** = a GitHub
-  issue naming the affected REQ IDs.
+  issue naming the affected REQ IDs, with an impact analysis.
+- **Change management vocabulary** — Module 2 · Lab 2, second half (Lesson 2
+  deck): CM says *what* the system contains, change management controls
+  *how it evolves*; four activities: **change control** (only authorized,
+  verified changes enter the approved configuration), **build management**
+  (reproducible builds from controlled sources, dependencies and tool
+  configuration), **release management** (only approved, verified,
+  documented configurations are delivered; a tag alone is not approval),
+  **auditing** — **FCA** (functional configuration audit: requirements met,
+  per the verification evidence) and **PCA** (physical configuration audit:
+  the delivered configuration matches its approved documentation).
+
+- **V&V and structural coverage vocabulary**, taught in Module 2 · Lab 3
+  (`docs/m2/lab3/lab.md`): **verification** = meets the *specified
+  requirements*; **validation** = fits the *intended use*. **Statement /
+  branch / MC/DC** coverage measured on the *generated C code* with GCC
+  gcov (`-fcondition-coverage` reports *masking* MC/DC); at C level `&&`/`||`
+  short-circuit, so branches > `if`s. A gap is classified as **missing
+  test**, **missing / unclear requirement**, **unreachable / defensive
+  code** (justify, never fake a test) or **deactivated code**. Derived
+  requirements found this way use `REQ-DER-nn` IDs (instructor reference
+  only; students pick their own). Key lesson: coverage cannot find missing
+  code, unimplemented requirements or unchecked outputs.
 
 ## SCADE AI Lab 3 integration vocabulary
 

@@ -7,6 +7,8 @@
 - **Work mode:** Individual, written deliverable
 - **Recommended prerequisite:** the Lesson 6 lecture/slides on Software Architecture (this lab assumes you've already seen that material) and [Lab 4](../lab4/) (you need to already know the Cruise Control system's interface — what it takes in, what it outputs — to complete Parts 1–2)
 
+> **⚠️ Your work goes in your own repository.** This course's GitHub repository (`alexp25/scade-labs`) is read-only course material. Never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account.
+
 ---
 
 # Context

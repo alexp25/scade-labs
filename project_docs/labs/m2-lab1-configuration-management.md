@@ -40,7 +40,10 @@ GitHub, parses it, and evaluates it.
 
 ## Structure
 
-- Context, objectives, a short recap (not a slide reproduction).
+- Context (ends with a "you do not start from a blank page" callout and the
+  template download link, added 2026-12-15), objectives, a short recap (not
+  a slide reproduction). Activity 1A opens with a one-line reminder to
+  write the answers in the downloaded template.
 - **The Configuration Management Plan:** Annex D outline table; Activities
   1A identification (CI ID convention `CC-<REQ|MDL|TST|GEN|TOOL|VER|DOC>-<nnn>`,
   classify every Lab 4 file as source / generated / record / not-a-CI), 1B

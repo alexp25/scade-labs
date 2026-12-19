@@ -48,7 +48,9 @@ repository* and have it checked by the page.
   `docs/courses/m2-labN.pdf`, both `LAB_TITLES` entries, a card in the
   Module 2 portfolio section. Applied on 2026-10-30 when the original lab
   was split into M2 Lab 1 (CM plan) and M2 Lab 2 (GitHub + checker); both
-  use a copy of the same Lesson 1 deck.
+  use a copy of the same Lesson 1 deck. **Superseded for Lab 2 on
+  2026-12-15:** Lab 2 now also covers Lesson 2 (change management), and
+  the maintainer replaced `m2-lab2.pdf` with the Lesson 2 deck.
 - The checker depends on GitHub's API response shapes and rate limits at
   runtime; it verifies that CM *evidence* exists (branches, tags, releases,
   PRs, issues, traced commits), never the quality of the student's plan,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Module 2 · Lab 2 – Putting a Scade One Project Under Configuration on GitHub</title>
+  <title>Module 2 · Lab 2 – Configuration and Change Management of a Scade One Project on GitHub</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
   <style>
@@ -130,6 +130,14 @@
       padding: 0; background: transparent;
     }
     #lab-content pre code { padding: 0; font-size: inherit; background: none; }
+    /* Program output samples (```output fences): dark terminal style, no highlighting */
+    #lab-content pre code.language-output {
+      display: block; overflow-x: auto;
+      background: #1E1E1E; color: #D4D4D4;
+      border-left: 4px solid var(--sky);
+      border-radius: 6px; padding: 1rem 1.25rem;
+      font-size: .88rem; line-height: 1.55;
+    }
     #lab-content pre code.hljs {
       border-radius: 6px; padding: 1rem 1.25rem;
       font-size: .88rem; line-height: 1.55;
@@ -150,6 +158,11 @@
 
     #lab-content hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
     #lab-content img { max-width: 100%; border-radius: 6px; margin: .5rem 0; }
+
+    /* ── Inline SVG diagrams in lab.md ── */
+    #lab-content figure.diagram { margin: 1.25rem 0; padding: 1rem; background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
+    #lab-content figure.diagram svg { display: block; width: 100%; height: auto; max-width: 900px; margin: 0 auto; }
+    #lab-content figure.diagram figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); text-align: center; }
 
     .loading { color: var(--muted); font-style: italic; padding: 2rem 0; }
 
@@ -191,11 +204,11 @@
 
 <header class="page-header">
   <a class="back-btn" href="../../">&#8592; All Labs</a>
-  <h1>Module 2 · Lab 2 — Putting a Scade One Project Under Configuration on GitHub</h1>
+  <h1>Module 2 · Lab 2 — Configuration and Change Management of a Scade One Project on GitHub</h1>
   <div class="meta">
     <span>Advanced Critical Software Engineering</span>
-    <span>Module 2 · Lesson 1</span>
-    <span>2 hours</span>
+    <span>Module 2 · Lessons 1–2</span>
+    <span>2 × 2 hours</span>
   </div>
   <div style="margin-top:.75rem; display:flex; align-items:center; flex-wrap:wrap; gap:.5rem;">
     <div id="auth-slot" data-base="../../"></div>
@@ -214,7 +227,7 @@
   </main>
 </div>
 
-<footer>Module 2 · Lab 2 · Advanced Critical Software Engineering · Configuration Management with Git and GitHub</footer>
+<footer>Module 2 · Lab 2 · Advanced Critical Software Engineering · Configuration and Change Management with Git and GitHub</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
@@ -230,7 +243,7 @@ fetch('lab.md')
   })
   .then(md => {
     document.getElementById('lab-content').innerHTML = marked.parse(md);
-    document.querySelectorAll('#lab-content pre code').forEach(el => hljs.highlightElement(el));
+    document.querySelectorAll('#lab-content pre code:not(.language-output)').forEach(el => hljs.highlightElement(el));
     buildTOC();
     initScrollSpy();
     initRepoChecker();

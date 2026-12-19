@@ -16,7 +16,8 @@ Published at `https://alexp25.github.io/scade-labs/` (`docs/index.html`).
 | Card | Directory | Status | Overview |
 |---|---|---|---|
 | M2 · Lab 1 | `docs/m2/lab1/` + `src/m2/lab1/` | Active — created 2026-10-29 (split 2026-10-30: CM plan only), fully registered | [m2-lab1-configuration-management.md](m2-lab1-configuration-management.md) |
-| M2 · Lab 2 | `docs/m2/lab2/` (no `src/m2/lab2/`) | Active — created 2026-10-30 from the original lab's Part 2, fully registered | [m2-lab2-github-configuration.md](m2-lab2-github-configuration.md) |
+| M2 · Lab 2 | `docs/m2/lab2/` (no `src/m2/lab2/`) | Active — created 2026-10-30 from the original lab's Part 2, fully registered; 2026-12-15 extended with the Lesson 2 change-management part and renamed "Configuration and Change Management of a Scade One Project on GitHub" | [m2-lab2-github-configuration.md](m2-lab2-github-configuration.md) |
+| M2 · Lab 3 | `docs/m2/lab3/` + `src/m2/lab3/` | Active — created 2026-12-15 (V&V + gcov coverage of generated C), registered on portfolio + both `LAB_TITLES`; slides `docs/courses/m2-lab3.pdf` | [m2-lab3-verification-coverage.md](m2-lab3-verification-coverage.md) |
 
 The SCADE AI labs section (`docs/SCADE_AI_labs/lab1/`) also exists on the
 portfolio; it is not otherwise documented in these maintainer docs.

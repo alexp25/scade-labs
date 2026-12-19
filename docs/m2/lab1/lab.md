@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Prerequisites:** [Lab 3](../../lab3/) (the Cruise Control requirements REQ-01, REQ-02, REQ-04, REQ-07, REQ-08) and [Lab 4](../../lab4/) (the Cruise Control Scade One project). Have seen the Module 2 Lesson 1 slides — open them any time with the **Course Slides** button above.
 
+> **⚠️ Your work goes in your own repository.** The repository your plan describes is one **you** create in your own GitHub account in [Module 2 · Lab 2](../lab2/). It is never this course's repository (`alexp25/scade-labs`), which is read-only course material: never commit, push, create branches or open pull requests in it.
+
 ---
 
 # Context
@@ -20,6 +22,10 @@ In Lab 4 you built a working Cruise Control model, generated code from it, and v
 Configuration Management (CM) is the discipline that makes those questions answerable. In this lab you write a draft **Configuration Management Plan (CMP)** for the Cruise Control project, using the content areas of **IEEE Std 828-2012** (its Annex D — the standard's list of what a CM Plan must contain, explained below), and focusing on four decisions: **identification, branching, versioning, baselining**. You complete a pre-filled Word template, send it to your mentor, and take a short quiz.
 
 In [Module 2 · Lab 2](../lab2/) you then carry the plan out: you put the project under configuration on **GitHub** and let the page check your public repository against the plan.
+
+> **You do not start from a blank page.** A Word template of the plan is provided — already structured along IEEE 828, partially filled in for the Cruise Control project, with every gap marked by a red **TODO**. Download it now and keep it open while you work through the activities:
+>
+> **[⬇ CMP_template_CruiseControl.docx](CMP_template_CruiseControl.docx)**
 
 ---
 
@@ -84,6 +90,8 @@ IEEE Std 828-2012 defines CM as a set of lower-level processes — planning, man
 Activities 1A–1D below walk through the four decisions that matter most. Read each one, then complete the corresponding section of the template.
 
 ## Activity 1A — Configuration identification
+
+> Write your answers directly in the **[template](CMP_template_CruiseControl.docx)** you downloaded — each activity names the template section it fills.
 
 IEEE 828 asks for three things here: a **structure** of CIs, a **naming convention** that makes each one unique (and can accommodate multiple versions), and a **controlled repository** they live in.
 

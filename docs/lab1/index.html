@@ -130,6 +130,14 @@
       padding: 0; background: transparent;
     }
     #lab-content pre code { padding: 0; font-size: inherit; background: none; }
+    /* Program output samples (```output fences): dark terminal style, no highlighting */
+    #lab-content pre code.language-output {
+      display: block; overflow-x: auto;
+      background: #1E1E1E; color: #D4D4D4;
+      border-left: 4px solid var(--sky);
+      border-radius: 6px; padding: 1rem 1.25rem;
+      font-size: .88rem; line-height: 1.55;
+    }
     #lab-content pre code.hljs {
       border-radius: 6px; padding: 1rem 1.25rem;
       font-size: .88rem; line-height: 1.55;
@@ -205,7 +213,7 @@ fetch('lab.md')
   })
   .then(md => {
     document.getElementById('lab-content').innerHTML = marked.parse(md);
-    document.querySelectorAll('#lab-content pre code').forEach(el => hljs.highlightElement(el));
+    document.querySelectorAll('#lab-content pre code:not(.language-output)').forEach(el => hljs.highlightElement(el));
     buildTOC();
     initScrollSpy();
     initQuiz();

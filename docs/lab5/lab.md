@@ -7,6 +7,8 @@
 - **Work mode:** Individual
 - **Recommended prerequisite:** the Lesson 5 lecture/slides on Software Design Principles (this lab assumes you've already seen that material — open it any time with the **Course Slides** button above) and [Lab 1](../lab1/) for the foundational software-engineering vocabulary
 
+> **⚠️ Your work goes in your own repository.** This course's GitHub repository (`alexp25/scade-labs`) is read-only course material. Never commit, push, create branches or open pull requests in it. If you keep your work in Git, use a repository in your own GitHub account.
+
 ---
 
 # Context

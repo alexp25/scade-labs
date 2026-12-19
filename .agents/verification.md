@@ -171,7 +171,12 @@ one. See the table below.
 - No new requirements or tests of model behaviour. The lab teaches
   traceability *through configuration management*: REQ ID → issue → commit
   → test case → release tag, planned in Lab 1 and demonstrated in the
-  student's own repo in Lab 2.
+  student's own repo in Lab 2. Since 2026-12-15 Lab 2 traces a **change**
+  to a requirement (REQ-07 rev 1.1, `baseline/req-v1.1` → issue with impact
+  analysis → commits → TC-07 + regression → `verification/BUILD.md` → PRs →
+  `v1.0.0`, Activity 2F) and records an FCA/PCA audit table (2G); both live
+  in the student's README and are instructor-graded (the checker does not
+  read them).
 - Automated: `#cm-quiz` (Lab 1, fixed answer key) and `repo-checker.js`
   (Lab 2, 14 rules
   — evidence that CIs, branches, baseline/release tags, a GitHub Release,
@@ -180,11 +185,41 @@ one. See the table below.
 - Manual: the student's CMP `.docx` (Lab 1, emailed to the mentor), against
   `src/m2/lab1/solution/CMP_CruiseControl_reference.docx`.
 - Completion: Lab 1 — CMP sent to the mentor + quiz; Lab 2 — CMP committed
-  as `docs/CMP_CruiseControl.docx` in the student repo + all 14 checks
-  passing (or explained in the README).
+  as `docs/CMP_CruiseControl.docx`, requirements document under
+  `requirements/`, `verification/BUILD.md`, README with the traceability
+  chain and audit table, + all 14 checks passing (or explained in the
+  README).
 - `lab.md` names DO-178C / ISO 26262 / IEC 62304 / EN 50716 as context
   only, and states explicitly that neither the lab nor GitHub makes a
   project compliant.
+
+## Module 2 · Lab 3: verification vs validation + structural coverage of generated C
+
+- Measures how completely the Lab 4 scenarios exercise the **generated C**
+  (statement / branch / MC/DC / function), and re-runs their
+  `expected_throttle` checkpoints through a C driver. Cross-check: the
+  driver's throttle equals Lab 4's `results/summary.csv` (Python wrapper)
+  on all 30 checkpoints (max diff 3.2e-10).
+- Shipped Lab 4 model, tc01–tc06: 86.2 % statements, 86.1 % branches,
+  90.0 % MC/DC, 6/7 functions; 5 failing checkpoints (tc03/tc04 cycle 7,
+  tc06 cycles 9–11), the same as Lab 4's own report.
+- **Traceability defects surfaced by this lab (in the shipped Lab 4
+  model, deliberately not fixed, used as teaching material):**
+  (1) the `cc_enabled → cc_disabled` (`not on`) transition listed in Lab 4's
+  state table/traceability matrix does not exist in `CC_design.swan` (tc06
+  fails; coverage shows no gap); (2) REQ-02 (speed > 130 km/h) has no
+  implementation at all (no generated code compares `v_speed`); the guard
+  `brake > 10.0 or accel > 10.0` traced to REQ-02 implements something
+  else, and `accel > 10.0` is unreachable with the scenarios' 0–0.6 pedal
+  values; (3) weak (`until`) transitions give a one-cycle delay that tc03/
+  tc04 cycle 7 flag.
+- With the instructor scenarios tc07–tc11 (`src/m2/lab3/solution/`):
+  95.0 % statements, 94.4 % branches, 100 % MC/DC, 7/7 functions; the only
+  gaps left are the two generator-declared unreachable `default:` cases.
+  tc11 (REQ-02) fails by design.
+- Automated: `#vv-quiz` + `run_coverage.py`'s gate. Manual: the student's
+  `coverage_analysis.md` against `src/m2/lab3/solution/coverage_findings.md`.
+- MC/DC / DO-178C / ISO 26262 appear as context only; the lab says so.
 
 ## Safety-standard mentions — never a compliance claim
 

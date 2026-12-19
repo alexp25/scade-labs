@@ -143,6 +143,28 @@ instructor-only `src/m2/lab1/solution/CMP_CruiseControl_reference.docx` from
 one content definition. Not student-facing; validated only by reading the
 output back (see `.agents/testing.md`).
 
+## Module 2 · Lab 3: coverage kit (student-facing)
+
+- `src/m2/lab3/starter/CruiseControl/coverage/run_coverage.py`: **standard library
+  only**, Python 3.8+ (no pip assumed for students). Builds the generated
+  C with the bundled/located GCC, runs `cc_test_driver.c` per scenario,
+  checks `expected_throttle` (tol 1e-3, as in Lab 4), parses
+  `gcov --json-format --stdout` (one JSON document per source; GCC ≥ 9)
+  and writes `results/coverage/`. Always writes the HTML report via `report_html.py` (same folder, stdlib only:
+  `html/index.html` overview + one annotated-source page per generated `.c`,
+  with a small inline script for the per-scenario view; fonts use no
+  ligatures so `->`/`>=` show as typed). `--gcovr` shells out to `python -m gcovr`
+  if installed. Exit codes 0/1/2 = pass / gate failed / setup error.
+- `src/m2/lab3/starter/CruiseControl/coverage/manual_gcov.py` (Activity 3B): stdlib only,
+  imports the `find_*` discovery helpers from `run_coverage.py` (so the two
+  must stay in the same folder). Sub-commands `tools` / `build` /
+  `run <csv>` / `report [file.c]` / `clean`; each prints the exact gcc/gcov
+  command line before running it, in `coverage/manual/`. Replaced the
+  Windows-only PowerShell commands so 3B works on any OS. It always passes
+  `-fcondition-coverage`, so it needs GCC 14+.
+- The kit writes `coverage/build/`, `coverage/manual/` and `results/coverage/` next to itself.
+  Never run it inside `src/lab4/`; use a copy (see `src/m2/lab3/README.md`).
+
 ## SCADE AI · Lab 2 — Transfer Learning summary export
 
 In `src/SCADE_AI_labs/lab2/lab2.ipynb`, the Transfer Learning cell selects
