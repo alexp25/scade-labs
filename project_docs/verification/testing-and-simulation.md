@@ -191,3 +191,13 @@ Scade One GUI or model-code regeneration was performed.
   they do not establish Linux/Pi behavior or target performance.
 - That a linter, type checker, formatter, or CI pipeline exists or was run —
   none exist in this repository.
+
+## SCADE AI Lab 3 supervision checks
+
+AI3-01..10 and TC-01..16 are specified in the Word handout under
+`src/SCADE_AI_labs/lab3/`. The same plain Python assertions can target an
+explicit reference specification or the learner's generated supervisor;
+CSV filenames distinguish them. Only reference supervisor behavior was
+locally exercised, alongside actual NN C calls and synthetic host checks.
+No GUI/export/target execution is implied. Full evidence and remaining
+checks: `project_docs/labs/scade-ai-lab-3-integration.md`.

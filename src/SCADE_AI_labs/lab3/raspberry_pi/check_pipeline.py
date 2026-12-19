@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
+from ctypes import c_float
 
 import numpy as np
 import soundfile as sf
@@ -33,13 +35,40 @@ def main():
         for scenario, state, error in [("normal", 3, 0), ("murmur", 3, 0),
                                        ("disagree", 4, 0), ("invalid", 5, 3),
                                        ("error", 5, 1), ("timeout", 5, 2)]:
-            output = analyse(ReferenceSupervisor(), path, scenario,
-                             0.6 if scenario == "timeout" else 10)
+            with patch.object(config, "THRESHOLD", 0.5):
+                output = analyse(ReferenceSupervisor(), path, scenario,
+                                 0.6 if scenario == "timeout" else 10)
             assert output["state_code"] == state and output["error_code"] == error
+        class ObservedSupervisor(ReferenceSupervisor):
+            def __init__(self):
+                super().__init__()
+                self.thresholds = []
+
+            def tick(self, inputs):
+                self.thresholds.append(inputs["threshold"])
+                return super().tick(inputs)
+
+        for threshold, scenario, expected_class in [(0.875, "murmur", 0),
+                                                     (0.125, "normal", 1),
+                                                     (0.625, "boundary", 1),
+                                                     (0.3, "boundary", 1)]:
+            observed = ObservedSupervisor()
+            with patch.object(config, "THRESHOLD", threshold):
+                output = analyse(observed, path, scenario, 10)
+            assert output["result_valid"] and output["class_id"] == expected_class
+            assert observed.thresholds and set(observed.thresholds) == {c_float(threshold).value}
+        for invalid in (float("nan"), float("inf"), -0.01, 1.01):
+            with patch.object(config, "THRESHOLD", invalid):
+                try:
+                    config.configured_threshold()
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("Invalid configured threshold accepted")
         # A real file failure must propagate through the process protocol.
         missing = analyse(ReferenceSupervisor(), path.with_name("missing.wav"), None, 30)
         assert missing["state_code"] == 5 and missing["error_code"] == 1
-        print("PASS: synthetic WAV/tensors and process outcomes with Python reference supervisor")
+        print("PASS: synthetic WAV/tensors, process outcomes and configured threshold propagation/hold")
         print("This script does not execute or validate the graphical SCADE supervisor.")
 
 

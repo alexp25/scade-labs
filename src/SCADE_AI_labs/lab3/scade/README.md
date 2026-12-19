@@ -6,6 +6,15 @@ The operator interface, every comparison/selector wire, all six state
 bodies, transition kinds, priorities, and cycle traces are specified there.
 `transitions.csv` is the same transition table in an editable format.
 
+Both `supervisor` and `compare_models` have a float32 input named
+`threshold`. Wire `supervisor.threshold` to the comparator input; Python
+supplies it from `config.THRESHOLD` and holds it for the whole request.
+Both score comparisons use `score >= threshold`, without a 0.5 constant.
+Check threshold in [0, 1] alongside both score ranges in `scores_valid`.
+Invalid threshold data uses the existing ERROR transition/code 3.
+Regenerate the supervisor job/wrapper after this interface change, then
+rebuild the target library. The original NN exports are unchanged.
+
 No prebuilt graphical project or generated supervisor is supplied. The
 exercise is to build it in the GUI, simulate it, generate C, then export its
 Python wrapper. `reference_supervisor.py` is an executable specification for

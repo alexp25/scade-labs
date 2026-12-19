@@ -241,3 +241,17 @@ correct/incorrect feedback, and resets all state on Try Again. Optional
 tracking uses `recordQuizAttempt('scade-ai-lab2', 'final-quiz', score, total)`.
 The client-visible answer attributes support self-assessment, not secured
 examination. Browser validation and limits are in `.agents/testing.md`.
+
+## SCADE AI Lab 3 supervision requirements
+
+AI3-01..AI3-10 cover initialization, one request/launch, inclusive numeric
+validity, configurable score >= threshold comparison, agreement, disagreement, faults, timeout,
+reset/acknowledgment and response lifetime. The Word handout maps them to
+graphical elements and TC-01..TC-23. The threshold is a float32 input to
+both supervisor and compare_models, configured in Python and held through
+acknowledgment. Invalid threshold data uses the existing code 3. `check_supervisor.py` writes distinct
+reference/native CSVs; six variants exercise TC-10. These are public
+interface assertions, not automated checks of GUI requirement pragmas.
+Host cleanup is checked separately. No ready `.swan` model or generated
+supervisor is supplied; reference passes do not establish GUI/C behavior.
+See `project_docs/labs/scade-ai-lab-3-integration.md` for evidence/limits.

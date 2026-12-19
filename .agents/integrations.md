@@ -63,3 +63,19 @@ smoke checks to write synthetic WAV fixtures.
   up a newer/incompatible API version than what `cc_wrapper.py` was
   generated against — the repo's own `lab.md` already warns "the exact class
   name and instantiation method depend on your Scade One version."
+
+## SCADE AI Lab 3 runtime and authoring dependencies
+
+The separate Lab 3 Pi runtime uses the same scientific dependency families
+(NumPy, SciPy, Matplotlib, librosa), ctypes and Python multiprocessing. No
+TensorFlow/Keras/PyScadeOne is imported by its deployed host/worker. Original
+NN jobs/resources and vendor headers are read-only local build inputs.
+Windows Scade One plus a compatible PyScadeOne install is needed to author
+and export the new supervisor; target runtime uses only compiled libraries
+and a copied proxy. Its allocation helper is required and compiled with a
+Windows-annotation macro, without changing original generated files.
+
+The initial document builder additionally needs python-docx and Pillow;
+these are authoring-only, not Pi dependencies. No remote runtime service or
+new website/CDN integration is added. Pi package installation remains
+unverified. See `project_docs/labs/scade-ai-lab-3-integration.md`.

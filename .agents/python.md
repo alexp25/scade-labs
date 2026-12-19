@@ -246,3 +246,34 @@ or to compile these existing jobs. `check_native.py` calls both real C
 models using zero tensors; this checks the ABI/call, not accuracy.
 Pi installation, Linux ARM64 execution and the 60-second Pi target remain
 unverified. See `.agents/testing.md` for actual local checks.
+
+## SCADE AI Lab 3 independent Raspberry Pi application
+
+`src/SCADE_AI_labs/lab3/raspberry_pi/` is independent of the earlier Pi
+application. `audio.py` retains its numerical contract with a new
+implementation. `native_models.py` directly wraps the two stateless C roots
+with ctypes, fixed HWC arrays, void return and a larger-stack thread.
+`run.py` keeps one native supervisor and one spawned inference process per
+request; scientific imports stay in the worker. Monotonic timeout, pipe
+response/error handling and process cleanup keep one outstanding request.
+`supervisor.py` loads the learner's generated proxy. `reference_supervisor.py`
+is a specification for explicit checks only. Requirements AI3-01..10 and
+the held-payload assumption are documented in the Word handout.
+
+Checks: `check_models.py`, `check_supervisor.py [--reference]`,
+`check_pipeline.py`; builder: `build_native.py --target models|supervisor|all
+[--check]`. Local outputs are ignored. Source paths and actual validation:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
+### AI Lab 3 configurable threshold update 2026-12-13
+
+`config.THRESHOLD` is the editable shared setting (initially 0.5). The host
+snapshots a validated [0,1] float32 per request and supplies the public
+`supervisor.threshold` on every tick through acknowledgment. Wire that
+input directly to `compare_models.threshold`; comparisons belong to the
+model. The reference mirrors float32 comparison semantics. The boundary
+scenario uses the current threshold as both scores. Reports/traces record
+it. Default fixtures explicitly select 0.5, while TC-17..23 test other
+thresholds/endpoints/invalid values. Error code 3 now means
+`INVALID_SCORE_OR_THRESHOLD`. Regenerate the supervisor export after the
+interface change; original NN generated code/preprocessing are unchanged.

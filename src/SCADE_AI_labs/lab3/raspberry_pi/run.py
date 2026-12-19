@@ -12,11 +12,11 @@ from supervisor import Supervisor
 SCENARIOS = {
     "normal": (0.20, 0.30), "murmur": (0.80, 0.70),
     "disagree": (0.20, 0.80), "invalid": (float("nan"), 0.70),
-    "boundary": (0.50, 0.50),
+    "boundary": None,  # Worker injects the request's threshold into both scores.
 }
 
 
-def worker(send, wav, scenario):
+def worker(send, wav, scenario, threshold):
     """One isolated request; only this process loads scientific libraries/models."""
     try:
         if scenario == "timeout":
@@ -24,7 +24,7 @@ def worker(send, wav, scenario):
         if scenario == "error":
             raise RuntimeError("Injected worker failure")
         if scenario in SCENARIOS:
-            result = {"scores": SCENARIOS[scenario]}
+            result = {"scores": (threshold, threshold) if scenario == "boundary" else SCENARIOS[scenario]}
         else:
             from native_models import analyse_pair
             result = analyse_pair(wav)
@@ -48,7 +48,8 @@ def stop_worker(process):
 
 def analyse(supervisor, wav, scenario, timeout):
     """Freeze one result payload until acknowledgment. No overlapping workers."""
-    inputs = dict(config.INPUT_DEFAULTS, request=True)
+    inputs = dict(config.INPUT_DEFAULTS, request=True, threshold=config.configured_threshold())
+    print(f"Request threshold (float32): {inputs['threshold']:.9g}")
     started = time.monotonic()
     context = mp.get_context("spawn")
     process = None
@@ -85,7 +86,7 @@ def analyse(supervisor, wav, scenario, timeout):
                 if process is not None:
                     raise RuntimeError("start_analysis must last exactly one cycle.")
                 receiver, sender = context.Pipe(duplex=False)
-                process = context.Process(target=worker, args=(sender, str(wav), scenario))
+                process = context.Process(target=worker, args=(sender, str(wav), scenario, inputs["threshold"]))
                 process.start()
                 sender.close()
             if state in (3, 4, 5):
@@ -132,8 +133,9 @@ def main():
     args = parser.parse_args()
     if args.timeout <= 0 or config.TICK_SECONDS <= 0:
         parser.error("The deadline and tick interval must be positive.")
+    threshold = config.configured_threshold()
     supervisor = Supervisor()  # No automatic Python reference fallback.
-    supervisor.tick(config.INPUT_DEFAULTS)
+    supervisor.tick(dict(config.INPUT_DEFAULTS, threshold=threshold))
     if args.scenario:
         print(f"SIMULATED SCORES: {args.scenario}; supervisor is still native SCADE C")
     if args.once:
@@ -144,7 +146,7 @@ def main():
         if command == "q":
             break
         if command == "r":
-            supervisor.tick(dict(config.INPUT_DEFAULTS, reset=True))
+            supervisor.tick(dict(config.INPUT_DEFAULTS, reset=True, threshold=config.configured_threshold()))
             print("Supervisor reset to IDLE.")
         elif command == "":
             analyse(supervisor, args.wav, args.scenario, args.timeout)

@@ -564,3 +564,56 @@ Pi performance and generated-C validation remain pending.
   `src/` is never linked from any `docs/` page.
 - New/edited `.agents/` and `project_docs/` files were checked against
   actual repo paths (Glob/Read) before being written.
+
+## SCADE AI Lab 3 local checks on 2026-12-12
+
+From repo root, use the existing scientific venv for application checks:
+
+```sh
+.venv/bin/python src/SCADE_AI_labs/lab3/raspberry_pi/build_native.py --target models --check
+.venv/bin/python src/SCADE_AI_labs/lab3/raspberry_pi/build_native.py --target models
+.venv/bin/python src/SCADE_AI_labs/lab3/raspberry_pi/check_models.py
+.venv/bin/python src/SCADE_AI_labs/lab3/raspberry_pi/check_supervisor.py --reference
+.venv/bin/python src/SCADE_AI_labs/lab3/raspberry_pi/check_pipeline.py
+```
+
+Actually passed on local macOS ARM64: both C builds and zero-input calls,
+reference supervisor assertions (TC-01..16, six TC-10 variants), synthetic
+preprocessing and host process success/disagreement/invalid/error/timeout
+checks, missing-WAV propagation. A separate temporary script ran the real
+C pair on a synthetic WAV through the host using the reference supervisor.
+Independent TensorFlow PNG/resize/ResNet comparison gave exact tensor
+equality. Twelve maintained Python files parse; seven handout command
+groups pass `sh -n`; all sixteen Word/CSV transitions match. Protected
+Lab 2 files retain their snapshotted hashes and the unrelated browser
+starter still matches. DOCX rendered with bundled Codex dependencies to
+23 pages and visually reviewed. `git diff --check` applies.
+
+When the student's export exists, also run the supervisor native builder,
+`check_supervisor.py` without --reference and every native scenario in the
+README. These native-supervisor checks were NOT run here: no Scade One
+installation/new export, and local PyScadeOne import cannot find CoreCLR.
+No Pi installation/build/execution, actual dataset accuracy, target RAM or
+60 s guarantee is claimed. No published source changed, so Jekyll/browser
+checks are not applicable. Full record:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
+## SCADE AI Lab 3 threshold checks on 2026-12-13
+
+Ran the updated reference supervisor assertions TC-01..TC-23, including
+nondefault thresholds, exact equality, 0/1 endpoints, invalid data and
+terminal hold. Existing cases explicitly set 0.5 independent of config.
+The updated pipeline script passed synthetic audio/host tests, checks for
+config-to-input float32 propagation/hold through acknowledgment, changed
+classes at thresholds 0.875/0.125 and boundary scores equal to 0.625/0.3.
+Invalid configured thresholds are rejected before launching a worker.
+
+DOCX XML checks verify real insertions/deletions with unique revision IDs,
+tracking enabled, and reject-all restores every pre-task user paragraph.
+All non-document/settings ZIP parts (including images) are preserved.
+Both marked-up and accepted views rendered with bundled Codex dependencies
+for layout review; only the marked-up original is delivered. The sixteen
+transition rows remain unchanged; scores_valid now also checks threshold.
+Native SCADE threshold behavior and Pi execution still require an actual
+regenerated supervisor export/target. No native supervisor pass is claimed.
+See `project_docs/labs/scade-ai-lab-3-integration.md` for the full record.

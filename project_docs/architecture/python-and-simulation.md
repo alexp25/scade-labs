@@ -290,3 +290,13 @@ variation. No
 local laptop measurements establish the Pi target or RAM fit. Real model
 C calls have been exercised on macOS ARM64 (see verification notes), while
 Linux ARM64 deployment and the 60-second Pi target remain pending.
+
+## SCADE AI Lab 3 independent supervised inference
+
+The new `src/SCADE_AI_labs/lab3/raspberry_pi/` implementation keeps one native
+supervisor and an isolated sequential two-model worker per request. It
+does not import or execute the earlier Pi runtime. Word specifies the
+held-response protocol, GUI model and exact cycle behavior. The Python
+reference is an explicit test backend only. Architecture, source/generated
+boundaries and actual local checks are recorded in
+`project_docs/labs/scade-ai-lab-3-integration.md`. No GUI model/export ships.

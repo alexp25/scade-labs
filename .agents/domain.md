@@ -133,3 +133,21 @@ Only concepts actually present in this repo, and the concrete role each plays he
   (`vMAJOR.MINOR.PATCH[-rcN]` tag + GitHub Release); **CMP** = Configuration
   Management Plan (IEEE 828 Annex D, D.1–D.9); **change request** = a GitHub
   issue naming the affected REQ IDs.
+
+## SCADE AI Lab 3 integration vocabulary
+
+- **Availability vs validity:** Python `pair_ready` means both raw scores
+  arrived; native-supervisor `result_valid` authorizes using the class.
+- **Agreement policy:** two in-range scores with equal score >= threshold decisions
+  reach ACCEPTED; disagreement is inconclusive, and every nonaccepted state
+  has class -1. Agreement is not clinical accuracy evidence.
+- **Held response:** scores/readiness/faults remain stable through the
+  terminal state until acknowledgment. One worker/pipe per request and no
+  overlap replace request IDs in this minimal exercise.
+- **Logical tick:** one supervisor cycle, nominally 100 ms in the Python
+  host; Linux scheduling is not a hard real-time guarantee.
+- **Reference backend:** an explicitly selected Python executable
+  specification for checks only; production/demo `run.py` requires native
+  SCADE supervisor C and has no implicit reference fallback.
+
+See `project_docs/labs/scade-ai-lab-3-integration.md`.

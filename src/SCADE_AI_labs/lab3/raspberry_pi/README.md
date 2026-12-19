@@ -21,6 +21,20 @@ Expect `aarch64` and `64`. These setup commands need target verification.
 Use the explicit venv interpreter for pip; do not install into OS Python.
 TensorFlow, Keras and PyScadeOne are not needed on the Pi.
 
+Set `THRESHOLD` in `config.py` to the shared threshold selected using
+validation data. Its initial value is 0.5; it is not hardcoded in SCADE.
+The connection is `config.THRESHOLD` → `supervisor.threshold` →
+`compare_models.threshold`, with both SCADE inputs typed float32.
+`run.py` snapshots a finite value in [0, 1] for each request, converts it to
+float32, supplies it on every cycle and holds it through acknowledgment.
+Restart the application after editing the configuration. The model also
+checks threshold range; a ready pair with invalid scores or threshold
+produces error code 3 (`INVALID_SCORE_OR_THRESHOLD`).
+
+After adding the supervisor's ninth input `threshold`, regenerate the
+supervisor C and Python wrapper and rebuild its library. The two neural
+network exports and preprocessing are unchanged.
+
 After transferring your supervisor export and setting `SUPERVISOR_JOB`:
 
 ```sh
@@ -44,6 +58,10 @@ python3 run.py --wav /absolute/path/to/recording.wav
 supervisor check and **all** `run.py` invocations require the native SCADE
 supervisor; missing exports cause an error. `--scenario` injects scores or
 worker events, while the actual SCADE supervisor makes every decision.
+The fixed-score scenario expectations in the handout assume an explicit
+threshold of 0.5. Changing `THRESHOLD` can change their outcomes. `boundary`
+injects the request's threshold into both scores and should accept Murmur
+for any valid threshold. The printed report and trace CSV include threshold.
 `check_pipeline.py` checks synthetic preprocessing and host process behavior
 using the explicitly selected Python specification, not SCADE C.
 
@@ -57,11 +75,17 @@ the native supervisor reports TIMEOUT and the host terminates/reaps the
 worker before permitting another request. Linux scheduling and process
 cleanup can exceed the nominal deadline; this is not a hard real-time loop.
 
-The host holds `pair_ready`, scores and fault flags through the terminal
+The host holds `threshold`, `pair_ready`, scores and fault flags through the terminal
 state until acknowledgment, then clears them for the next request. There
 are no overlapping workers or late results reused across requests. The
 supervisor assigns a class only for two valid, agreeing scores. Disagreement
 is inconclusive; an error never becomes Normal.
+
+Supervisor tests TC-01..16 explicitly set 0.5, independent of user config.
+TC-17..23 cover changed classes at 0.75/0.25, equality and disagreement at
+0.625, valid endpoints 0/1 and invalid thresholds. Pipeline checks also
+verify configuration-to-input propagation and hold, including a decimal
+threshold converted to float32. Reference passes are not native SCADE passes.
 
 For performance measurement, use one real request per fresh process:
 

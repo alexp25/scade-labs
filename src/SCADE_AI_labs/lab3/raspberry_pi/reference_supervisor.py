@@ -1,6 +1,7 @@
 """Executable specification for checks only. The Pi application never imports it."""
 
 from config import INPUT_DEFAULTS
+from ctypes import c_float
 
 
 class ReferenceSupervisor:
@@ -9,9 +10,9 @@ class ReferenceSupervisor:
 
     def tick(self, values):
         i = dict(INPUT_DEFAULTS, **values)
-        a, b = i["cnn_score"], i["resnet_score"]
-        valid = 0.0 <= a <= 1.0 and 0.0 <= b <= 1.0
-        same = (a >= 0.5) == (b >= 0.5)
+        a, b, threshold = (c_float(i[key]).value for key in ("cnn_score", "resnet_score", "threshold"))
+        valid = 0.0 <= a <= 1.0 and 0.0 <= b <= 1.0 and 0.0 <= threshold <= 1.0
+        same = (a >= threshold) == (b >= threshold)
         state = self.state  # Selected state before strong transitions.
         strong = False
         if i["reset"]:
@@ -33,7 +34,7 @@ class ReferenceSupervisor:
         output = {
             "state_code": state, "start_analysis": state == 1,
             "busy": state in (1, 2), "result_valid": state == 3,
-            "class_id": int(a >= 0.5) if state == 3 else -1,
+            "class_id": int(a >= threshold) if state == 3 else -1,
             "disagreement": state == 4, "error_code": error,
         }
         self.state = state

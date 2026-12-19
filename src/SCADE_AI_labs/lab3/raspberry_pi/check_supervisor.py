@@ -13,13 +13,17 @@ def check(factory):
     def test(tid, req, steps):
         model = factory()
         for tick, (inputs, expected) in enumerate(steps):
+            # The original cases explicitly use 0.5, independent of user config.
+            inputs = dict(inputs)
+            inputs.setdefault("threshold", 0.5)
             actual = model.tick(inputs)
             # Always check the rule that an invalid result has no usable class.
             assert actual["result_valid"] or actual["class_id"] == -1, (tid, tick, actual)
             for key, value in expected.items():
                 assert actual[key] == value, (tid, tick, key, value, actual)
             rows.append({"test": tid, "requirement": req, "tick": tick,
-                         "expected": repr(expected), "actual": repr(actual), "status": "PASS"})
+                         "inputs": repr(inputs), "expected": repr(expected),
+                         "actual": repr(actual), "status": "PASS"})
         print(f"PASS {tid} [{req}]")
 
     start = [({}, {"state_code": 0}),
@@ -67,6 +71,24 @@ def check(factory):
     test("TC-16", "AI3-10", [
         ({"pair_ready": True, "cnn_score": 0.9, "resnet_score": 0.9},
          {"state_code": 0, "result_valid": False})])
+    for tid, threshold, a, b, state, cls in [
+        ("TC-17", 0.75, 0.6, 0.7, 3, 0),  # Both would be Murmur at 0.5.
+        ("TC-18", 0.25, 0.3, 0.4, 3, 1),  # Both would be Normal at 0.5.
+        ("TC-19", 0.625, 0.625, 0.625, 3, 1),
+        ("TC-20", 0.625, 0.6, 0.7, 4, -1),
+        ("TC-21", 0.0, 0.0, 0.0, 3, 1),
+        ("TC-22", 1.0, 1.0, 1.0, 3, 1),
+    ]:
+        payload = {"threshold": threshold, "pair_ready": True, "cnn_score": a, "resnet_score": b}
+        request_steps = [(dict(i, threshold=threshold), o) for i, o in start]
+        test(tid, "AI3-04 AI3-05 AI3-06", request_steps + [
+            (payload, {"state_code": state, "class_id": cls, "result_valid": state == 3}),
+            (payload, {"state_code": state, "class_id": cls}),
+            (dict(payload, acknowledge=True), {"state_code": 0, "result_valid": False})])
+    for threshold in (math.nan, math.inf, -math.inf, -0.01, 1.01):
+        test("TC-23", "AI3-03 AI3-07", start + [
+            ({"threshold": threshold, "pair_ready": True, "cnn_score": 0.6, "resnet_score": 0.7},
+             {"state_code": 5, "error_code": 3, "class_id": -1})])
     return rows
 
 

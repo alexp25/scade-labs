@@ -369,3 +369,30 @@ writing.
   automatically outside the Scade One simulator UI — `evaluate_cc_quick_tester.py` only drives
   the standalone `cruise_control` wrapper, not the combined car+CC
   simulation.
+
+## Learner SCADE AI Lab 3 Word-first workflow
+
+Read the new Word handout under `src/SCADE_AI_labs/lab3/`. Build the
+comparator and six-state supervisor in the Scade One graphical editor,
+simulate the supplied traces, generate C and export its Python wrapper on
+Windows. Transfer that export and job, set the actual codegen directory ID
+in `raspberry_pi/config.py`, then build/check models and supervisor with
+the new local builder. Run injected scenarios before the real WAV.
+The existing Lab 2 Pi implementation must remain unchanged and is not a
+runtime dependency. The handout and README list exact commands.
+
+Word remains editable source for future Markdown conversion. The initial
+`tools/build_handout.py` is reproducible, but must not overwrite subsequent
+manual Word edits. No site or PowerPoint is part of this task. Details:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
+### AI Lab 3 threshold configuration
+
+Set `THRESHOLD` in the new lab's config.py, restart the application, and
+connect supervisor.threshold to compare_models.threshold in the GUI.
+Hold it through the terminal response/acknowledgment. After adding this
+input, regenerate the supervisor C/wrapper and rebuild its library. Only
+the supervisor export changes; existing NN artifacts remain usable.
+The current Word handout preserves the user's edits and contains tracked
+insertions/deletions for this update; the initial builder is not its
+authoritative source after manual Word edits.

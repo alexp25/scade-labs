@@ -5,6 +5,31 @@ maintainer documentation. One entry per work session. Newest first.
 
 ---
 
+## 2026-12-13 — Configurable threshold in the AI Lab 3 comparator
+
+Updated the instructor-edited Word handout in place with real Track Changes
+and preserved its existing edits. The threshold now flows from config.py
+through the supervisor input to compare_models, with float32 conversion,
+range validation and a fixed value through acknowledgment. Updated the
+runtime, GUI instructions, authoring source and checks. Reference tests
+TC-01..23, host pipeline checks, native NN smoke calls and document layout
+review passed locally. The supervisor needs regeneration/rebuilding;
+native supervisor and Raspberry Pi checks remain pending. Details:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
+## 2026-12-12 — SCADE AI Lab 3 integration handout and independent Pi application
+
+Added the 23-page editable English Word laboratory and a new application
+under `src/SCADE_AI_labs/lab3/`. The handout specifies every block, wire,
+state body and transition for a graphical two-model supervisor. New code
+builds the original NN jobs directly, isolates sequential inference in one
+worker per request, and connects to the learner's generated supervisor.
+The earlier Lab 2 Pi implementation and original generated artifacts were
+preserved. No site or PowerPoint change. Local NN C calls, reference-policy
+and host checks, exact TensorFlow tensor parity, and Word rendering passed;
+GUI/native-supervisor and Raspberry Pi validation remain pending. Details:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
 ## 2026-10-30 — Module 2: the CM lab split into Lab 1 (plan) and Lab 2 (GitHub + checker)
 
 ### Summary for reporting

@@ -87,3 +87,14 @@ cruise-control Lab 2. Its 11 current Final Questions are a single-choice
 practice quiz (33 radio inputs), with feedback, scoring and reset; optional
 tracking uses `scade-ai-lab2` / `final-quiz`. See `project_docs/labs/scade-ai-lab-2-review-notes.md` for source and
 validation boundaries.
+
+## SCADE AI Lab 3 draft handout and independent application
+
+Title: Integrating AI Models into SCADE-Based Systems. Entry point is the
+Word handout under `src/SCADE_AI_labs/lab3/`, not `docs/lab3/` (which remains
+the separate requirements course). `scade/` specifies the graphical
+comparator/automaton and export workflow; `raspberry_pi/` supplies the
+independent host, NN C adapter, native builder and checks. No GUI project or
+generated supervisor is supplied; the instructor/student builds it from
+the detailed Word guide. No Lab 3 website or PowerPoint added. See
+`project_docs/labs/scade-ai-lab-3-integration.md` for validation boundaries.

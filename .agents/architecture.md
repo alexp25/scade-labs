@@ -156,3 +156,14 @@ synchronized. Internal review/answer-key files remain in `project_docs/`.
 Since 2026-12-10 the web handout has an 11-question client-side practice
 quiz, with public `data-correct` attributes as in AI Lab 1; the shell
 handles grading/reset and optional `final-quiz` attempt recording.
+
+## SCADE AI Lab 3 draft integration laboratory added 2026-12-12
+
+`src/SCADE_AI_labs/lab3/` contains the editable English Word handout and an
+independent Pi application. The new graphical supervisor is built by the
+learner in Scade One (no prebuilt model/export supplied). Python cycles
+its generated C around a single isolated worker executing both NN roots
+sequentially. No website route or Markdown handout is published. The old
+`src/SCADE_AI_labs/raspberry_pi/` runtime is not imported/executed/modified.
+Original Lab 2 NN jobs and vendor headers remain read-only build inputs.
+Details: `project_docs/labs/scade-ai-lab-3-integration.md`.

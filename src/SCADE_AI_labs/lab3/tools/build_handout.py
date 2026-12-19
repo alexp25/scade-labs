@@ -214,17 +214,17 @@ bullets([
     "Inject faults, inspect cycle traces, and measure the application on a Raspberry Pi 3 Model B with 1 GB RAM.",
 ])
 h("Starting point")
-p("Use cnn_70_10_20_KT_7_convs and resnet50_murmur_detection from Laboratory 2. The latter is the truncated ResNet50 model ending at its retained early residual block and classification head. We will use the exported float32 candidates, with Normal = 0 and Murmur = 1, and retain the threshold 0.5.")
+p("Use cnn_70_10_20_KT_7_convs and resnet50_murmur_detection from Laboratory 2. The latter is the truncated ResNet50 model ending at its retained early residual block and classification head. We will use the exported float32 candidates, with Normal = 0 and Murmur = 1, and configure the shared decision threshold in config.py. The initial setting THRESHOLD = 0.5 is editable; the SCADE operators receive it as an input.")
 p("Training, the neural-network importer and its Windows code-generation work are already complete. This laboratory adds a new SCADE control model. No model is retrained. The current task is an educational integration prototype; agreement and deterministic control do not establish clinical validity or a certified medical system.")
 p("Work in src/SCADE_AI_labs/lab3. Its raspberry_pi directory contains an independent implementation. Do not edit or run the earlier Lab 2 Raspberry Pi application to complete this laboratory. Copy a dataset WAV manually into the new recording directory when you reach the deployment exercise.")
 
 chapter("1 AI inference and deterministic supervision")
 p("A trained classifier and a supervisor answer different questions. The classifier estimates a score from the recording. The supervisor decides whether the application is allowed to use that score at the current stage of the request. A reproducible inference calculation can still make a wrong prediction, so deterministic execution alone does not establish correctness of the classification.")
 h("A score needs a communication contract")
-p("Our models return one float32 sigmoid score each. A score greater than or equal to 0.5 indicates Murmur; a smaller score indicates Normal. A usable response must belong to the current request, arrive before the deadline, contain both scores and pass the numeric checks. A score is not automatically a calibrated probability.")
+p("Our models return one float32 sigmoid score each. A score greater than or equal to the threshold input indicates Murmur; a smaller score indicates Normal. A usable response must belong to the current request, arrive before the deadline, contain both scores and pass the numeric checks. A score is not automatically a calibrated probability.")
 p("The pair_ready flag means that both native calls returned and the payload is available. It does not mean that SCADE has accepted the scores. Keep availability and validity separate: pair_ready is an input from Python, whereas result_valid is an output from the supervisor.")
 h("Comparing two models")
-p("For this exercise, the policy accepts a result only when both scores lie in [0, 1] and both threshold decisions are equal. We do not average scores or select whichever model is more confident. For example, 0.20 and 0.80 produce DISAGREEMENT, with class_id = -1 and result_valid = false. The application asks for review of the recording.")
+p("For this exercise, the policy accepts a result only when both scores and threshold lie in [0, 1] and both threshold decisions are equal. We do not average scores or select whichever model is more confident. For example, with threshold = 0.5, scores 0.20 and 0.80 produce DISAGREEMENT, with class_id = -1 and result_valid = false. The application asks for review of the recording.")
 p("Two agreeing models can share the same errors because they use related data and the same recording pipeline. This comparison illustrates an explicit arbitration policy. It does not prove that the models are independent or that their agreement improves accuracy.")
 h("Wrappers and external calls")
 table(["Technique", "Role in this laboratory"], [
@@ -251,14 +251,14 @@ p("Use the following identifiers in the model and in the test report. These requ
 table(["ID", "Required behavior"], [
     ("AI3-01", "On initialization or reset, the supervisor shall be IDLE, with no valid result and class_id = -1."),
     ("AI3-02", "A one-cycle request in IDLE shall lead to exactly one STARTING cycle and one start_analysis pulse. Requests while busy or terminal shall not launch another analysis."),
-    ("AI3-03", "The comparator shall mark the score pair valid only if both float32 values satisfy 0.0 <= score <= 1.0. NaN, infinity and out-of-range values shall be rejected."),
-    ("AI3-04", "Each score >= 0.5 shall map to Murmur (1); every smaller valid score shall map to Normal (0)."),
+    ("AI3-03", "The comparator shall mark the score pair valid only if both float32 scores and the float32 threshold satisfy 0.0 <= value <= 1.0. NaN, infinity and out-of-range values shall be rejected."),
+    ("AI3-04", "Each score >= threshold shall map to Murmur (1); every smaller valid score shall map to Normal (0). The host shall pass config.THRESHOLD to supervisor.threshold, connected to compare_models.threshold, and hold it unchanged until acknowledgment."),
     ("AI3-05", "While WAITING, a ready, valid and agreeing pair without a higher-priority fault shall lead to ACCEPTED and expose the common class with result_valid = true."),
     ("AI3-06", "While WAITING, a ready, valid and disagreeing pair shall lead to DISAGREEMENT, with result_valid = false and class_id = -1."),
-    ("AI3-07", "A worker failure or a ready invalid pair in WAITING shall lead to ERROR. Worker failure shall take priority over timeout and invalid data."),
+    ("AI3-07", "A worker failure or a ready pair with an invalid score or threshold in WAITING shall lead to ERROR. Worker failure shall take priority over timeout and invalid data."),
     ("AI3-08", "When timed_out is asserted in WAITING, the supervisor shall reject a simultaneous otherwise acceptable pair. The host shall stop and reap the worker before another request."),
     ("AI3-09", "Reset shall have highest transition priority in every state. Terminal states shall persist until acknowledge or reset."),
-    ("AI3-10", "The host shall allow one outstanding request, clear old inputs before a new request and hold the current response until acknowledgment. No unavailable or previous result shall be displayed as a new accepted class."),
+    ("AI3-10", "The host shall allow one outstanding request, clear old inputs before a new request and hold the request threshold and current response until acknowledgment. No unavailable or previous result shall be displayed as a new accepted class."),
 ], [0.85, 5.92], 9.3)
 p("Whenever result_valid is false, class_id must be -1. Never interpret -1 as Normal. DISAGREEMENT and ERROR are distinct outcomes even though both withhold a classification.")
 
@@ -274,10 +274,11 @@ table(["Input", "Swan type", "Meaning and host behavior"], [
     ("timed_out", "bool", "The request deadline has expired. Hold true until acknowledgment."),
     ("cnn_score", "float32", "Raw score from cnn_70_10_20_KT_7_convs. Initially 0.0; meaningful only with pair_ready."),
     ("resnet_score", "float32", "Raw score from resnet50_murmur_detection. Initially 0.0; meaningful only with pair_ready."),
+    ("threshold", "float32", "Shared value from config.THRESHOLD. Finite and in [0, 1]; held through acknowledgment."),
 ], [1.18, 0.78, 4.81], 9.2)
-p("At startup, initialize every Boolean to false and both scores to 0.0. Zero scores are placeholders until pair_ready is true. They are never accepted merely because they lie in the numeric range.")
+p("At startup, initialize every Boolean to false and both scores to 0.0. Set threshold from config.THRESHOLD before cycling the supervisor. Zero scores are placeholders until pair_ready is true. They are never accepted merely because they lie in the numeric range.")
 h("Keep one response stable")
-p("This minimal model relies on a held response: after setting pair_ready, do not change either score or a fault flag until acknowledge/reset. The terminal state's class and error outputs are computed from those held inputs. This avoids additional latches in the first graphical exercise. If you later connect an asynchronous producer that overwrites inputs, add snapshot registers and request identifiers before removing this assumption.")
+p("This minimal model relies on a held response: after setting pair_ready, do not change either score, the request threshold or a fault flag until acknowledge/reset. The terminal state's class and error outputs are computed from those held inputs. This avoids additional latches in the first graphical exercise. If you later connect an asynchronous producer that overwrites inputs, add snapshot registers and request identifiers before removing this assumption.")
 p("No request identifier is needed in the supplied host because each request owns a separate worker and pipe, and that worker is gone before a new request starts. This assumption must be revisited if requests are queued or run in parallel.")
 
 chapter("4 Define the supervisor outputs")
@@ -288,37 +289,38 @@ table(["Output", "Swan type", "Meaning"], [
     ("result_valid", "bool", "True in ACCEPTED only. This is the permission to use class_id."),
     ("class_id", "int32", "0 = Normal or 1 = Murmur in ACCEPTED; -1 in every other state."),
     ("disagreement", "bool", "True in DISAGREEMENT only. The result is inconclusive."),
-    ("error_code", "int32", "0 = NONE; 1 = WORKER_FAILURE; 2 = TIMEOUT; 3 = INVALID_SCORE. Nonzero in ERROR only."),
+    ("error_code", "int32", "0 = NONE; 1 = WORKER_FAILURE; 2 = TIMEOUT; 3 = INVALID_SCORE_OR_THRESHOLD. Nonzero in ERROR only."),
 ], [1.22, 0.78, 4.77], 9.5)
 h("Internal values")
 p("The supervisor needs three local flows from compare_models: scores_valid: bool, same_class: bool and cnn_class: int32. The comparison function also exposes resnet_class: int32 for simulation. You may connect it to a local variable of that name even if no state body consumes it.")
-p("Use float32 for score comparisons, matching the C model outputs. Create constants with explicit types: 0.0_f32, 1.0_f32 and 0.5_f32; use -1_i32, 0_i32 through 5_i32 for integer outputs. Boolean literals are false and true.")
+p("Use float32 for score and threshold inputs. Pass config.THRESHOLD to supervisor.threshold and wire it to compare_models.threshold. Only the numeric bounds are constant Expressions: 0.0_f32 and 1.0_f32; use -1_i32, 0_i32 through 5_i32 for integer outputs. Boolean literals are false and true.")
 h("Create the graphical definitions")
 steps([
-    "Open the operator interface and add the eight inputs and seven outputs. Select node, because supervisor retains state between cycles.",
+    "Open the operator interface and add the nine inputs and seven outputs. Select node, because supervisor retains state between cycles.",
     "Add the local variables above to the node scope. Add Definition elements for their named values in the parent diagram.",
     "Create compare_models as a separate function in the same module. It has no memory; its complete construction follows in Section 5.",
     "Keep each output defined in exactly one place per active state. A Definition names a flow; an Expression supplies a value; a wire carries a value to the Definition.",
 ])
 
 chapter("5 Build the graphical model comparator")
-p("Inside Supervision, create a function named compare_models with a graphical body. Give it inputs cnn_score and resnet_score, both float32. Give it outputs scores_valid: bool, same_class: bool, cnn_class: int32 and resnet_class: int32. We are going to build all comparisons and decisions directly in this diagram.")
+p("Inside Supervision, create a function named compare_models with a graphical body. Give it inputs cnn_score, resnet_score and threshold, all float32. Give it outputs scores_valid: bool, same_class: bool, cnn_class: int32 and resnet_class: int32. We are going to build all comparisons and decisions directly in this diagram.")
 h("Create and place the blocks")
 steps([
-    "Place input Expression elements named cnn_score and resnet_score on the left. Fan each signal out to its numeric-range and threshold comparisons.",
-    "Place three constant Expressions: 0.0_f32, 1.0_f32 and 0.5_f32. Also place integer constants 0_i32 and 1_i32 for the class selectors.",
+    "Place input Expression elements cnn_score, resnet_score and threshold. Fan threshold out to both classification comparisons and its own numeric-range checks.",
+    "Place two float32 bound Expressions: 0.0_f32 and 1.0_f32. The threshold is an input Expression. Also place integer constants 0_i32 and 1_i32 for the class selectors.",
     "For the CNN, place a >= comparison, a <= comparison, and a Boolean and block. These produce cnn_in_range. Repeat the group for resnet_in_range.",
-    "Place another and block that combines cnn_in_range and resnet_in_range. Connect it to the scores_valid output Definition.",
-    "Place one >= 0.5 comparison per model. Connect each Boolean to an if-then-else selector: true selects 1_i32, false selects 0_i32. Connect the selectors to cnn_class and resnet_class Definitions.",
+    "Check threshold against 0.0_f32 and 1.0_f32 and combine both comparisons into threshold_in_range. Combine all three range flags with AND blocks and connect the result to scores_valid.",
+    "Place one >= comparison per model, with the score on the left and the threshold input on the right. Connect each Boolean to an if-then-else selector: true selects 1_i32, false selects 0_i32. Connect the selectors to cnn_class and resnet_class Definitions.",
     "Place an equality comparison between the two selector results. Connect its Boolean output to same_class. This compares classes rather than requiring identical scores.",
 ])
 p("Name intermediate values cnn_in_range, resnet_in_range, cnn_positive and resnet_positive if this makes the drawing easier to inspect. Each optional local Definition must be driven once and declared with the appropriate bool type.")
 h("Mathematical behavior")
 code("""cnn_in_range = (cnn_score >= 0.0_f32) and (cnn_score <= 1.0_f32)
 resnet_in_range = (resnet_score >= 0.0_f32) and (resnet_score <= 1.0_f32)
-scores_valid = cnn_in_range and resnet_in_range
-cnn_positive = cnn_score >= 0.5_f32
-resnet_positive = resnet_score >= 0.5_f32
+threshold_in_range = (threshold >= 0.0_f32) and (threshold <= 1.0_f32)
+scores_valid = cnn_in_range and resnet_in_range and threshold_in_range
+cnn_positive = cnn_score >= threshold
+resnet_positive = resnet_score >= threshold
 cnn_class = if cnn_positive then 1_i32 else 0_i32
 resnet_class = if resnet_positive then 1_i32 else 0_i32
 same_class = cnn_class = resnet_class""")
@@ -333,9 +335,12 @@ table(["Destination block", "Inputs to connect", "Output connection"], [
     ("C3 ResNet >= lower bound", "Left: resnet_score; right: 0.0_f32", "A2 input 1"),
     ("C4 ResNet <= upper bound", "Left: resnet_score; right: 1.0_f32", "A2 input 2"),
     ("A2 Boolean and", "C3 and C4", "resnet_in_range; A3 input 2"),
-    ("A3 Boolean and", "A1 and A2", "scores_valid Definition"),
-    ("C5 CNN >= threshold", "Left: cnn_score; right: 0.5_f32", "S1 condition"),
-    ("C6 ResNet >= threshold", "Left: resnet_score; right: 0.5_f32", "S2 condition"),
+    ("A3 Boolean and", "A1 and A2", "A5 input 1"),
+    ("C8 / C9 threshold bounds", "threshold >= 0.0_f32; threshold <= 1.0_f32", "A4 Boolean and"),
+    ("A4 Boolean and", "C8 and C9", "threshold_in_range; A5 input 2"),
+    ("A5 Boolean and", "A3 and A4", "scores_valid Definition"),
+    ("C5 CNN >= threshold", "Left: cnn_score; right: threshold", "S1 condition"),
+    ("C6 ResNet >= threshold", "Left: resnet_score; right: threshold", "S2 condition"),
     ("S1 if then else", "Condition: C5; then: 1_i32; else: 0_i32", "cnn_class Definition; C7 left"),
     ("S2 if then else", "Condition: C6; then: 1_i32; else: 0_i32", "resnet_class Definition; C7 right"),
     ("C7 equality", "Left: S1; right: S2", "same_class Definition"),
@@ -343,12 +348,12 @@ table(["Destination block", "Inputs to connect", "Output connection"], [
 h("Numeric validity must precede acceptance")
 p("A NaN fails the inclusive range conjunction because its ordered comparisons are false. Positive infinity fails the upper bound; negative infinity fails the lower bound. Keep ordinary floating-point semantics when compiling; the supplied builder does not enable -ffast-math.")
 p("The selectors may still produce an integer for invalid inputs. That value is only an intermediate calculation. A WAITING transition must require scores_valid before it can reach ACCEPTED or DISAGREEMENT. For example, NaN and 0.20 must produce ERROR, even if the intermediate classes happen to be equal.")
-p("Build/check compare_models now. Simulate (0.20, 0.30), (0.80, 0.70), (0.20, 0.80), (0.50, 0.50) and (-0.10, 0.30). Expected pairs of (scores_valid, same_class) are (true, true), (true, true), (true, false), (true, true) and (false, true). The final example demonstrates why class agreement alone is insufficient.")
+p("Build/check compare_models now. Set threshold = 0.5 for these examples. Simulate (0.20, 0.30), (0.80, 0.70), (0.20, 0.80), (threshold, threshold) and (-0.10, 0.30). Expected pairs of (scores_valid, same_class) are (true, true), (true, true), (true, false), (true, true) and (false, true). The final example demonstrates why class agreement alone is insufficient.")
 
 chapter("6 Connect the comparator and create the automaton")
 steps([
     "Open supervisor's parent graphical body. Place one instance block of Supervision::compare_models outside the automaton so it is evaluated every supervisor cycle.",
-    "Connect an input Expression cnn_score to the instance port cnn_score, and resnet_score to its matching port. Connect the four outputs to the four local Definitions declared earlier.",
+    "Connect input Expressions cnn_score, resnet_score and threshold to the matching compare_models instance ports. The supervisor threshold input receives config.THRESHOLD; no 0.5 constant is connected. Connect the four outputs to their local Definitions.",
     "Add one automaton from the Catalog or Quick-Insert. Create six states: IDLE, STARTING, WAITING, ACCEPTED, DISAGREEMENT and ERROR. Set IDLE as the only initial state in its properties.",
     "Arrange IDLE, STARTING and WAITING left to right, with the three terminal states to the right of WAITING. Add state bodies and transitions as described next.",
 ])
@@ -379,10 +384,10 @@ table(["State", "class_id connection", "error_code connection"], [
     ("ERROR", "-1_i32", "Error selector described below"),
 ], [1.4, 2.35, 3.02], 9.3)
 h("ACCEPTED and ERROR need two additional connections")
-p("In ACCEPTED, place an Expression reading cnn_class and wire it to class_id. It is also the ResNet class because the entry guard requires same_class. Keep the two input scores unchanged until acknowledgment so this class remains stable.")
+p("In ACCEPTED, place an Expression reading cnn_class and wire it to class_id. It is also the ResNet class because the entry guard requires same_class. Keep the two input scores and threshold unchanged until acknowledgment so this class remains stable.")
 p("In ERROR, build two nested if-then-else selectors. The inner selector uses timed_out as its condition, 2_i32 as its true input and 3_i32 as its false input. The outer selector uses worker_error as its condition, 1_i32 as its true input and the inner selector output as its false input. Connect the outer output to error_code.")
 code("if worker_error then 1_i32 else (if timed_out then 2_i32 else 3_i32)")
-p("Both fault flags are held by Python until acknowledgment. Invalid data is the remaining entry reason when neither flag is true. Transition priority and error selection use the same order: reset, worker failure, timeout, invalid data, then disagreement/agreement.")
+p("Both fault flags are held by Python until acknowledgment. An invalid score or threshold is the remaining entry reason when neither flag is true. Transition priority and error selection use the same order: reset, worker failure, timeout, invalid data, then disagreement/agreement.")
 
 chapter("8 Draw all transitions and set their priorities")
 p("Use Restart mode for every target. No transition actions or final states are needed. For a source with several strong transitions, a smaller priority number has precedence [2]. The same priority number may be used for a weak transition because strong transitions are evaluated first.")
@@ -412,26 +417,26 @@ p("A weak transition evaluates the source body now and selects the target for th
 p("IDLE to STARTING is weak, and STARTING to WAITING is weak. Therefore STARTING is evaluated once and produces one launch pulse. Making IDLE to STARTING strong would change this timing: its strong entry suppresses the outgoing weak transition in that cycle and can make STARTING last an extra cycle. Keep the kinds in the table.")
 h("Normal request with an agreeing response")
 table(["Tick", "Inputs changed before cycle", "State output", "Important outputs"], [
-    ("0", "All defaults", "IDLE", "start=false; valid=false; class=-1"),
+    ("0", "All defaults; threshold=0.5 held through tick 6", "IDLE", "start=false; valid=false; class=-1"),
     ("1", "request=true", "IDLE", "Weak transition selects STARTING"),
     ("2", "request=false", "STARTING", "start=true; launch worker once"),
     ("3", "No response yet", "WAITING", "busy=true; valid=false"),
     ("4", "pair_ready=true; scores=0.20, 0.30", "ACCEPTED", "valid=true; class=0 this cycle"),
     ("5", "Hold response unchanged", "ACCEPTED", "valid=true; class=0"),
     ("6", "acknowledge=true; hold response", "IDLE", "valid=false; class=-1"),
-    ("7", "Clear all inputs", "IDLE", "Ready for a new request"),
+    ("7", "Clear all inputs", "IDLE", "Ready; set threshold from config before the next request"),
 ], [0.44, 2.65, 1.13, 2.55], 9.2)
 p("If the worker already returned before tick 3, its strong decision can make ACCEPTED or DISAGREEMENT the active state at tick 3. The trace may then show IDLE, STARTING, ACCEPTED with no displayed WAITING cycle. The selected WAITING state was still the source of the decision.")
 h("Simultaneous signals")
-p("In WAITING, set pair_ready=true with scores 0.80 and 0.70 and timed_out=true. Expect ERROR and error_code=2 immediately. Add worker_error=true and expect error_code=1. Add reset=true and expect IDLE, error_code=0 and class_id=-1. This exercise checks the ordering of overlapping guards.")
+p("With threshold = 0.5 held in WAITING, set pair_ready=true with scores 0.80 and 0.70 and timed_out=true. Expect ERROR and error_code=2 immediately. Add worker_error=true and expect error_code=1. Add reset=true and expect IDLE, error_code=0 and class_id=-1. This exercise checks the ordering of overlapping guards.")
 
 chapter("9 Simulate the graphical model before exporting")
-p("Build/check the project and resolve all typing, multiple-definition and initialization errors. Create a simulation job or harness for Supervision::supervisor using the workflow available in your installed release. Observe every input, the comparator locals and all seven public outputs.")
+p("Build/check the project and resolve all typing, multiple-definition and initialization errors. Create a simulation job or harness for Supervision::supervisor using the workflow available in your installed release. Observe every input, the comparator locals and all seven public outputs. For the original score examples in this section and Section 8, explicitly set threshold = 0.5 and keep it stable through acknowledgment.")
 steps([
     "Reset the operator and apply the tick sequence from Section 8. Keep request high for one cycle only. Confirm that start_analysis is high once.",
     "Repeat the request with scores 0.80 and 0.70. Confirm ACCEPTED, class_id=1 and result_valid=true.",
     "Repeat with 0.20 and 0.80, then reverse the models. Both requests must reach DISAGREEMENT, with no usable class.",
-    "Test exactly 0.50 and 0.50, then 0.499 and 0.50. The first pair is accepted as Murmur; the second disagrees.",
+    "With threshold = 0.5, test exactly 0.50 and 0.50, then 0.499 and 0.50. The first pair is accepted as Murmur; the second disagrees.",
     "Supply a ready pair containing -0.10 or 1.10. Confirm ERROR, error_code=3. If the GUI cannot enter NaN/infinity, use the native Python check after exporting to exercise those values.",
     "Set worker_error without pair_ready, then repeat with timed_out. Confirm error codes 1 and 2. Test the simultaneous-signal priorities from Section 8.",
     "Pulse request and acknowledge while WAITING. Neither may start a second analysis or end the request. Hold a terminal response for several cycles; acknowledge must return to IDLE.",
@@ -449,7 +454,7 @@ steps([
     "From lab3/scade, run generate_wrapper.py using your installed Scade One path and job name. Use the PyScadeOne environment compatible with that installed release.",
 ])
 code('''py -3 generate_wrapper.py --install "C:\\Program Files\\Ansys Inc\\v261\\Scade One Student\\Scade One" --job CodeGenerationJob_supervisor''')
-p("The supplied script loads AISupervisor/AISupervisor.sproj, loads its jobs and invokes PythonWrapper with output='supervisor_wrapper'. It follows the existing repository API. Inspect the exported proxy: its root class should be supervisor_Supervision and its public inputs/outputs should match Section 4. If your release changes naming, update the corresponding config.py fields rather than editing generated originals.")
+p("The supplied script loads AISupervisor/AISupervisor.sproj, loads its jobs and invokes PythonWrapper with output='supervisor_wrapper'. It follows the existing repository API. Inspect the exported proxy: its root class should be supervisor_Supervision and its public inputs/outputs should match Section 4. If your release changes naming, update the corresponding config.py fields rather than editing generated originals. After adding threshold to the public supervisor interface, regenerate the supervisor C and Python wrapper and rebuild its target library. The two NN exports do not need regeneration.")
 h("Transfer the complete sources")
 code("""lab3/scade/
   AISupervisor/AISupervisor.sproj
@@ -477,12 +482,13 @@ python3 -m venv --system-site-packages .venv
 p("Expect aarch64 and 64. If a working environment already contains the required scientific packages, you may activate it instead. This laboratory does not need TensorFlow, Keras or the Scade One API on the Pi. Binary-only installation avoids accidentally compiling large scientific dependencies on the 1 GB board; if no wheel matches, record the package, Python version and OS architecture before changing the environment.")
 h("Set the paths")
 p("Copy an unfiltered local dataset WAV to raspberry_pi/recordings/recording.wav. Alternatively, supply --wav /absolute/path/to/recording.wav at runtime. Do not copy the Lab 2 Pi implementation or its generated local output directories.")
-p("In config.py, set SUPERVISOR_JOB to the actual codegen directory from the Windows project. Confirm SUPERVISOR_PROJECT, SUPERVISOR_EXPORT, SUPERVISOR_MODULE and SUPERVISOR_CLASS. Keep the same module and operator names from the modeling instructions to avoid unnecessary configuration changes.")
+p("In config.py, set SUPERVISOR_JOB to the actual codegen directory from the Windows project. Confirm SUPERVISOR_PROJECT, SUPERVISOR_EXPORT, SUPERVISOR_MODULE and SUPERVISOR_CLASS. Keep the same module and operator names from the modeling instructions to avoid unnecessary configuration changes. Set THRESHOLD in this same file, using validation data to choose its value. run.py snapshots and validates it at each request, converts it to float32 and supplies supervisor.threshold on every cycle; the model wires this input directly to compare_models.threshold. Restart the application after editing config.py.")
 code("""SUPERVISOR_JOB = "codegen_<your actual ID>"
 SUPERVISOR_MODULE = "supervisor_wrapper"
 SUPERVISOR_CLASS = "supervisor_Supervision"
 TICK_SECONDS = 0.1
-TIMEOUT_SECONDS = 60.0""")
+TIMEOUT_SECONDS = 60.0
+THRESHOLD = 0.5  # Editable shared threshold passed into SCADE""")
 p("The two NN job IDs are already configured from the supplied Lab 2 generated projects. Their roots are stateless and their array layouts were inspected from the original C headers and generated proxies. The original source wrapper folders use the spelling Wrappper_<model> with three letters p; this is retained in the builder's read-only paths.")
 
 chapter("12 Compile and check the native components")
@@ -506,10 +512,10 @@ p("For preparation without a SCADE export, python3 check_supervisor.py --referen
 
 chapter("13 Review the Python source and model boundary")
 table(["File", "What to inspect"], [
-    ("config.py", "Two model profiles, paths, public supervisor field names, tick and deadline settings."),
+    ("config.py", "Two model profiles, paths, public supervisor field names, shared THRESHOLD, tick and deadline settings."),
     ("audio.py", "Independent implementation of the inherited WAV, filter, STFT, plot and tensor transformations."),
     ("native_models.py", "Handwritten ctypes C wrapper, typed tensor pointers and sequential C calls on a 64 MiB native thread stack."),
-    ("supervisor.py", "Load the generated proxy, create one context, reset once, set every input and call exactly one cycle per tick."),
+    ("supervisor.py", "Load the generated proxy, create one context, reset once, set every input, including threshold and call exactly one cycle per tick."),
     ("run.py", "Console requests, isolated worker, held response, monotonic deadline, native decisions and CSV trace."),
     ("build_native.py", "Compile original generated sources to new Lab 3 outputs. No dependency on the earlier Pi application."),
     ("check_supervisor.py", "The same requirement checks can target the generated supervisor or the explicitly selected Python specification."),
@@ -518,7 +524,7 @@ table(["File", "What to inspect"], [
 h("A small wrapper is enough for the stateless networks")
 p("The NN C roots each take a pointer to a fixed-size float32 tensor and a pointer to one float32 output array. native_models.py declares these argument types and restype=None, copies a contiguous tensor, calls the root and reads output[0]. The actual root symbol is <model_name>_<model_name>. There is no model context or reset operation for these two exported networks.")
 p("The supervisor is different: its proxy creates native state and retains it across cycles. Instantiate Supervisor once, reset at startup, and reuse it for all ticks and requests. Recreating it each tick would repeatedly return to IDLE and prevent the state machine from progressing.")
-p("Python performs no threshold arbitration in the application. It transfers both raw scores, prints them as diagnostics and uses result_valid, class_id, disagreement and error_code returned by SCADE. The independent Python specification exists solely to exercise the protocol and expected behavior before the graphical export is available.")
+p("Python performs no threshold arbitration in the application. It transfers the configured threshold and both raw scores, prints them as diagnostics and uses result_valid, class_id, disagreement and error_code returned by SCADE. The independent Python specification exists solely to exercise the protocol and expected behavior before the graphical export is available. Threshold selection remains a configuration decision; threshold comparisons and agreement remain in SCADE.")
 
 chapter("13 Preserve preprocessing and keep the request loop small")
 p("The input contract remains the one learned by the Laboratory 2 models. Changing it changes the meaning of the inference experiment even when the network weights stay the same.")
@@ -532,11 +538,11 @@ table(["Stage", "Retained behavior"], [
 ], [1.08, 5.69], 9.1)
 p("The inherited spectrogram plotting call retains its original time-axis convention. Do not silently change its rendering parameters in this integration exercise: plots are model inputs. The direct-form filter can become numerically unstable at high sample rates, and the complete WAV/STFT/plot consume memory proportional to recording length. A separate preprocessing revision would need renewed tensor and prediction comparison.")
 h("Host loop in pseudocode")
-code("""clear response and pulse request for one supervisor cycle
+code("""snapshot config.THRESHOLD as float32; clear response and pulse request
 repeat:
     observe worker response or worker failure
     assert timed_out when the request deadline expires
-    cycle the native supervisor with the current inputs
+    cycle the native supervisor with the current inputs and held threshold
     if start_analysis: launch one worker
     if terminal state: stop polling
     wait approximately one tick interval
@@ -546,7 +552,7 @@ pulse acknowledge, then clear inputs before a new request""")
 p("The worker boundary keeps a long native inference call from blocking supervisor ticks. The process is created once per request and performs both inferences; the program does not build a queue, a web server or a continuous microphone stream.")
 
 chapter("14 Run controlled integration scenarios")
-p("Start with simulated scores while still using the real generated SCADE supervisor. These scenarios let you choose an outcome without searching the dataset for a particular model disagreement.")
+p("Start with simulated scores while still using the real generated SCADE supervisor. These scenarios let you choose an outcome without searching the dataset for a particular model disagreement. The table uses config.THRESHOLD = 0.5 for the fixed-score scenarios. Changing the threshold can change their classifications. The boundary scenario always injects the current request threshold into both scores.")
 code("""python3 run.py --once --scenario normal
 python3 run.py --once --scenario murmur
 python3 run.py --once --scenario boundary
@@ -557,7 +563,7 @@ python3 run.py --once --scenario timeout --timeout 2""")
 table(["Scenario", "Injected behavior", "Expected terminal output"], [
     ("normal", "0.20, 0.30", "ACCEPTED; valid=true; class=0"),
     ("murmur", "0.80, 0.70", "ACCEPTED; valid=true; class=1"),
-    ("boundary", "0.50, 0.50", "ACCEPTED; class=1"),
+    ("boundary", "threshold, threshold", "ACCEPTED; class=1"),
     ("disagree", "0.20, 0.80", "DISAGREEMENT; class=-1"),
     ("invalid", "NaN, 0.70", "ERROR; code=3; class=-1"),
     ("error", "Worker raises an exception", "ERROR; code=1; class=-1"),
@@ -566,19 +572,19 @@ table(["Scenario", "Injected behavior", "Expected terminal output"], [
 h("Then analyse the local WAV")
 code("python3 run.py --wav /absolute/path/to/recording.wav")
 p("Press Enter once and wait for the outcome. Press Enter again to repeat the analysis of the same file. The next prompt appears only after cleanup and acknowledgment. Use r to reset between analyses and q to leave the application. For a new recording, restart with another --wav path or change RECORDING_PATH in config.py.")
-p("The program prints raw scores, state changes, the accepted class or reason for withholding it, request duration and both C-call times when available. It writes one results/trace_<timestamp>.csv per request, including every public input and output at each tick. The last row is the terminal decision before acknowledgment.")
+p("The program prints the float32 request threshold, raw scores, state changes, the accepted class or reason for withholding it, request duration and both C-call times when available. It writes one results/trace_<timestamp>.csv per request, including every public input (including threshold) and output at each tick. The last row is the terminal decision before acknowledgment.")
 p("With --once, the process exits after one request, which makes fresh-process measurements convenient. It does not declare that an accepted score matches the recording's ground truth.")
 
 chapter("15 Verify requirements using cycle tests")
-p("Run check_supervisor.py after every change to the graphical model and regenerate/recompile first. Each test resets the operator by constructing a new instance, sends documented inputs and asserts the public outputs. TC-10 contains six invalid-number variants.")
+p("Run check_supervisor.py after every change to the graphical model and regenerate/recompile first. Each test resets the operator by constructing a new instance, sends documented inputs and asserts the public outputs. TC-10 contains six invalid-number variants. TC-01 through TC-16 explicitly supply threshold = 0.5 regardless of config.py. TC-17 through TC-23 exercise nondefault thresholds, exact boundaries, terminal hold and invalid threshold values.")
 table(["Test", "Case", "Requirement IDs"], [
     ("TC-01", "Startup, weak request timing, one launch pulse and WAITING", "AI3-01, AI3-02"),
     ("TC-02", "Agreeing Normal, terminal hold and acknowledgment", "AI3-03, 04, 05"),
     ("TC-03", "Agreeing Murmur, terminal hold and acknowledgment", "AI3-03, 04, 05"),
-    ("TC-04", "Both scores exactly 0.5", "AI3-03, 04, 05"),
+    ("TC-04", "Both scores exactly 0.5; explicit threshold=0.5", "AI3-03, 04, 05"),
     ("TC-05/06", "Both scores 0.0 / both 1.0", "AI3-03, 04, 05"),
     ("TC-07/08", "Disagreement in either model order", "AI3-06"),
-    ("TC-09", "0.499 versus 0.5", "AI3-06"),
+    ("TC-09", "0.499 versus 0.5; explicit threshold=0.5", "AI3-06"),
     ("TC-10", "NaN in either model, positive/negative infinity, values outside [0,1]", "AI3-03, AI3-07"),
     ("TC-11", "Worker failure without a ready pair", "AI3-07"),
     ("TC-12", "Timeout simultaneous with an agreeing ready pair", "AI3-08"),
@@ -586,9 +592,13 @@ table(["Test", "Case", "Requirement IDs"], [
     ("TC-14", "Reset has priority over request, readiness and fault", "AI3-09"),
     ("TC-15", "Busy ignores request/acknowledge; a new request has no valid old result", "AI3-02, AI3-10"),
     ("TC-16", "An unsolicited pair in IDLE is ignored", "AI3-10"),
+    ("TC-17/18", "Nondefault thresholds 0.75 and 0.25 change the accepted class", "AI3-04, AI3-05"),
+    ("TC-19/20", "Exact equality and disagreement at threshold 0.625", "AI3-04, AI3-06"),
+    ("TC-21/22", "Threshold endpoints 0.0 and 1.0", "AI3-03, AI3-04"),
+    ("TC-23", "Invalid threshold rejects a ready score pair", "AI3-03, AI3-07"),
 ], [0.8, 4.55, 1.42], 8.9)
 p("The CSV provides test-to-requirement evidence for the selected backend. A reference CSV validates only the Python specification, not your diagram. A native CSV validates the observed generated-C behavior for these cases; review GUI links and host-process cleanup separately.")
-p("For host checks, run python3 check_pipeline.py. It creates a synthetic WAV, checks the tensor formats, exercises all process outcomes with the explicitly selected reference supervisor and verifies missing-file error propagation. Also inspect the controlled native scenarios in Section 14 to check the full SCADE/host connection.")
+p("For host checks, run python3 check_pipeline.py. It creates a synthetic WAV, checks the tensor formats, exercises all process outcomes with the explicitly selected reference supervisor and verifies missing-file error propagation, configuration validation and threshold propagation/hold through acknowledgment. Also inspect the controlled native scenarios in Section 14 to check the full SCADE/host connection.")
 
 chapter("16 Measure execution on the one GB board")
 code("/usr/bin/time -v python3 run.py --once --wav /absolute/path/to/recording.wav")
@@ -599,7 +609,7 @@ p("The parent remains relatively small, while the worker holds scientific librar
 p("On Linux, /usr/bin/time -v reports maximum resident set size in KiB. Keep this reported process statistic, but do not assume it equals the peak simultaneous sum of parent and child RSS. Observe parent and worker together during execution if you need that combined value, and record system available memory and swap activity. The OS and desktop also consume part of the 1 GB RAM.")
 table(["Measurement", "Run 1", "Run 2", "Run 3"], [
     ("Recording duration and sample rate", "", "", ""),
-    ("Request outcome and raw scores", "", "", ""),
+    ("Request threshold, outcome and raw scores", "", "", ""),
     ("CNN C-call time", "", "", ""),
     ("ResNet C-call time", "", "", ""),
     ("Request time through worker cleanup", "", "", ""),
@@ -622,7 +632,7 @@ h("Proposed practical exercises")
 bullets([
     "Build the exact diagrams, then redraw compare_models with more compact Expressions. Compare readability and the resulting truth table without changing behavior.",
     "Use the same local WAV for both models and explain why it still needs two different tensor formats. Save both raw scores for several recordings; identify an actual disagreement if one occurs.",
-    "Propose a low-confidence outcome, such as rejecting scores close to 0.5. Define its requirement, transitions and boundary tests before changing the model. Select any threshold on validation data rather than tuning it on the final test set.",
+    "Propose a low-confidence outcome, such as rejecting scores close to the configured threshold. Define its requirement, transitions and boundary tests before changing the model. Select any threshold on validation data rather than tuning it on the final test set.",
     "Extend the protocol with a request identifier and explicit response latches only if you allow queued requests or independent producers. Explain which assumptions this replaces.",
 ])
 
@@ -634,7 +644,7 @@ for question in [
     "1. Why are pair_ready and result_valid different signals? Give an example in which the first is true and the second is false.",
     "2. What happens when cnn_score is NaN and resnet_score is 0.20? Which blocks and transition prevent acceptance?",
     "3. Why do the two weak transitions produce one start_analysis pulse? What changes if IDLE to STARTING is made strong?",
-    "4. Why does 0.50 versus 0.50 mean Murmur, whereas 0.499 versus 0.50 produces disagreement?",
+    "4. With threshold = 0.5, why does 0.50 versus 0.50 mean Murmur, whereas 0.499 versus 0.50 produces disagreement? What changes for scores 0.60 and 0.70 at threshold = 0.75?",
     "5. Which outcome wins when an acceptable response and timed_out appear together? What if worker_error is also true?",
     "6. Why is the supervisor instantiated once, while each request uses a fresh inference process?",
     "7. Why is the generated allocation helper needed for the supervisor but unnecessary for the two inspected stateless NN roots?",
