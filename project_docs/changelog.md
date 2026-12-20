@@ -5,6 +5,17 @@ maintainer documentation. One entry per work session. Newest first.
 
 ---
 
+## 2026-12-21 — Publish SCADE AI Lab 3
+
+Converted the current instructor-edited Word handout to the public
+lab.md at docs/SCADE_AI_labs/lab3/ with seven original images, twelve
+code groups and twelve tables. Added the matching shell, portfolio card
+and account/admin ID. Seven final questions use the existing practice
+quiz pattern. Word and native sources are unchanged. Local Chrome
+rendering/quiz/mobile checks passed. Local Jekyll build is blocked by
+missing locked Bundler 4.0.10; dependency files are unchanged. See
+project_docs/labs/scade-ai-lab-3-integration.md for conversion details.
+
 ## 2026-12-15 — Module 2 · Lab 2: change management part (Lesson 2), diagrams, requirements document baseline
 
 ### Summary for reporting

@@ -725,3 +725,20 @@ transition rows remain unchanged; scores_valid now also checks threshold.
 Native SCADE threshold behavior and Pi execution still require an actual
 regenerated supervisor export/target. No native supervisor pass is claimed.
 See `project_docs/labs/scade-ai-lab-3-integration.md` for the full record.
+
+## SCADE AI Lab 3 publication checks on 2026-12-21
+
+Local HTTP/headless Chrome: twelve tables, twelve code blocks matching the
+Word code groups, seven loaded original images, 51 TOC entries, seven exact
+question texts and 21 exact option texts (without visible answer markers).
+Checked empty/partial submission, exclusive radio selection, 7/7, 0/7 and
+4/7 grading, locking/reset, keyboard selection and optional tracking through
+a stub (no authenticated writes). Desktop/390px mobile and project-prefix
+routing checked; screenshots reviewed, no page errors or horizontal overflow.
+Source DOCX remains byte-identical. Git whitespace and image/reference checks
+apply. No runtime, generated C or Pi revalidation is implied by these checks.
+
+Jekyll build attempted with the existing lockfile; local system Ruby 2.6
+cannot find the required Bundler 4.0.10. Did not alter dependencies/lockfile.
+The static page was exercised directly through HTTP; live Pages status is
+verified separately after publication.

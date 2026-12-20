@@ -195,3 +195,46 @@ thresholds 0.875 and 0.125 verify changed classes for the fixed-score
 scenarios. Actual generated-supervisor behavior remains unverified without
 a new export. The current marked-up handout and temporary accepted view
 both render to 22 pages; all marked-up pages were visually reviewed.
+
+## SCADE AI Lab 3 publication on 2026-12-21
+
+Route: /SCADE_AI_labs/lab3/; published source:
+`docs/SCADE_AI_labs/lab3/lab.md`, fetched by its sibling index.html.
+Converted the current instructor-edited Word handout without modifying it.
+Retained 12 tables, seven original embedded images and all current lesson
+text; reconstructed twelve fenced code groups with their original spacing.
+Normalized heading levels and split the two accidentally merged file headings
+in chapter 13. Corrected the timing unit typo (0.424 s is approximately 1.7%
+of 24.6 s, not 1.7 s). No removed chapter/question was restored.
+
+The seven current final questions (1, 2, 3, 5, 6, 7, 8) and 21 options use
+the established single-choice practice widget: one keyed answer per question,
+feedback after submission, score, reset and optional progress tracking.
+Their answer text is unchanged except removal of visible [Correct] markers;
+correctness data is inspectable client-side, as in AI Lab 2. This does not
+publish the separate instructor review reports or source solutions.
+
+The shell reuses marked 9.1.6/highlight.js 11.9.0, TOC and sidebar scroll-spy,
+with auth paths ../../assets/js/. No new CDN, slides or deployment workflow.
+Added the third SCADE AI portfolio card and scade-ai-lab3 title mappings in
+account/admin. Header links download the Markdown and open the lab source.
+Word remains editable authoring material; the public lab.md is the file
+actually rendered on the site. Reconvert and review after future Word edits;
+the initial build_handout.py must not overwrite those edits.
+
+## SCADE AI Lab 3 publication checks on 2026-12-21
+
+Local HTTP/headless Chrome: twelve tables, twelve code blocks matching the
+Word code groups, seven loaded original images, 51 TOC entries, seven exact
+question texts and 21 exact option texts (without visible answer markers).
+Checked empty/partial submission, exclusive radio selection, 7/7, 0/7 and
+4/7 grading, locking/reset, keyboard selection and optional tracking through
+a stub (no authenticated writes). Desktop/390px mobile and project-prefix
+routing checked; screenshots reviewed, no page errors or horizontal overflow.
+Source DOCX remains byte-identical. Git whitespace and image/reference checks
+apply. No runtime, generated C or Pi revalidation is implied by these checks.
+
+Jekyll build attempted with the existing lockfile; local system Ruby 2.6
+cannot find the required Bundler 4.0.10. Did not alter dependencies/lockfile.
+The static page was exercised directly through HTTP; live Pages status is
+verified separately after publication.

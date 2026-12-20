@@ -90,13 +90,15 @@ practice quiz (33 radio inputs), with feedback, scoring and reset; optional
 tracking uses `scade-ai-lab2` / `final-quiz`. See `project_docs/labs/scade-ai-lab-2-review-notes.md` for source and
 validation boundaries.
 
-## SCADE AI Lab 3 draft handout and independent application
+## SCADE AI Lab 3 published integration laboratory
 
 Title: Integrating AI Models into SCADE-Based Systems. Entry point is the
-Word handout under `src/SCADE_AI_labs/lab3/`, not `docs/lab3/` (which remains
-the separate requirements course). `scade/` specifies the graphical
+Word handout under `src/SCADE_AI_labs/lab3/`; its published Markdown and
+shell are at `docs/SCADE_AI_labs/lab3/`, distinct from `docs/lab3/` (the
+separate requirements course). `scade/` specifies the graphical
 comparator/automaton and export workflow; `raspberry_pi/` supplies the
 independent host, NN C adapter, native builder and checks. No GUI project or
 generated supervisor is supplied; the instructor/student builds it from
-the detailed Word guide. No Lab 3 website or PowerPoint added. See
+the detailed Word guide. Since 2026-12-21 the portfolio links the published lab with seven practice
+questions; account/admin use scade-ai-lab3. No PowerPoint added. See
 `project_docs/labs/scade-ai-lab-3-integration.md` for validation boundaries.

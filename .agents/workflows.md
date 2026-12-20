@@ -452,3 +452,13 @@ the supervisor export changes; existing NN artifacts remain usable.
 The current Word handout preserves the user's edits and contains tracked
 insertions/deletions for this update; the initial builder is not its
 authoritative source after manual Word edits.
+
+### AI Lab 3 publication workflow from 2026-12-21
+
+Read the public snapshot at docs/SCADE_AI_labs/lab3/ (lab.md plus shell and
+assets/media). Update the Word authoring source first when requested, then
+reconvert and review code fences, images, tables and the seven-question
+practice quiz. Both representations must be deliberately synchronized.
+The website now exists; the earlier Word-only/no-site statements describe
+the initial delivery. Do not regenerate the manually edited Word document
+from build_handout.py. See .agents/publishing.md for the current route.

@@ -82,3 +82,10 @@ The initial document builder additionally needs python-docx and Pillow;
 these are authoring-only, not Pi dependencies. No remote runtime service or
 new website/CDN integration is added. Pi package installation remains
 unverified. See `project_docs/labs/scade-ai-lab-3-integration.md`.
+
+## SCADE AI Lab 3 published shell
+
+Since 2026-12-21, docs/SCADE_AI_labs/lab3/ reuses the AI Lab 2 pinned
+marked/highlight.js CDNs and optional shared auth/progress integration.
+CURRENT_LAB_ID and quiz tracking use scade-ai-lab3 / final-quiz. No new
+external dependency or slides widget was added.

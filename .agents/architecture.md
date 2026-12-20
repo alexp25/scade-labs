@@ -170,3 +170,12 @@ sequentially. No website route or Markdown handout is published. The old
 `src/SCADE_AI_labs/raspberry_pi/` runtime is not imported/executed/modified.
 Original Lab 2 NN jobs and vendor headers remain read-only build inputs.
 Details: `project_docs/labs/scade-ai-lab-3-integration.md`.
+
+## SCADE AI Lab 3 publication update 2026-12-21
+
+The draft handout now also has a published Markdown snapshot and static
+shell at docs/SCADE_AI_labs/lab3/, linked from the SCADE AI portfolio.
+Seven original images live in assets/media; the seven-question practice
+quiz follows AI Lab 2. Auth/progress ID is scade-ai-lab3. No build system,
+backend, native source or slides change. The Word source remains editable
+and unchanged by conversion; lab.md is the site's rendered content source.

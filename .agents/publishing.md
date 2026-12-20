@@ -233,3 +233,29 @@ do not use `scrollIntoView()` there — it also scrolls the page and, with
   branch/`docs` publishing remains unchanged. Local browser checks do not
   establish that changes have reached GitHub Pages; commit/push and the
   configured GitHub Pages build are still needed.
+
+## SCADE AI Lab 3 publication on 2026-12-21
+
+Route: /SCADE_AI_labs/lab3/; published source:
+`docs/SCADE_AI_labs/lab3/lab.md`, fetched by its sibling index.html.
+Converted the current instructor-edited Word handout without modifying it.
+Retained 12 tables, seven original embedded images and all current lesson
+text; reconstructed twelve fenced code groups with their original spacing.
+Normalized heading levels and split the two accidentally merged file headings
+in chapter 13. Corrected the timing unit typo (0.424 s is approximately 1.7%
+of 24.6 s, not 1.7 s). No removed chapter/question was restored.
+
+The seven current final questions (1, 2, 3, 5, 6, 7, 8) and 21 options use
+the established single-choice practice widget: one keyed answer per question,
+feedback after submission, score, reset and optional progress tracking.
+Their answer text is unchanged except removal of visible [Correct] markers;
+correctness data is inspectable client-side, as in AI Lab 2. This does not
+publish the separate instructor review reports or source solutions.
+
+The shell reuses marked 9.1.6/highlight.js 11.9.0, TOC and sidebar scroll-spy,
+with auth paths ../../assets/js/. No new CDN, slides or deployment workflow.
+Added the third SCADE AI portfolio card and scade-ai-lab3 title mappings in
+account/admin. Header links download the Markdown and open the lab source.
+Word remains editable authoring material; the public lab.md is the file
+actually rendered on the site. Reconvert and review after future Word edits;
+the initial build_handout.py must not overwrite those edits.
