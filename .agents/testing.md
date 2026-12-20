@@ -726,6 +726,34 @@ Native SCADE threshold behavior and Pi execution still require an actual
 regenerated supervisor export/target. No native supervisor pass is claimed.
 See `project_docs/labs/scade-ai-lab-3-integration.md` for the full record.
 
+## SCADE AI Lab 3 chapter 13 documentation checks on 2026-12-20
+
+Compared the new walkthrough against all maintained Python definitions and
+the available generated supervisor proxy, including nested functions and
+property accessors. All documented definition names were checked against
+the AST. Real Word tracking contains 162 unique insertion elements for 81
+new paragraphs/paragraph marks. Rejecting those insertions restores the
+pre-task document XML exactly; all ZIP members except document/settings
+remain byte-identical. Protected Lab 2 runtime and all Lab 3 Python file
+hashes are unchanged. Rendered with bundled Codex Python/LibreOffice and
+visually reviewed all 32 pages. Repository whitespace checks passed.
+No runtime, graphical model, generated C or publishing changes were made;
+application tests, SCADE execution and Pi tests were not rerun for this
+documentation-only revision.
+
+## SCADE AI Lab 3 final-question checks on 2026-12-21
+
+Verified seven retained questions, three options per question and exactly
+one correct marker per option group. Reviewed answers against the existing
+policy, transition table and reference source. Added 44 insertion elements
+(22 paragraphs including the instruction) and seven tracked keep-with-next
+paragraph-format changes. Rejecting only these new revisions restores the
+original document XML exactly, including its pre-existing revision.
+Other ZIP parts except document/settings and all snapshotted Python files
+are unchanged. Bundled rendering produced 29 pages; every page was visually
+reviewed, with each question kept with its three options. Whitespace checks
+passed. No runtime/model changes; no application or Pi tests rerun.
+
 ## SCADE AI Lab 3 publication checks on 2026-12-21
 
 Local HTTP/headless Chrome: twelve tables, twelve code blocks matching the

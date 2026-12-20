@@ -453,6 +453,25 @@ The current Word handout preserves the user's edits and contains tracked
 insertions/deletions for this update; the initial builder is not its
 authoritative source after manual Word edits.
 
+### AI Lab 3 source walkthrough expanded on 2026-12-20
+
+Chapter 13 of the instructor-edited Word handout now explains each function
+and method in the twelve maintained Python files, including nested helpers,
+and the supplied generated supervisor proxy. Each file has an explicit
+comparison with the Lab 2 single-model implementation. Follow the complete
+request walkthrough to connect the worker, threshold snapshot, native tick
+and acknowledgment. These are tracked Word insertions; no runtime behavior
+changed. Do not regenerate the handout from the initial authoring script,
+which intentionally remains unchanged after manual instructor revisions.
+
+### AI Lab 3 final questions updated on 2026-12-21
+
+The current instructor-edited chapter 19 contains seven retained questions
+(numbers 1, 2, 3, 5, 6, 7 and 8). Each now has three English answer options,
+with exactly one explicitly marked [Correct]. Preserve the instructor's
+selection/numbering rather than restoring removed questions. This private
+Word edit uses Track Changes and is not published to docs/.
+
 ### AI Lab 3 publication workflow from 2026-12-21
 
 Read the public snapshot at docs/SCADE_AI_labs/lab3/ (lab.md plus shell and

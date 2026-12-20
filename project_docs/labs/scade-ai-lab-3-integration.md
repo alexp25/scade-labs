@@ -196,6 +196,47 @@ scenarios. Actual generated-supervisor behavior remains unverified without
 a new export. The current marked-up handout and temporary accepted view
 both render to 22 pages; all marked-up pages were visually reviewed.
 
+## Chapter 13 source walkthrough on 2026-12-20
+
+Expanded the user's current Word document in place, preserving all existing
+content and instructor screenshots. Added 81 tracked paragraphs covering
+the twelve maintained Python files and the available generated supervisor
+proxy, including nested helpers, constructors, properties and lifecycle
+methods. Each file explains its role and the relevant change from the
+Lab 2 single-model implementation. A final request walkthrough connects
+preprocessing, sequential NN calls, pipe delivery, supervisor ticks,
+threshold hold, cleanup and acknowledgment.
+
+No Python file or generated artifact changed. The initial authoring script
+remains an initial-generation tool; it does not contain later Word edits
+and must not overwrite this reviewed handout. Maintainer workflow/testing
+notes and the changelog record this documentation-only update.
+
+Validation: AST name coverage, 162 unique insertion elements including
+paragraph marks, tracking enabled, exact original document XML recovered
+by rejection, unchanged non-document/settings ZIP members, and unchanged
+Lab 2 runtime/Lab 3 Python hashes. Bundled rendering produced 32 pages;
+all final page images were visually reviewed. No application, native
+supervisor or Pi execution was performed for this revision.
+
+## Final-question options on 2026-12-21
+
+Updated only chapter 19 of the latest instructor-edited handout. Its seven
+remaining questions retain their text and numbering (1, 2, 3, 5, 6, 7, 8).
+Added A/B/C options in English with exactly one bold [Correct] option per
+question, plus a short instruction. Topics cover readiness versus validity,
+NaN rejection, transition timing, fault priority, native state lifecycle,
+allocation helpers and held-response assumptions. No removed question was
+restored and no answer key was placed in published docs/.
+
+True Word changes comprise 44 insertion elements and seven paragraph-format
+revisions keeping questions with their options. Prior edits/revisions and
+all images are preserved; rejection of this task's revisions exactly
+recovers the original document XML. Structural/count/preservation checks
+passed. All 29 rendered pages were visually reviewed. Python/model/build
+files are unchanged and application tests were not rerun. The initial
+handout builder remains unchanged and must not overwrite manual Word edits.
+
 ## SCADE AI Lab 3 publication on 2026-12-21
 
 Route: /SCADE_AI_labs/lab3/; published source:

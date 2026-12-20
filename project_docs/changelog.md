@@ -16,6 +16,26 @@ rendering/quiz/mobile checks passed. Local Jekyll build is blocked by
 missing locked Bundler 4.0.10; dependency files are unchanged. See
 project_docs/labs/scade-ai-lab-3-integration.md for conversion details.
 
+## 2026-12-21 — AI Lab 3 final-question answer options
+
+Added three English options to each of the seven retained chapter 19
+questions, with one correct answer marked per question. Preserved instructor
+edits/numbering and used real Word Track Changes. Structural, preservation
+and whitespace checks passed; all 29 rendered pages were visually reviewed.
+No code, generated artifacts or published pages changed; runtime tests
+were not rerun.
+
+## 2026-12-20 — AI Lab 3 Python source walkthrough
+
+Expanded chapter 13 of the instructor-edited Word handout with function
+and method explanations for all maintained Python files and the generated
+supervisor proxy, file-by-file Lab 2 comparisons and a complete request
+walkthrough. Added real Track Changes while preserving all existing text
+and images. Python and generated artifacts are unchanged. Definition-name,
+revision, preservation and whitespace checks passed; all 32 rendered pages
+were visually reviewed. No runtime tests were rerun. Details:
+`project_docs/labs/scade-ai-lab-3-integration.md`.
+
 ## 2026-12-15 — Module 2 · Lab 2: change management part (Lesson 2), diagrams, requirements document baseline
 
 ### Summary for reporting
